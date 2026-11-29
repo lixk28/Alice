@@ -17,9 +17,9 @@ async function copyCodeBlock(copyBtn) {
         return;
     }
 
-    var copyIcon = copyBtn.querySelector('svg.code-block-copy-icon');
-    var checkIcon = copyBtn.querySelector('svg.code-block-check-icon');
-    var closeIcon = copyBtn.querySelector('svg.code-block-close-icon');
+    var copyIcon = copyBtn.querySelector('.code-block-copy-icon > svg');
+    var checkIcon = copyBtn.querySelector('.code-block-check-icon > svg');
+    var closeIcon = copyBtn.querySelector('.code-block-close-icon > svg');
     var tooltip = copyBtn.querySelector('span.code-block-copy-tooltip');
 
     function setCopyState(state) {

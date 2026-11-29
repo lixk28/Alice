@@ -105,7 +105,7 @@
     color: var(--slider-endcap-color);
 }
 
-.slider-endcap-icon {
+.slider-endcap > svg {
     width: var(--slider-endcap-size);
     height: var(--slider-endcap-size);
 }

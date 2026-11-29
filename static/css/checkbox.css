@@ -2,7 +2,7 @@
  * Checkbox component — used by the `checkbox` shortcode.
  *
  * A theme-styled square box: a thin SlateGray border and a small inset shadow
- * while unchecked, filled with the theme's CornflowerBlue with the ui-oval
+ * while unchecked, filled with the theme's CornflowerBlue with the Lucide
  * check icon on top while checked. A native checkbox input sits underneath, so
  * the control works before JavaScript loads and keeps the browser's keyboard
  * and screen-reader behavior.
@@ -86,10 +86,10 @@
         transform var(--checkbox-transition);
 }
 
-/* The check mark is the theme's ui-oval check icon, resolved through
+/* The check mark is the theme's Lucide check icon, resolved through
    icon.html and laid over the box. It is revealed when the input is
    checked; the icon's currentColor follows --checkbox-check-color. */
-.checkbox-mark {
+.checkbox-mark > svg {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -109,7 +109,7 @@
     border-color: var(--checkbox-checked-bg);
 }
 
-.checkbox-input:checked + .checkbox-box .checkbox-mark {
+.checkbox-input:checked + .checkbox-box .checkbox-mark > svg {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
 }
@@ -159,7 +159,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .checkbox-box,
-    .checkbox-mark {
+    .checkbox-mark > svg {
         transition: none;
     }
 

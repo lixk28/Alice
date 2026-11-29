@@ -249,8 +249,8 @@ input {
 
 /* No global `svg { ... }` default: user-provided inline SVGs and third-party SVGs (Waline,
    Mermaid, diagrams) must keep their own fill/stroke/size. Each theme icon class/id carries
-   its own stroke-width, linecap/linejoin (and the sprite <symbol>s are self-contained:
-   fill="none", stroke="currentColor", stroke-width="2", round caps). */
+   its own stroke-width, linecap/linejoin; Lucide icons are inlined with fill="none",
+   stroke="currentColor", stroke-width="2", and round caps. */
 
 svg.copyleft-icon {
     position: relative;
@@ -277,7 +277,7 @@ a:hover {
     box-shadow: inset 0 -0.15em 0 var(--link-active-color);
 }
 
-svg.external-anchor-icon {
+.external-anchor-icon > svg {
     color: var(--link-color);
     stroke-width: 2;
     width: 1em;
@@ -287,7 +287,7 @@ svg.external-anchor-icon {
     margin-left: .2em;
     transition: 0.2s ease;
 }
-a:hover svg.external-anchor-icon {
+a:hover .external-anchor-icon > svg {
     color: var(--link-active-color);
     transform: rotate(3deg);
 }
@@ -375,7 +375,7 @@ h3.pinned-post-title {
 }
 
 /* pin marker in the pinned post group heading and next to each pinned item */
-svg.pinned-post-icon {
+.pinned-post-icon > svg {
     position: relative;
     top: .15em;
     color: Navy;

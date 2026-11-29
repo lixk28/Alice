@@ -236,9 +236,9 @@
 {{- end -}}
 
 {{- $minIconHTML := "" -}}
-{{- with .Get "minIcon" -}}{{- $minIconHTML = partial "icon.html" (dict "path" . "class" "slider-endcap-icon") -}}{{- end -}}
+{{- with .Get "minIcon" -}}{{- $minIconHTML = partial "icon.html" (dict "path" .) -}}{{- end -}}
 {{- $maxIconHTML := "" -}}
-{{- with .Get "maxIcon" -}}{{- $maxIconHTML = partial "icon.html" (dict "path" . "class" "slider-endcap-icon") -}}{{- end -}}
+{{- with .Get "maxIcon" -}}{{- $maxIconHTML = partial "icon.html" (dict "path" .) -}}{{- end -}}
 
 {{- $class := "" -}}
 {{- if isset $opts "class" -}}{{- $class = printf "%v" (index $opts "class") -}}{{- end -}}

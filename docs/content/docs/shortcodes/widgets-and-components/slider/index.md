@@ -25,7 +25,7 @@ By default the shortcode renders as a full-width block. Use `width` for a narrow
 ```
 {{</* slider label="Volume" value=60 unit="%" */>}}
 
-{{</* slider label="Text size" min=10 max=24 step=1 value=16 minIcon="svg/ui-oval/align-left-02.svg" maxIcon="svg/ui-oval/align-right-01.svg" */>}}
+{{</* slider label="Text size" min=10 max=24 step=1 value=16 minIcon="svg/tabler/layout-sidebar-right.svg" maxIcon="svg/tabler/arrow-bar-to-right.svg" */>}}
 ```
 
 Basic sliders (`value` sets the initial state, `unit` suffixes the readout):
@@ -70,7 +70,7 @@ Without them the control follows the theme: CornflowerBlue, Gainsboro, and White
 
 `minIcon` and `maxIcon` draw an icon at the two ends of the track, like UISlider's `minimumValueImage` and `maximumValueImage`. They take an icon path under `static/` and resolve through `icon.html`:
 
-{{< slider label="Text size" min=10 max=24 step=1 value=16 minIcon="svg/ui-oval/align-left-02.svg" maxIcon="svg/ui-oval/align-right-01.svg" >}}
+{{< slider label="Text size" min=10 max=24 step=1 value=16 minIcon="svg/tabler/layout-sidebar-right.svg" maxIcon="svg/tabler/arrow-bar-to-right.svg" >}}
 
 ## Layout and states
 
@@ -116,7 +116,7 @@ Inline sliders side by side: {{< slider label="Left" value=30 size="small" inlin
 | `tintColor` | Minimum-track color. Default: the theme's CornflowerBlue. |
 | `trackColor` | Remaining-track color. Default: Gainsboro. |
 | `thumbColor` | Thumb color. Default: White. |
-| `minIcon`, `maxIcon` | Icon paths under `static/` drawn at the track ends, e.g. `svg/ui-oval/align-left-02.svg`; resolved by `icon.html`. |
+| `minIcon`, `maxIcon` | Icon paths under `static/` drawn at the track ends, e.g. `svg/tabler/layout-sidebar-right.svg`; resolved by `icon.html`. |
 | `disabled` | Disabled state. |
 | `name` | Form field name. |
 | `ariaLabel` | Accessible name when there is no visible label. |

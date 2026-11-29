@@ -319,20 +319,20 @@
 {{- if not $autoplayPosition -}}{{- $autoplayPosition = "top-right" -}}{{- end -}}
 
 {{- $iconDefaults := dict
-	"prev" "svg/ui-oval/chevron-left.svg"
-	"next" "svg/ui-oval/chevron-right.svg"
-	"play" "svg/ui-oval/play.svg"
-	"pause" "svg/ui-oval/pause.svg"
+	"prev" "svg/tabler/chevron-left.svg"
+	"next" "svg/tabler/chevron-right.svg"
+	"play" "svg/tabler/player-play.svg"
+	"pause" "svg/tabler/player-pause.svg"
 -}}
 {{- $icons := merge $iconDefaults (site.Params.carousel.icons | default dict) -}}
-{{- $prevIcon := partial "icon.html" (dict "path" ($icons.prev | default "svg/ui-oval/chevron-left.svg") "class" "carousel-control-icon") -}}
-{{- $nextIcon := partial "icon.html" (dict "path" ($icons.next | default "svg/ui-oval/chevron-right.svg") "class" "carousel-control-icon") -}}
-{{- $playIcon := partial "icon.html" (dict "path" ($icons.play | default "svg/ui-oval/play.svg") "class" "carousel-control-icon") -}}
+{{- $prevIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.prev | default "svg/tabler/chevron-left.svg"))) -}}
+{{- $nextIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.next | default "svg/tabler/chevron-right.svg"))) -}}
+{{- $playIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.play | default "svg/tabler/player-play.svg"))) -}}
 {{- $pauseIcon := "" -}}
 {{- with $icons.pause -}}
-	{{- $pauseIcon = partial "icon.html" (dict "path" . "class" "carousel-control-icon") -}}
+	{{- $pauseIcon = printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" .)) -}}
 {{- else -}}
-	{{- $pauseIcon = `<svg class="carousel-control-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>` -}}
+	{{- $pauseIcon = `<span class="icon-wrap carousel-control-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>` -}}
 {{- end -}}
 
 {{- $prevButtonHTML := "" -}}

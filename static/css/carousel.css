@@ -788,7 +788,7 @@
     stroke: var(--carousel-control-hover-color);
 }
 
-.carousel-autoplay .carousel-control-icon {
+.carousel-autoplay .carousel-control-icon > svg {
     width: 1.15em;
     height: 1.15em;
 }
@@ -886,7 +886,7 @@
     -webkit-backdrop-filter: none;
 }
 
-.carousel-control-icon {
+.carousel-control-icon > svg {
     display: block;
     width: var(--carousel-control-icon-size);
     height: var(--carousel-control-icon-size);
@@ -998,7 +998,7 @@
     color: var(--carousel-indicator-active-color);
 }
 
-.carousel-counter-separator {
+.carousel-counter-separator > svg {
     flex: 0 0 auto;
     width: .9em;
     height: .9em;
@@ -1100,7 +1100,7 @@
         inset: .32em;
     }
 
-    .carousel-autoplay .carousel-control-icon {
+    .carousel-autoplay .carousel-control-icon > svg {
         width: 1em;
         height: 1em;
     }
@@ -1215,7 +1215,7 @@
         inset: .3em;
     }
 
-    .carousel-autoplay .carousel-control-icon {
+    .carousel-autoplay .carousel-control-icon > svg {
         width: .95em;
         height: .95em;
     }

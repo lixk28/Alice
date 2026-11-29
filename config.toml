@@ -21,10 +21,10 @@
             mode = "hover"
         # TOC toggle icon
         [params.header.sidetoc]
-            icon = "svg/ui-oval/align-left-02.svg"
+            icon = "svg/tabler/layout-sidebar-right.svg"
         # Hamburger menu icon
         [params.header.hamburger]
-            icon = "svg/ui-oval/menu-01.svg"
+            icon = "svg/tabler/menu-2.svg"
 
     # Shared dropdown component / shortcode defaults
     [params.dropdown]
@@ -166,7 +166,7 @@
         label = "Breadcrumb"
         # Separator between crumbs: an icon path, or literal text / HTML.
         # Set it to "" to render no separator.
-        separator = "svg/ui-oval/slash-divider.svg"
+        separator = "svg/tabler/slash.svg"
 
     # Page tree navigation on docs pages. Page front matter under `treenav`
     # overrides these site params (page params win); `autoCollapse` is
@@ -240,14 +240,14 @@
             position = "center"
 
         [params.carousel.icons]
-            prev = "svg/ui-oval/chevron-left.svg"
-            next = "svg/ui-oval/chevron-right.svg"
-            play = "svg/ui-oval/play.svg"
-            pause = "svg/ui-oval/pause.svg"
+            prev = "svg/tabler/chevron-left.svg"
+            next = "svg/tabler/chevron-right.svg"
+            play = "svg/tabler/player-play.svg"
+            pause = "svg/tabler/player-pause.svg"
 
     # Link render hook
     [params.link.icons]
-        external = "svg/ui-oval/link-external-02.svg"
+        external = "svg/tabler/external-link.svg"
 
     # Admonition shortcode defaults ({admonition, note, tip, info, help, alert}).
     # All of these are fallbacks — any per-shortcode argument still wins.
@@ -265,8 +265,8 @@
 
         [params.admonition.note]
             title = "NOTE"
-            icon = "svg/ui-oval/edit-05.svg"
-            marker = "svg/ui-oval/chevron-left.svg"
+            icon = "svg/tabler/edit.svg"
+            marker = "svg/tabler/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -274,8 +274,8 @@
 
         [params.admonition.info]
             title = "INFO"
-            icon = "svg/ui-oval/info-square.svg"
-            marker = "svg/ui-oval/chevron-left.svg"
+            icon = "svg/tabler/info-circle.svg"
+            marker = "svg/tabler/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -283,8 +283,8 @@
 
         [params.admonition.tip]
             title = "TIP"
-            icon = "svg/ui-oval/lightbulb-05.svg"
-            marker = "svg/ui-oval/chevron-left.svg"
+            icon = "svg/tabler/bulb.svg"
+            marker = "svg/tabler/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -292,8 +292,8 @@
 
         [params.admonition.help]
             title = "QUESTION"
-            icon = "svg/ui-oval/help-circle.svg"
-            marker = "svg/ui-oval/chevron-left.svg"
+            icon = "svg/tabler/help-circle.svg"
+            marker = "svg/tabler/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -301,8 +301,8 @@
 
         [params.admonition.alert]
             title = "WARN"
-            icon = "svg/ui-oval/alert-triangle.svg"
-            marker = "svg/ui-oval/chevron-left.svg"
+            icon = "svg/tabler/alert-triangle.svg"
+            marker = "svg/tabler/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -311,15 +311,15 @@
     # Details shortcode defaults
     [params.details.icons]
         # Summary icon used when icon= is not passed.
-        icon = "svg/ui-oval/info-square.svg"
+        icon = "svg/tabler/info-circle.svg"
         # Collapse marker used when marker= is not passed. Admonitions use
         # params.admonition.<type>.marker instead.
-        marker = "svg/ui-oval/play.svg"
+        marker = "svg/tabler/player-play.svg"
 
     # Sidenote shortcode defaults
     [params.sidenote]
-        # sidenote icon (sprite path)
-        icon = "svg/ui-oval/pin-02.svg"
+        # sidenote icon
+        icon = "svg/tabler/pin.svg"
 
     # Attachment shortcode defaults.
     [params.attachment]
@@ -330,43 +330,45 @@
         # Icon for each attachment type. `default` is used for an unset,
         # "file", or unknown type.
         [params.attachment.iconmap]
-            default = "svg/ui-oval/file-05.svg"
-            code = "svg/ui-oval/file-code-01.svg"
-            image = "svg/ui-oval/image-01.svg"
-            tarball = "svg/ui-oval/cube-01.svg"
+            default = "svg/tabler/file-text.svg"
+            code = "svg/tabler/file-code.svg"
+            image = "svg/tabler/photo.svg"
+            tarball = "svg/tabler/box.svg"
 
     # Post metadata icons
     [params.post.meta.icons]
-        date = "svg/ui-oval/calendar.svg"
-        lastmod = "svg/ui-oval/calendar-plus-02.svg"
-        location = "svg/ui-oval/marker-pin-01.svg"
-        category = "svg/ui-oval/folder.svg"
-        tag = "svg/ui-oval/tag-01.svg"
+        date = "svg/tabler/calendar.svg"
+        lastmod = "svg/tabler/calendar-plus.svg"
+        location = "svg/tabler/map-pin.svg"
+        category = "svg/tabler/folder.svg"
+        tag = "svg/tabler/tag.svg"
 
     # Previous/next post links
     [params.post.prext.icons]
-        prev = "svg/ui-oval/align-left-01.svg"
-        next = "svg/ui-oval/align-right-01.svg"
+        prev = "svg/tabler/arrow-bar-to-left.svg"
+        next = "svg/tabler/arrow-bar-to-right.svg"
 
     # Jump to top/bottom buttons
     [params.post.jump.icons]
-        up = "svg/ui-oval/chevron-up.svg"
-        down = "svg/ui-oval/chevron-down.svg"
+        up = "svg/tabler/chevron-up.svg"
+        down = "svg/tabler/chevron-down.svg"
 
-    # Icon shortcode defaults ({{< icon >}}). Any shortcode argument wins.
+    # Icon defaults and system settings: the `icon` shortcode and every icon
+    # call site. Any shortcode argument wins over these.
     [params.icon]
-        # Icon set directory under static/svg for a bare `name`.
-        set = "ui-oval"
+        # Icon set directory for a bare `name`. Tabler is the default and is
+        # installed from @tabler/icons (mounted at assets/svg/tabler and
+        # assets/svg/tabler-filled). Optional sets: "lucide" from lucide-static;
+        # Material styles "material" (filled), "material-outlined",
+        # "material-round", "material-sharp", and "material-two-tone" from
+        # @material-design-icons/svg.
+        set = "tabler"
         # Default size (any CSS length; a bare number means px). Empty uses
         # 1em from static/css/icon.css.
         size = ""
         # Default color (any CSS color). Empty inherits the surrounding text color.
         color = ""
-        # Extra classes added to every icon.
-        class = ""
-
-    # Universal fallback path; the icon component's defaults live in params.icon above.
-    [params.icons]
+        # Fallback path used when an icon call has no `path`.
         placeholder = "svg/placeholder.svg"
 
     # Label shortcode defaults ({{< label >}}). Any shortcode argument wins.
@@ -502,9 +504,9 @@
         maxLinesOfCode = 64
 
         [params.codeblock.icons]
-            copy = "svg/ui-oval/copy-01.svg"
-            check = "svg/ui-oval/check.svg"
-            close = "svg/ui-oval/x-close.svg"
+            copy = "svg/tabler/copy.svg"
+            check = "svg/tabler/check.svg"
+            close = "svg/tabler/x.svg"
 
     [params.tex]
         # mathjax (default, client) | katex (client) | hugo (build time, hugo's transform.ToMath)
@@ -584,7 +586,7 @@
             # Heading above the pinned group; set to "" to hide the heading
             title = "Pinned"
             # Pin icon (in the heading and next to each pinned post)
-            icon = "svg/ui-oval/pin-01.svg"
+            icon = "svg/tabler/pin.svg"
 
     # waline v3 comment system
     [params.waline]
@@ -610,6 +612,36 @@
     [[module.mounts]]
         source = "assets"
         target = "assets"
+    # Lucide Icons (optional: npm install lucide-static). Selected with set="lucide".
+    [[module.mounts]]
+        source = "node_modules/lucide-static/icons"
+        target = "assets/svg/lucide"
+    # Google Material Design Icons (optional: npm install @material-design-icons/svg).
+    # Five styles, selected with params.icon.set (e.g. "material-outlined").
+    [[module.mounts]]
+        source = "node_modules/@material-design-icons/svg/filled"
+        target = "assets/svg/material"
+    [[module.mounts]]
+        source = "node_modules/@material-design-icons/svg/outlined"
+        target = "assets/svg/material-outlined"
+    [[module.mounts]]
+        source = "node_modules/@material-design-icons/svg/round"
+        target = "assets/svg/material-round"
+    [[module.mounts]]
+        source = "node_modules/@material-design-icons/svg/sharp"
+        target = "assets/svg/material-sharp"
+    [[module.mounts]]
+        source = "node_modules/@material-design-icons/svg/two-tone"
+        target = "assets/svg/material-two-tone"
+
+    # Tabler Icons (default; installed from @tabler/icons). Two styles:
+    # "tabler" (outline) and "tabler-filled".
+    [[module.mounts]]
+        source = "node_modules/@tabler/icons/icons/outline"
+        target = "assets/svg/tabler"
+    [[module.mounts]]
+        source = "node_modules/@tabler/icons/icons/filled"
+        target = "assets/svg/tabler-filled"
     [[module.mounts]]
         source = "content"
         target = "content"
@@ -695,15 +727,11 @@
 
 
 # Menu icons — params.icon is a map. Required:
-#   path = the icon's key relative to rootDir ("ui-oval/home-03.svg"), used to look up the sprite id
-#          in the shared sprite_map.json.
-# Optional (applied to the rendered <svg>):
-#   class = extra classes appended to the default "menu-icon menu-<id>-icon" (a string or a list).
-#   id    = an id for the <svg> (overrides any default).
-#   attrs = raw literal attributes appended to the <svg> (aria-hidden="true" is always present).
-# The menu header hard-codes the default class in menu-entry.html; when params.icon.class is set it is appended.
-# To add a new icon, drop its svg into a sprite source dir (see sprite.config.js `sprites`) and rerun
-# `npm run build:icons`; the id is generated automatically. Omit params.icon to use the placeholder icon.
+#   path = the icon path ("svg/tabler/home.svg", or a site-owned path such as
+#          "svg/site/camera.svg"). Tabler icons are installed from @tabler/icons.
+# To use a new Tabler icon, set path to "svg/tabler/<tabler-name>.svg"; the icon is
+# published from the `@tabler/icons` dependency. A site can also point at its own SVG
+# under static/. Omit params.icon to use the placeholder icon.
 [menu]
     [[menu.main]]
         identifier = "home"
@@ -711,7 +739,7 @@
         url = "/"
         weight = 1
         [menu.main.params.icon]
-            path = "svg/ui-oval/home-03.svg"
+            path = "svg/tabler/home.svg"
 
     [[menu.main]]
         identifier = "posts"
@@ -719,7 +747,7 @@
         url = "/posts/"
         weight = 2
         [menu.main.params.icon]
-            path = "svg/ui-oval/archive.svg"
+            path = "svg/tabler/archive.svg"
 
     [[menu.main]]
         identifier = "categories"
@@ -727,7 +755,7 @@
         url = "/categories/"
         weight = 3
         [menu.main.params.icon]
-            path = "svg/ui-oval/folder.svg"
+            path = "svg/tabler/folder.svg"
 
     [[menu.main]]
         identifier = "tags"
@@ -735,7 +763,7 @@
         url = "/tags/"
         weight = 4
         [menu.main.params.icon]
-            path = "svg/ui-oval/tag-01.svg"
+            path = "svg/tabler/tag.svg"
 
     # Optional More hub: content/more/_index.md + menu entry (section, not taxonomy).
     # Dropdown children use parent = "more" (section or taxonomy URLs both work).
@@ -745,7 +773,7 @@
     #     url = "/more/"
     #     weight = 5
     #     [menu.main.params.icon]
-    #         path = "svg/ui-oval/brackets-ellipses.svg"
+    #         path = "svg/tabler/braces.svg"
     # [[menu.main]]
     #     identifier = "gallery"
     #     name = "Gallery"
@@ -753,7 +781,7 @@
     #     parent = "more"
     #     weight = 1
     #     [menu.main.params.icon]
-    #         path = "svg/ui-oval/image-01.svg"
+    #         path = "svg/tabler/photo.svg"
     # [[menu.main]]
     #     identifier = "jokes"
     #     name = "Jokes"
@@ -761,7 +789,7 @@
     #     parent = "more"
     #     weight = 2
     #     [menu.main.params.icon]
-    #         path = "svg/ui-oval/message-smile-square.svg"
+    #         path = "svg/tabler/message.svg"
 
     # [[menu.main]]
     #     identifier = "friends"
@@ -769,7 +797,7 @@
     #     url = "/friends/"
     #     weight = 6
     #     [menu.main.params.icon]
-    #         path = "svg/ui-oval/users-01.svg"
+    #         path = "svg/tabler/users.svg"
 
     [[menu.main]]
         identifier = "about"
@@ -777,7 +805,7 @@
         url = "/about/"
         weight = 7
         [menu.main.params.icon]
-            path = "svg/ui-oval/user-01.svg"
+            path = "svg/tabler/user.svg"
 
     [[menu.main]]
         identifier = "rss"
@@ -785,7 +813,7 @@
         url = "/index.xml"
         weight = 8
         [menu.main.params.icon]
-            path = "svg/ui-oval/rss-01.svg"
+            path = "svg/tabler/rss.svg"
 
 [sitemap]
     changefreq = 'weekly'

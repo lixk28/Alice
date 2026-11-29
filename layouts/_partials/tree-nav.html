@@ -31,7 +31,7 @@ The named template recurses over the nested data; it does not read .Pages.
         <div class="tree-nav-heading{{ if $isCurrent }} tree-nav-current{{ end }}">
             <a class="tree-nav-section-link" href="{{ $page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ $page.LinkTitle | default $page.Title }}</a>
             <label class="tree-nav-toggle" for="{{ $id }}">
-                {{ partial "icon.html" (dict "path" "svg/ui-oval/chevron-right.svg" "class" "tree-nav-toggle-icon") }}
+                {{ partial "icon.html" (dict "path" "svg/tabler/chevron-right.svg") }}
             </label>
         </div>
         <div class="tree-nav-children" id="{{ $id }}-children">

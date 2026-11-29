@@ -53,12 +53,11 @@
 
 {{- $icon := "" -}}
 {{- if $showIcon -}}
-    {{- $icons := site.Params.icons | default dict -}}
+    {{- $iconParams := site.Params.icon | default dict -}}
     {{- $iconMap := $cfg.iconmap | default dict -}}
-    {{- $iconPath := index $iconMap $type | default ($iconMap.default | default ($icons.placeholder | default "svg/placeholder.svg")) -}}
-    {{- $icon = partial "icon.html" (dict
-        "path" $iconPath
-        "class" "attachment-icon") -}}
+    {{- $iconPath := index $iconMap $type | default ($iconMap.default | default ($iconParams.placeholder | default "svg/placeholder.svg")) -}}
+    {{- $icon = printf `<span class="icon-wrap attachment-icon">%s</span>` (partial "icon.html" (dict
+        "path" $iconPath)) -}}
 {{- end -}}
 
 {{- $showSize := true -}}

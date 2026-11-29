@@ -99,7 +99,7 @@ aside#sidenotes {
     }
 
     /* Add space between post-date and lastmod-date on small screens */
-    article .post-meta .post-lastmod-date-icon {
+    article .post-meta .post-lastmod-date-icon > svg {
         margin-left: 1em;
     }
 }

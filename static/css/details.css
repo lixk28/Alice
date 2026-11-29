@@ -44,9 +44,11 @@ span.ai-summary-icon-wrapper {
     align-items: center;
     justify-content: center;
 }
-span.ai-summary-icon-wrapper > svg {
+span.ai-summary-icon-wrapper svg {
     stroke-width: 2;
-    stroke: var(--font-color);
+    /* currentColor, not --font-color: admonitions color their indicator/marker
+       via `color`, and a forced stroke would override that. */
+    stroke: currentColor;
     height: var(--details-summary-icon-size);
     width: var(--details-summary-icon-size);
     margin-right: 1ch;
@@ -69,19 +71,19 @@ span.ai-summary-marker-wrapper.end {
     margin-right: 1ch;
 }
 
-span.ai-summary-marker-wrapper > svg {
+span.ai-summary-marker-wrapper svg {
     stroke-width: 2;
-    stroke: var(--font-color);
+    stroke: currentColor;
     height: var(--details-summary-marker-size);
     width: var(--details-summary-marker-size);
 }
 
-span.ai-summary-marker-wrapper > * {
+span.ai-summary-marker-wrapper svg {
     transition: 0.15s linear;
 }
-details.ai-details[open] > summary.ai-summary > span.ai-summary-marker-wrapper.clockwise > * {
+details.ai-details[open] > summary.ai-summary > span.ai-summary-marker-wrapper.clockwise svg {
     transform: rotate(90deg);
 }
-details.ai-details[open] > summary.ai-summary > span.ai-summary-marker-wrapper.counterclockwise > * {
+details.ai-details[open] > summary.ai-summary > span.ai-summary-marker-wrapper.counterclockwise svg {
     transform: rotate(-90deg);
 }

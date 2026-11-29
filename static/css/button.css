@@ -214,7 +214,7 @@
     margin: var(--button-block-margin);
 }
 
-.button-icon {
+.button-icon > svg {
     flex: none;
     width: var(--button-icon-size);
     height: var(--button-icon-size);

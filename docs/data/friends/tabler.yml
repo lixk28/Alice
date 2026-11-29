@@ -1,0 +1,9 @@
+id: tabler
+name: Tabler Icons
+tagline: Over 5,900 free, MIT-licensed SVG icons.
+avatar:
+  kind: url
+  content: https://github.com/tabler.png?size=75
+website: https://github.com/tabler/tabler-icons
+koukando: 90
+dead: false

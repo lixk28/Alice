@@ -1,0 +1,9 @@
+id: material-icons
+name: Material Icons
+tagline: Google's Material Design icon set, available as an optional icon set (Apache-2.0 licensed).
+avatar:
+  kind: url
+  content: https://fonts.gstatic.com/s/i/materialicons/apps/v1/24px.svg
+website: https://github.com/google/material-design-icons
+koukando: 90
+dead: false

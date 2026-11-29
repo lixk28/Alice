@@ -7,7 +7,7 @@
     First line
     Second line
     {{< /textfield >}}
-    {{< textfield icon="message-smile-square" placeholder="Leave a comment" />}}
+    {{< textfield icon="message" placeholder="Leave a comment" />}}
     {{< textfield label="Reply" js="console.log(el.id, el.value)" />}}
 
   Args (all optional):
@@ -18,10 +18,10 @@
     tip         — short hint below the field, inline Markdown
     rows        — initial height in text rows (default: params.textfield.rows
                   or 4); the browser sizes the box from it
-    icon        — icon path under static/, or a bare icon name such as
-                  "edit-05" (looked up in iconSet)
-    iconSet     — icon set directory under static/svg for a bare icon name
-                  (default: ui-oval)
+    icon        — icon path under static/ or assets/, or a bare icon name
+                  such as "edit" (looked up in iconSet)
+    iconSet     — icon set directory for a bare icon name
+                  (default: tabler)
     iconPos     — icon placement: start/left (default) or end/right; the icon
                   sits at the top of the block
     size        — small|s, medium|m (default), or large|l
@@ -146,7 +146,6 @@
 		"path" $iconPath
 		"name" $iconName
 		"set" $iconSet
-		"size" "var(--textfield-icon-size)"
 		"color" "currentColor"
 	) -}}
 {{- end -}}

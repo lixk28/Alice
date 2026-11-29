@@ -117,7 +117,7 @@ nav.tree-nav .tree-nav-toggle:hover {
     background-color: thistle;
 }
 
-nav.tree-nav .tree-nav-toggle-icon {
+nav.tree-nav .tree-nav-toggle > svg {
     width: 1em;
     height: 1em;
     transition: transform var(--transition-duration-normal) ease;
@@ -127,7 +127,7 @@ nav.tree-nav .tree-nav-toggle-input:checked ~ .tree-nav-heading .tree-nav-toggle
     color: navy;
 }
 
-nav.tree-nav .tree-nav-toggle-input:checked ~ .tree-nav-heading .tree-nav-toggle-icon {
+nav.tree-nav .tree-nav-toggle-input:checked ~ .tree-nav-heading .tree-nav-toggle > svg {
     transform: rotate(90deg);
 }
 
@@ -147,7 +147,7 @@ nav.tree-nav .tree-nav-toggle-input:focus-visible ~ .tree-nav-heading .tree-nav-
 
 /* The script restores the remembered branch state before the first paint;
    only the chevron rotation needs its CSS transition suppressed. */
-html.tree-nav-restoring nav.tree-nav .tree-nav-toggle-icon {
+html.tree-nav-restoring nav.tree-nav .tree-nav-toggle > svg {
     transition: none;
 }
 
@@ -223,7 +223,7 @@ details.tree-nav-mobile nav.tree-nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    nav.tree-nav .tree-nav-toggle-icon {
+    nav.tree-nav .tree-nav-toggle > svg {
         transition: none;
     }
 }

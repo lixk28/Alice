@@ -53,7 +53,7 @@
     text-overflow: ellipsis;
 }
 
-.label-icon {
+.label-icon > svg {
     flex: none;
 }
 

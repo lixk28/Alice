@@ -118,7 +118,8 @@ div.code-block-copy-icon-wrapper {
     transition: all 0.2s ease-in-out;
 }
 
-svg.code-block-copy-icon {
+.code-block-copy-icon > svg {
+    display: block;
     color: royalblue;
     stroke-width: 1;
     stroke-linecap: round;
@@ -128,8 +129,8 @@ svg.code-block-copy-icon {
     height: 3ch;
 }
 
-svg.code-block-check-icon,
-svg.code-block-close-icon {
+.code-block-check-icon > svg,
+.code-block-close-icon > svg {
     color: navy;
     stroke-width: 1;
     stroke-linecap: round;

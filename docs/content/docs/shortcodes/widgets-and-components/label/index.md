@@ -35,10 +35,10 @@ Icons can sit on the left (default) or the right:
 
 {{< label icon="check" >}}Passed{{< /label >}}
 {{< label icon="chevron-right" iconPos="right" >}}Next{{< /label >}}
-{{< label icon="info-square" iconColor="RoyalBlue" >}}Note{{< /label >}}
+{{< label icon="info-circle" iconColor="RoyalBlue" >}}Note{{< /label >}}
 {{< label icon="check" iconColor="White" backgroundColor="Navy" borderColor="Navy" color="White" >}}Done{{< /label >}}
 
-A bare `icon` value is an icon name; a path-shaped value such as `svg/ui-oval/check.svg` is used directly. `iconName` names an icon in `iconSet`.
+A bare `icon` value is an icon name; a path-shaped value such as `svg/tabler/check.svg` is used directly. `iconName` names an icon in `iconSet`.
 
 An icon-only label takes its accessible name from `ariaLabel` or `title`: {{< label icon="check" title="Done" />}}
 

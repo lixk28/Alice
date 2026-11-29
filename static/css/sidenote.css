@@ -48,7 +48,7 @@ span.sidenote-content {
     /* transition: all 0.15s ease-in-out; */
 }
 
-svg.sidenote-pin-icon {
+.sidenote-pin-icon > svg {
     stroke-width: 2;
     color: var(--font-color);
     width: var(--font-size);
@@ -74,7 +74,7 @@ span.sidenote:hover > span.sidenote-content {
     /* box-shadow: 0 8px 8px -6px slategray,
                 0 -8px 8px -6px slategray; */
 }
-span.sidenote:hover svg.sidenote-pin-icon {
+span.sidenote:hover .sidenote-pin-icon > svg {
     color: var(--sidenote-color-hover);
 }
 

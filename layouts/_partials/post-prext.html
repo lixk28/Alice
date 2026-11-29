@@ -5,14 +5,14 @@
 <div class="post-prext">
     {{- with .Page.PrevInSection -}}
     <a class="post-prev" href="{{ .RelPermalink }}">
-        {{ partial "icon.html" (dict "path" ($postPrextIcons.prev | default "svg/ui-oval/align-left-01.svg") "class" "post-prev-icon") }}
+        <span class="icon-wrap post-prev-icon">{{ partial "icon.html" (dict "path" ($postPrextIcons.prev | default "svg/tabler/arrow-bar-to-left.svg")) }}</span>
         <p class="post-prev-title">{{ .LinkTitle | markdownify }}</p>
     </a>
     {{- end -}}
     {{- with .Page.NextInSection -}}
     <a class="post-next" href="{{ .RelPermalink }}">
         <p class="post-next-title">{{ .LinkTitle | markdownify }}</p>
-        {{ partial "icon.html" (dict "path" ($postPrextIcons.next | default "svg/ui-oval/align-right-01.svg") "class" "post-next-icon") }}
+        <span class="icon-wrap post-next-icon">{{ partial "icon.html" (dict "path" ($postPrextIcons.next | default "svg/tabler/arrow-bar-to-right.svg")) }}</span>
     </a>
     {{- end -}}
 </div>

@@ -43,25 +43,25 @@
 }
 
 
-svg.admonition-icon.indicator {
+.admonition-icon.indicator > svg {
     width: var(--admonition-indicator-size);
     height: var(--admonition-indicator-size);
 }
-svg.admonition-icon.indicator.note { color: var(--admonition-note-indicator-color); }
-svg.admonition-icon.indicator.info { color: var(--admonition-info-indicator-color); }
-svg.admonition-icon.indicator.tip { color: var(--admonition-tip-indicator-color); }
-svg.admonition-icon.indicator.help { color: var(--admonition-help-indicator-color); }
-svg.admonition-icon.indicator.alert { color: var(--admonition-alert-indicator-color); }
+.admonition-icon.indicator.note > svg { color: var(--admonition-note-indicator-color); }
+.admonition-icon.indicator.info > svg { color: var(--admonition-info-indicator-color); }
+.admonition-icon.indicator.tip > svg { color: var(--admonition-tip-indicator-color); }
+.admonition-icon.indicator.help > svg { color: var(--admonition-help-indicator-color); }
+.admonition-icon.indicator.alert > svg { color: var(--admonition-alert-indicator-color); }
 
-svg.admonition-icon.marker {
+.admonition-icon.marker > svg {
     width: var(--admonition-marker-size);
     height: var(--admonition-marker-size);
 }
-svg.admonition-icon.marker.note { color: var(--admonition-note-marker-color); }
-svg.admonition-icon.marker.info { color: var(--admonition-info-marker-color); }
-svg.admonition-icon.marker.tip { color: var(--admonition-tip-marker-color); }
-svg.admonition-icon.marker.help { color: var(--admonition-help-marker-color); }
-svg.admonition-icon.marker.alert { color: var(--admonition-alert-marker-color); }
+.admonition-icon.marker.note > svg { color: var(--admonition-note-marker-color); }
+.admonition-icon.marker.info > svg { color: var(--admonition-info-marker-color); }
+.admonition-icon.marker.tip > svg { color: var(--admonition-tip-marker-color); }
+.admonition-icon.marker.help > svg { color: var(--admonition-help-marker-color); }
+.admonition-icon.marker.alert > svg { color: var(--admonition-alert-marker-color); }
 
 details.admonition {
     /* border-radius: 1ch; */

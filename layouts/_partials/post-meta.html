@@ -11,10 +11,9 @@
     {{- $lastmodDate := .page.Lastmod.Format $dateFormat -}}
     {{- printf `<%s class="post-meta-item dates">` $metaItemTag | safeHTML -}}
         {{- with $postDate -}}
-            {{- partial "icon.html" (dict
-                "path" ($postMetaIcons.date | default "svg/ui-oval/calendar.svg")
-                "class" "post-date-icon"
-            ) -}}&nbsp;<b><time class="post-date">{{ . }}</time></b>
+            <span class="icon-wrap post-date-icon">{{- partial "icon.html" (dict
+                "path" ($postMetaIcons.date | default "svg/tabler/calendar.svg")
+            ) -}}</span>&nbsp;<b><time class="post-date">{{ . }}</time></b>
         {{- end -}}
         {{- with $lastmodDate -}}
             {{- if ne . $postDate -}}
@@ -23,7 +22,7 @@
                 {{- else -}}
                     &emsp;
                 {{- end -}}
-                {{ partial "icon.html" (dict "path" ($postMetaIcons.lastmod | default "svg/ui-oval/calendar-plus-02.svg") "class" "post-lastmod-date-icon") }}
+                <span class="icon-wrap post-lastmod-date-icon">{{ partial "icon.html" (dict "path" ($postMetaIcons.lastmod | default "svg/tabler/calendar-plus.svg")) }}</span>
                 <b><time class="lastmod-date">{{ . }}</time></b>
             {{- end -}}
         {{- end -}}
@@ -39,10 +38,9 @@
         <span>{{ . | safeHTML }}</span>
     {{- end -}}
     {{- printf `<%s class="post-meta-item location">` $metaItemTag | safeHTML -}}
-        {{- partial "icon.html" (dict
-            "path" ($postMetaIcons.location | default "svg/ui-oval/marker-pin-01.svg")
-            "class" "post-location-icon"
-        ) -}}&nbsp;<span class="post-location">{{ . }}</span>
+        <span class="icon-wrap post-location-icon">{{- partial "icon.html" (dict
+            "path" ($postMetaIcons.location | default "svg/tabler/map-pin.svg")
+        ) -}}</span>&nbsp;<span class="post-location">{{ . }}</span>
     {{- printf `</%s>` $metaItemTag | safeHTML -}}
 {{- end -}}
 
@@ -51,7 +49,7 @@
         <span>{{ . | safeHTML }}</span>
     {{- end -}}
     {{- printf `<%s class="post-meta-item categories">` $metaItemTag | safeHTML -}}
-        {{ partial "icon.html" (dict "path" ($postMetaIcons.category | default "svg/ui-oval/folder.svg") "class" "post-categories-icon") }}
+        <span class="icon-wrap post-categories-icon">{{ partial "icon.html" (dict "path" ($postMetaIcons.category | default "svg/tabler/folder.svg")) }}</span>
         {{- range $index, $cat := . -}}
             {{- if eq $index 0 }}&ensp;{{ else }}&emsp;{{ end -}}
             <a href="{{ "/categories/" | relLangURL }}{{ $cat | urlize }}">[{{ $cat }}]</a>
@@ -64,7 +62,7 @@
         <span>{{ . | safeHTML }}</span>
     {{- end -}}
     {{- printf `<%s class="post-meta-item tags">` $metaItemTag | safeHTML -}}
-        {{ partial "icon.html" (dict "path" ($postMetaIcons.tag | default "svg/ui-oval/tag-01.svg") "class" "post-tags-icon") }}
+        <span class="icon-wrap post-tags-icon">{{ partial "icon.html" (dict "path" ($postMetaIcons.tag | default "svg/tabler/tag.svg")) }}</span>
         {{- range $index, $tag := . -}}
             {{- if eq $index 0 }}&ensp;{{ else }}&emsp;{{ end -}}
             <a href="{{ "/tags/" | relLangURL }}{{ $tag | urlize }}">#{{ $tag }}</a>

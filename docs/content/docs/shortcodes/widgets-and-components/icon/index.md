@@ -1,6 +1,6 @@
 ---
 title: "Icon"
-description: "Render inline SVG icons from the theme's sprite."
+description: "Render SVG icons from Tabler, Lucide, Google Material Icons, or a site-owned SVG."
 date: 2024-10-04T00:09:24+08:00
 lastmod: 2024-10-04T00:09:24+08:00
 type: docs
@@ -16,51 +16,160 @@ codeblock:
     cursed: true
 ---
 
-`icon` renders an inline SVG from the theme's icon sprite. The icon inherits the surrounding text color by default; `color` and `size` override it per use. `size` accepts any CSS length, and a bare number means pixels.
+`icon` renders an SVG icon. The icon inherits the surrounding text color by default; `color` and `size` override it per use. `size` accepts any CSS length, and a bare number means pixels.
 
-{{< icon name="lightbulb-05" >}} default size (1em)<br>
-{{< icon name="lightbulb-05" size="16" >}} 16px<br>
-{{< icon name="lightbulb-05" size="24" color="Navy" >}} 24px, Navy<br>
-{{< icon name="lightbulb-05" size="2em" color="RoyalBlue" >}} 2em, RoyalBlue
+{{< icon name="bulb" >}} default size (1em)<br>
+{{< icon name="bulb" size="16" >}} 16px<br>
+{{< icon name="bulb" size="24" color="Navy" >}} 24px, Navy<br>
+{{< icon name="bulb" size="2em" color="RoyalBlue" >}} 2em, RoyalBlue
 
-Icons flow with text too: a {{< icon name="check" color="Green" >}} check, a {{< icon name="x-close" color="Crimson" >}} cross, and a {{< icon name="info-square" color="RoyalBlue" >}} note.
+Icons flow with text too: a {{< icon name="check" color="Green" >}} check, a {{< icon name="x" color="Crimson" >}} cross, and a {{< icon name="info-circle" color="RoyalBlue" >}} note.
 
-An icon with `title` is announced as an image rather than hidden: {{< icon name="help-circle" title="Help" >}}
 
 ## Usage
 
 ```
 {{</* icon name="check" size="24" color="Navy" */>}}
 
-{{</* icon path="svg/ui-oval/check.svg" size="1.5em" */>}}
+{{</* icon path="svg/tabler/check.svg" size="1.5em" */>}}
 ```
 
-A bare `name` is looked up in `params.icon.set` (default `ui-oval`), so `name="check"` renders `svg/ui-oval/check.svg`. Use `path` for a custom icon under `static/`, or a path-shaped `name` such as `name="svg/my-set/logo.svg"`.
+A bare `name` is looked up in `params.icon.set` (default `tabler`), so `name="check"` renders `svg/tabler/check.svg`; a name ending in `.svg` is accepted too. Tabler is the default set, installed from `@tabler/icons` and mounted at `assets/svg/tabler`; no sprite build is involved. The optional Lucide (`lucide`) and Material (`material`, `material-outlined`, …) sets are selected with `set` or by changing `params.icon.set`. Use `path` for a site-owned icon under `static/` (or an asset), or for any full icon path.
 
 ## Parameters
 
 | Name | Description |
 | --- | --- |
-| `name` | Icon name in `set`, e.g. `check`; a name containing `/` or ending in `.svg` is treated as a path. |
-| `path` | Icon path relative to `static/`, e.g. `svg/ui-oval/check.svg`; wins over `name`. |
-| `set` | Icon set directory under `static/svg` for `name`. Default: `params.icon.set` or `ui-oval`. |
-| `size` | CSS length applied to width and height; a bare number means px. Default: `params.icon.size`, then `1em`. |
-| `width`, `height` | Per-dimension CSS length overrides; a bare number means px. |
-| `color` | Any CSS color (named, hex, `rgb()`, `hsl()`, or `var(--token)`). Empty inherits the text color. |
-| `class`, `id` | Extra class(es) and id on the `<svg>`. |
-| `title` | Tooltip and accessible name; renders a `<title>`. |
-| `ariaLabel` | Accessible name; defaults to `title`. Without either, the icon is `aria-hidden` and decorative. |
-| `style`, `attrs` | Extra inline CSS and raw attributes on the `<svg>`. |
-| `mapPath` | Custom `sprites.json` path, for an advanced sprite setup. |
+| `name` | Icon name in `set`, e.g. `check`; renders `svg/<set>/<name>.svg`. |
+| `path` | Icon path relative to `static/` or `assets/`, e.g. `svg/tabler/check.svg`; wins over `name`. |
+| `set` | Icon set directory for `name`. Default: `params.icon.set` or `tabler`. Built-ins: `tabler`, `tabler-filled`, `lucide`, `material`, `material-outlined`, `material-round`, `material-sharp`, `material-two-tone`. |
+| `size` | CSS length written as inline `width` and `height`; a bare number means px. Default: `params.icon.size`, then `1em`. |
+| `color` | Any CSS color (named, hex, `rgb()`, `hsl()`, or `var(--token)`), written inline. Empty inherits the text color. |
+
+## Styling
+
+Icons are decorative (`aria-hidden`). The shortcode does not take `class`, `id`, `title`, `ariaLabel`, `style`, or raw `attrs`; the renderer adds a fixed set class:
+
+```go-html-template
+{{< icon name="home" set="tabler" >}}
+```
+
+```html
+<svg class="icon icon-set-tabler" ...>
+```
+
+The built-in sets are painted in `static/css/icon.css`:
+
+| Set class | Paint |
+| --- | --- |
+| `icon-set-lucide`, `icon-set-tabler` | `fill: none; stroke: currentColor; stroke-width: 2; round caps` |
+| `icon-set-tabler-filled`, `icon-set-material*` | `fill: currentColor` |
+
+Override a family, or one placement through its container:
+
+```css
+/* the whole Tabler family */
+svg.icon-set-tabler { stroke-width: 1.5; }
+
+/* one placement */
+.my-callout svg.icon-set-tabler { color: Navy; }
+```
+
+The rules use `:where()`, so component styles (admonition colors, carousel controls, code copy buttons, …) still take precedence.
+
+A site-owned asset set can keep its source paint or add a rule for `icon-set-<set>`, using either block in `icon.css` as a template:
+
+```css
+:where(svg.icon-set-site) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+```
+
+## Tabler Icons
+
+[Tabler Icons](https://github.com/tabler/tabler-icons) are the default set. The theme depends on [`@tabler/icons`](https://www.npmjs.com/package/@tabler/icons) and mounts two styles:
+
+| Style | `set` | Icon path |
+| --- | --- | --- |
+| Outline | `tabler` | `svg/tabler/<name>.svg` |
+| Filled | `tabler-filled` | `svg/tabler-filled/<name>.svg` |
+
+{{< icon name="home" set="tabler" size="24" >}} outline
+{{< icon name="home" set="tabler-filled" size="24" >}} filled
+{{< icon name="brand-github" set="tabler" size="24" >}} brand icon
+
+Use the Tabler file names (`home`, `chevron-right`, `brand-github`) with `name`, or a full path with `path` (for example `path="svg/tabler/home.svg"`). The icons are 24×24; the outline style is stroke-based and the filled style is fill-based, and both use `currentColor`. Tabler is MIT-licensed; the npm package ships the license text.
+
+`params.icon.set` defaults to `tabler`; set it to `tabler-filled` to make the filled style the default.
+
+## Lucide icons (optional)
+
+[`lucide-static`](https://lucide.dev) is an optional Lucide set. Install it with the optional dependencies:
+
+```bash
+npm install lucide-static
+```
+
+The theme mounts `node_modules/lucide-static/icons` at `assets/svg/lucide`; select it with `set="lucide"` or change `params.icon.set`. The icon path is the Lucide file name, for example:
+
+| Lucide name | Icon path |
+| --- | --- |
+| `check` | `svg/lucide/check.svg` |
+| `triangle-alert` | `svg/lucide/triangle-alert.svg` |
+| `arrow-left-to-line` | `svg/lucide/arrow-left-to-line.svg` |
+| `circle-help` | `svg/lucide/circle-help.svg` |
+| `square-pen` | `svg/lucide/square-pen.svg` |
+
+Browse the full set at [lucide.dev/icons](https://lucide.dev/icons). Lucide is ISC-licensed; the package ships the license text.
+
+## Google Material Icons
+
+[Google Material Design Icons](https://github.com/google/material-design-icons) are available as an optional set through the [`@material-design-icons/svg`](https://github.com/marella/material-design-icons/tree/main/svg) package. Install it alongside the theme's other Node dependencies:
+
+```bash
+npm install @material-design-icons/svg
+```
+
+It is an optional dependency, so `hugo mod npm pack` does not add it; install it only when you want these icons. The theme mounts all five styles, so `set` picks one:
+
+| Style | `set` | Icon path |
+| --- | --- | --- |
+| Filled | `material` | `svg/material/<name>.svg` |
+| Outlined | `material-outlined` | `svg/material-outlined/<name>.svg` |
+| Round | `material-round` | `svg/material-round/<name>.svg` |
+| Sharp | `material-sharp` | `svg/material-sharp/<name>.svg` |
+| Two-tone | `material-two-tone` | `svg/material-two-tone/<name>.svg` |
+
+{{< icon name="home" set="material" size="24" >}} filled
+{{< icon name="home" set="material-outlined" size="24" >}} outlined
+{{< icon name="home" set="material-round" size="24" >}} round
+{{< icon name="home" set="material-sharp" size="24" >}} sharp
+{{< icon name="home" set="material-two-tone" size="24" >}} two-tone
+
+{{< icon name="favorite" set="material" color="Crimson" size="24" >}} filled and Crimson
+
+Use the Material file names (`home`, `arrow_back`, `add_circle`) with `name`, or a full path with `path` (for example `path="svg/material/home.svg"`). To make Material the default set, set `params.icon.set`, for example `material-outlined`.
+
+Material icons are filled paths; `icon.css` paints `icon-set-material*` with `fill: currentColor`, so they take the surrounding text color and `color` / `size` work exactly as for Tabler. The icons are Apache-2.0 licensed; the npm package ships the license text.
+
+## Site-owned icons
+
+A site can still use its own SVGs by putting them under `assets/` or `static/` and passing a `path` (or overriding a theme default in `params`). The SVG is referenced with `<use>`; the referenced file keeps its own `viewBox`, and the `<use>` is sized to 100% of the outer SVG, so any icon grid works. The source file keeps its own paint. Built-in sets are repainted in `icon.css`; a custom set can keep its source paint or add a rule for its `icon-set-<set>` class. Missing paths fall back to `params.icon.placeholder`.
+
+Adding another icon set needs a `module.mounts` entry under `assets/svg/<set>`; add a paint rule only if you want to override the set's own paint. `set="<set>"` then works without template changes.
 
 ## Site-wide defaults and theming
 
 ```toml
 [params.icon]
-    set = "ui-oval"
+    set = "tabler"
     size = ""
     color = ""
-    class = ""
+    placeholder = "svg/placeholder.svg"
 ```
 
-`static/css/icon.css` exposes `--icon-size`, `--icon-color`, `--icon-vertical-align`, `--icon-width`, and `--icon-height`, so a custom stylesheet can retheme every icon.
+The renderer writes width/height and color inline, like `render-image.html`; `static/css/icon.css` exposes `--icon-vertical-align` and the set rules for fill/stroke. The referenced SVG keeps its own viewBox; `<use>` fills the outer SVG.

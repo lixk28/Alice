@@ -1,5 +1,5 @@
 {{- $cfg := site.Params.admonition | default dict -}}
-{{- $icons := site.Params.icons | default dict -}}
+{{- $iconParams := site.Params.icon | default dict -}}
 {{- $type := .Get "type" | lower | default ($cfg.defaultType | default "info") -}}
 
 {{- $typeCfg := index $cfg $type -}}
@@ -9,14 +9,12 @@
 {{- $collapsible := .Get "collapsible" | default ($typeCfg.collapsible | default ($cfg.collapsible | default "no")) -}}
 {{- $open := .Get "open" | default ($typeCfg.open | default ($cfg.open | default "")) -}}
 
-{{- $icon := partial "icon.html" (dict
-    "path" ($typeCfg.icon | default ($icons.placeholder | default "svg/placeholder.svg"))
-    "class" (printf "admonition-icon indicator %s" $type)
-) -}}
-{{- $marker := partial "icon.html" (dict
-    "path" ($typeCfg.marker | default ($icons.placeholder | default "svg/placeholder.svg"))
-    "class" (printf "admonition-icon marker %s" $type)
-) -}}
+{{- $icon := printf `<span class="icon-wrap admonition-icon indicator %s">%s</span>` $type (partial "icon.html" (dict
+    "path" ($typeCfg.icon | default ($iconParams.placeholder | default "svg/placeholder.svg"))
+)) -}}
+{{- $marker := printf `<span class="icon-wrap admonition-icon marker %s">%s</span>` $type (partial "icon.html" (dict
+    "path" ($typeCfg.marker | default ($iconParams.placeholder | default "svg/placeholder.svg"))
+)) -}}
 
 {{- $params := dict
     "context" .

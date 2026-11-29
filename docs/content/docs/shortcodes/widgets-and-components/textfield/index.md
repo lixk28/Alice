@@ -42,11 +42,11 @@ She likes classic editorial layouts.
 
 ## Icon at the top
 
-`icon` takes a sprite path under `static/`, or a bare icon name such as `message-smile-square` (looked up in `iconSet`, default `ui-oval`). `iconPos` places it at the `start` (left, the default) or `end` (right); `left`/`right` and `before`/`after` are accepted as aliases. The icon aligns with the first line of the block, not the middle.
+`icon` takes an icon path under `static/` or `assets/`, or a bare icon name such as `message` (looked up in `iconSet`, default `tabler`). `iconPos` places it at the `start` (left, the default) or `end` (right); `left`/`right` and `before`/`after` are accepted as aliases. The icon aligns with the first line of the block, not the middle.
 
-{{< textfield icon="message-smile-square" rows=3 placeholder="Leave a comment" tip="The icon is decorative; give the field an ariaLabel when it has no label." />}}
+{{< textfield icon="message" rows=3 placeholder="Leave a comment" tip="The icon is decorative; give the field an ariaLabel when it has no label." />}}
 
-{{< textfield icon="svg/ui-oval/help-circle.svg" iconPos="right" rows=3 placeholder="Ask a question" ariaLabel="Your question" />}}
+{{< textfield icon="svg/tabler/help-circle.svg" iconPos="right" rows=3 placeholder="Ask a question" ariaLabel="Your question" />}}
 
 ## Rows, width, and resize
 
@@ -104,8 +104,8 @@ A script loaded this way can find the field through its `id` (`textfield-<ordina
 | `label` | Visible text above the field; inline Markdown. |
 | `tip` | Short hint below the field; inline Markdown. Linked with `aria-describedby`. |
 | `rows` | Initial height in text rows. Default: `params.textfield.rows` or `4`. |
-| `icon` | Icon path under `static/`, or a bare icon name such as `message-smile-square`; resolved by `icon.html`. |
-| `iconSet` | Icon set directory under `static/svg` for a bare icon name. Default: `ui-oval`. |
+| `icon` | Icon path under `static/` or `assets/`, or a bare icon name such as `message`; resolved by `icon.html`. |
+| `iconSet` | Icon set directory for a bare icon name. Default: `tabler`. |
 | `iconPos` | `start`/`left` (default) or `end`/`right`; `before`/`after` are aliases. |
 | `size` | `small`/`s`, `medium`/`m` (default), or `large`/`l`. Default: `params.textfield.size` or `medium`. |
 | `resize` | Native resize handle: `none`, `vertical` (default), `horizontal`, or `both`. |

@@ -174,15 +174,15 @@ Stylesheet: static/css/label.css, imported by style.css.
 {{- end -}}
 {{- $iconHTML := "" -}}
 {{- if or $iconPath $iconName -}}
-	{{- $iconHTML = partial "icon.html" (dict
+	{{- $iconHTML = printf `<span class="icon-wrap label-icon">%s</span>` (partial "icon.html" (dict
 		"path" $iconPath
 		"name" $iconName
 		"set" ($opts.iconSet | default "")
-		"size" ($opts.iconSize | default "var(--label-icon-size)")
+		"width" ($opts.iconSize | default "var(--label-icon-size)")
+		"height" ($opts.iconSize | default "var(--label-icon-size)")
 		"color" ($opts.iconColor | default "currentColor")
-		"class" "label-icon"
 		"styled" true
-	) -}}
+	)) -}}
 {{- end -}}
 
 {{- $class := $opts.class | default "" -}}

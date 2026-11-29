@@ -1,0 +1,9 @@
+id: lucide
+name: Lucide
+tagline: Beautiful & consistent icon toolkit. Theme icons are Lucide (ISC licensed).
+avatar:
+  kind: url
+  content: https://lucide.dev/logo.light.svg
+website: https://lucide.dev
+koukando: 90
+dead: false

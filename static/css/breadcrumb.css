@@ -44,8 +44,8 @@ nav#breadcrumb .breadcrumb-unmatched {
     color: var(--breadcrumb-separator-color);
 }
 
-/* home icon and separator icon (both are inline <svg> from the icon sprite) */
-svg.breadcrumb-icon {
+/* home icon and separator icon (both are inline <svg>) */
+.breadcrumb-icon > svg {
     width: 1em;
     height: 1em;
     margin-right: .25em;
@@ -53,7 +53,7 @@ svg.breadcrumb-icon {
     color: var(--breadcrumb-icon-color);
 }
 
-svg.breadcrumb-separator {
+.breadcrumb-separator > svg {
     width: .8em;
     height: .8em;
     margin: 0 .45em;
@@ -79,7 +79,7 @@ span.breadcrumb-separator-text {
         font-size: var(--font-size-tiny);
     }
 
-    svg.breadcrumb-separator {
+    .breadcrumb-separator > svg {
         margin: 0 .3em;
     }
 }

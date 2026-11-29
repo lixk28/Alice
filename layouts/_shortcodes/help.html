@@ -1,5 +1,5 @@
 {{- $cfg := site.Params.admonition | default dict -}}
-{{- $icons := site.Params.icons | default dict -}}
+{{- $iconParams := site.Params.icon | default dict -}}
 {{- $params := dict
     "context" .
     "inner" .InnerDeindent
@@ -7,8 +7,8 @@
     "summary" (.Get "title" | default (.Get 0) | default ($cfg.help.title | default ""))
     "collapsible" (.Get "collapsible" | default ($cfg.help.collapsible | default ($cfg.collapsible | default "no")))
     "open" (.Get "open" | default ($cfg.help.open | default ($cfg.open | default "")))
-    "icon" (partial "icon.html" (dict "path" ($cfg.help.icon | default ($icons.placeholder | default "svg/placeholder.svg")) "class" "admonition-icon indicator help"))
-    "marker" (partial "icon.html" (dict "path" ($cfg.help.marker | default ($icons.placeholder | default "svg/placeholder.svg")) "class" "admonition-icon marker help"))
+    "icon" (printf `<span class="icon-wrap admonition-icon indicator help">%s</span>` (partial "icon.html" (dict "path" ($cfg.help.icon | default ($iconParams.placeholder | default "svg/placeholder.svg")))))
+    "marker" (printf `<span class="icon-wrap admonition-icon marker help">%s</span>` (partial "icon.html" (dict "path" ($cfg.help.marker | default ($iconParams.placeholder | default "svg/placeholder.svg")))))
     "markerPosition" ($cfg.help.markerPosition | default ($cfg.markerPosition | default "end"))
     "markerRotation" ($cfg.help.markerRotation | default ($cfg.markerRotation | default "counterclockwise"))
 -}}

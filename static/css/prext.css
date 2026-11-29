@@ -61,8 +61,8 @@ p.post-next-title {
     margin-right: 1ch;
 }
 
-svg.post-prev-icon,
-svg.post-next-icon {
+.post-prev-icon > svg,
+.post-next-icon > svg {
     color: var(--link-color);
     stroke-width: 2;
     stroke-linecap: round;
@@ -72,9 +72,9 @@ svg.post-next-icon {
     height: 2rem;
 }
 
-svg.post-prev-icon {
+.post-prev-icon > svg {
     margin-right: auto;
 }
-svg.post-next-icon {
+.post-next-icon > svg {
     margin-left: auto;
 }

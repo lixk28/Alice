@@ -12,7 +12,7 @@ label#droptoc-btn-icon-wrapper {
     cursor: pointer;
 }
 
-svg#droptoc-btn-icon {
+label#droptoc-btn-icon-wrapper > svg {
     color: Black;
     width: var(--dropdown-toc-icon-size);
     height: var(--dropdown-toc-icon-size);

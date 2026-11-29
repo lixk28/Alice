@@ -172,11 +172,11 @@ div.post-meta-item {
     margin: .2em 0;
 }
 
-svg.post-date-icon,
-svg.post-lastmod-date-icon,
-svg.post-location-icon,
-svg.post-categories-icon,
-svg.post-tags-icon {
+.post-date-icon > svg,
+.post-lastmod-date-icon > svg,
+.post-location-icon > svg,
+.post-categories-icon > svg,
+.post-tags-icon > svg {
     position: relative;
     top: .2em;
     color: navy;

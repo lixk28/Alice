@@ -46,10 +46,9 @@
 	{{- end }}
 	<span class="carousel-counter" aria-hidden="true">
 		<span class="carousel-counter-current">{{ $current }}</span>
-		{{- partial "icon.html" (dict
-			"path" "svg/ui-oval/slash-divider.svg"
-			"class" "carousel-counter-separator"
-		) -}}
+		<span class="icon-wrap carousel-counter-separator">{{ partial "icon.html" (dict
+			"path" "svg/tabler/slash.svg"
+		) }}</span>
 		<span class="carousel-counter-total">{{ .total }}</span>
 	</span>
 	{{- else if eq $style "thumbnails" }}

@@ -3,8 +3,8 @@
 
   Usage:
     {{< textline label="Display name" placeholder="Alice" tip="Shown on your profile." >}}
-    {{< textline icon="user-01" placeholder="Username" ariaLabel="Username" >}}
-    {{< textline icon="svg/ui-oval/help-circle.svg" iconPos="right" placeholder="Ask a question" >}}
+    {{< textline icon="user" placeholder="Username" ariaLabel="Username" >}}
+    {{< textline icon="svg/tabler/help-circle.svg" iconPos="right" placeholder="Ask a question" >}}
     {{< textline label="Search" icon="search" js="console.log(el.id, el.value)" >}}
 
   Args (all optional):
@@ -13,10 +13,10 @@
                   (default: params.textline.placeholder or "")
     label       — visible text above the field, inline Markdown
     tip         — short hint below the field, inline Markdown
-    icon        — icon path under static/, or a bare icon name such as
-                  "user-01" (looked up in iconSet)
-    iconSet     — icon set directory under static/svg for a bare icon name
-                  (default: ui-oval)
+    icon        — icon path under static/ or assets/, or a bare icon name
+                  such as "user" (looked up in iconSet)
+    iconSet     — icon set directory for a bare icon name
+                  (default: tabler)
     iconPos     — icon placement: start/left (default) or end/right
     type        — native input type: text (default), search, email, url,
                   tel, or password
@@ -124,7 +124,6 @@
 		"path" $iconPath
 		"name" $iconName
 		"set" $iconSet
-		"size" "var(--textline-icon-size)"
 		"color" "currentColor"
 	) -}}
 {{- end -}}

@@ -3,24 +3,55 @@
  * `icon.html` partial. Template call sites that render an icon with their own
  * component class (menu, button, breadcrumb, …) are styled by their own sheet.
  *
- * An icon is an inline `<svg>` whose sprite symbol paints with currentColor,
- * so `--icon-color` (or the surrounding text color) themes it. Size is
- * controlled by `--icon-size`, with `--icon-width` / `--icon-height` as
- * per-dimension overrides. Every token can be re-pointed from a custom
- * stylesheet without touching the template.
+ * The renderer writes an outer `<svg>` with an `icon-set-<set>` class and a
+ * `<use>` reference sized to 100%; fill/stroke are defined per set below and
+ * inherit into the referenced SVG. Width/height and color are written inline,
+ * like render-image.html; this sheet owns vertical alignment and the set rules.
  */
 
 :root {
-    --icon-size: var(--svg-size-normal);
-    --icon-color: currentColor;
     --icon-vertical-align: -0.15em;
+}
+
+/* The renderer adds `icon-set-<set>` from svg/<set>/...; fill/stroke are
+   defined per set here, not copied from the SVG. `:where()` keeps
+   specificity at 0 so component rules (admonition colors, carousel
+   controls, code copy, …) still win. */
+
+/* Wrappers added by components that still need a class/id hook. `contents`
+   keeps the SVG as the real layout box, exactly as before. */
+.icon-wrap {
+    display: contents;
 }
 
 svg.icon {
     display: inline-block;
     flex: none;
-    width: var(--icon-width, var(--icon-size));
-    height: var(--icon-height, var(--icon-size));
-    color: var(--icon-color, currentColor);
     vertical-align: var(--icon-vertical-align);
 }
+
+/* Outline sets. */
+:where(svg.icon-set-lucide, svg.icon-set-tabler) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Filled sets (Material two-tone keeps its per-path opacity). */
+:where(
+    svg.icon-set-tabler-filled,
+    svg.icon-set-material,
+    svg.icon-set-material-outlined,
+    svg.icon-set-material-round,
+    svg.icon-set-material-sharp,
+    svg.icon-set-material-two-tone
+) {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Built-in sets are painted above. A site-owned set keeps its source paint;
+   add a rule for its icon-set-<set> class here (or in the site's stylesheet)
+   to override it, using either block above as a template. */

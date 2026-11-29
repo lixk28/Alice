@@ -4,7 +4,7 @@ a.attachment-anchor {
     transition: none !important;
 }
 
-svg.attachment-icon {
+.attachment-icon > svg {
     position: relative;
     top: .4em;
     padding-right: .1em;
@@ -27,7 +27,7 @@ span.attachment-size {
     transition: 200ms ease;
 }
 
-a.attachment-anchor:hover > svg.attachment-icon {
+a.attachment-anchor:hover > .attachment-icon > svg {
     color: blue;
     transform: rotate(3deg);
 }

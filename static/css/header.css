@@ -135,8 +135,8 @@ nav#menu > .menu-item {
     height: 100%;
 }
 
-/* and their icons (inline <svg><use>; sprite paths use stroke="currentColor", themed via the color property) */
-svg.menu-icon {
+/* and their icons (inline <svg>, themed via the color property) */
+.menu-icon > svg {
     display: inline-block;
     width: var(--menu-font-size);
     height: var(--menu-font-size);
@@ -180,7 +180,7 @@ label#hamburger-btn-icon-wrapper {
     cursor: pointer;
 }
 
-svg#hamburger-btn-icon {
+label#hamburger-btn-icon-wrapper > svg {
     color: Black;
     width: var(--hamburger-menu-icon-size);
     height: var(--hamburger-menu-icon-size);

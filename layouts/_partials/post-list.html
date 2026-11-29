@@ -30,7 +30,7 @@ configures the pinned group's heading and icon.
 {{- $pinnedPostCfg := site.Params.postlist.pinned | default dict -}}
 {{- $pinnedPostTitle := "Pinned" -}}
 {{- if isset $pinnedPostCfg "title" -}}{{- $pinnedPostTitle = $pinnedPostCfg.title -}}{{- end -}}
-{{- $pinnedPostIcon := $pinnedPostCfg.icon | default "svg/ui-oval/pin-01.svg" -}}
+{{- $pinnedPostIcon := $pinnedPostCfg.icon | default "svg/tabler/pin.svg" -}}
 
 {{- /* Pinned posts are always the first group. */ -}}
 {{- $groups := slice -}}
@@ -75,7 +75,7 @@ configures the pinned group's heading and icon.
 	{{- if $group.hasTitle }}
 	<h3{{ with $group.titleClass }} class="{{ . }}"{{ end }}>
 		{{- with $group.icon -}}
-		{{- partial "icon.html" (dict "path" . "class" "pinned-post-icon") -}}
+		{{- printf `<span class="icon-wrap pinned-post-icon">%s</span>` (partial "icon.html" (dict "path" .)) | safeHTML -}}
 		{{- end -}}
 		{{- $group.title -}}
 	</h3>

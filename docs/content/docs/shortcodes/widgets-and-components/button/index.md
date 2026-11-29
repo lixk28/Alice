@@ -72,10 +72,10 @@ Custom colors (`borderColor`, `tintColor`, `textColor`):
 
 ## Icons
 
-`icon` takes a sprite path under `static/` and resolves it through the theme's `icon.html` partial. `iconPos` is `start` (default) or `end`. An icon-only button needs `label=""` plus `ariaLabel` or `title`.
+`icon` takes an icon path under `static/` or `assets/` and resolves it through the theme's `icon.html` partial. `iconPos` is `start` (default) or `end`. An icon-only button needs `label=""` plus `ariaLabel` or `title`.
 
-{{< button label="Read the posts" href="/posts/" icon="svg/ui-oval/chevron-right.svg" iconPos="end" >}}
-{{< button label="" icon="svg/ui-oval/copy-01.svg" title="Copy something" >}}
+{{< button label="Read the posts" href="/posts/" icon="svg/tabler/chevron-right.svg" iconPos="end" >}}
+{{< button label="" icon="svg/tabler/copy.svg" title="Copy something" >}}
 
 ## JavaScript
 
@@ -113,7 +113,7 @@ The link form loads a script once per page, even when several buttons share it. 
 | `block` | Full-width button. Default: `params.button.block` or `false`. |
 | `active` | Pressed appearance; also sets `aria-pressed="true"`. |
 | `disabled` | Disabled state. |
-| `icon` | Icon path under `static/`, e.g. `svg/ui-oval/chevron-right.svg`; resolved by `icon.html`. |
+| `icon` | Icon path under `static/`, e.g. `svg/tabler/chevron-right.svg`; resolved by `icon.html`. |
 | `iconPos` | Icon placement: `start` (default) or `end`; `before`/`after` are aliases. |
 | `title` | Native tooltip, also used as the accessible name for an icon-only button. |
 | `ariaLabel` | Accessible name when the visible label is empty or differs. |

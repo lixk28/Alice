@@ -53,6 +53,9 @@ div.friend-avatar {
 }
 div.friend-avatar > img {
     width: 100%;
+    /* Small icon avatars (24px SVGs) should still read next to wordmark
+       logos; wide logos keep their natural size up to the max-width. */
+    min-width: 4em;
     height: auto;
 }
 
