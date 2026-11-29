@@ -2,7 +2,7 @@
   "name": "hugo-alice",
   "version": "1.0.0",
   "private": true,
-  "description": "Node dependencies and build tools for the Alice Hugo theme: KaTeX/MathJax assets, Tabler/Lucide/Material icons, and the TikZ pre-renderer.",
+  "description": "Node dependencies and build tools for the Alice Hugo theme: KaTeX/MathJax assets, Lucide/Tabler/Material icons, and the TikZ pre-renderer.",
   "scripts": {
     "build:tikz": "node scripts/build-tikz.js",
     "build": "npm run build:tikz && hugo",
@@ -11,15 +11,15 @@
     "serve:docs": "hugo server --source=docs --bind 0.0.0.0 --port 1314 --disableFastRender"
   },
   "dependencies": {
-    "@tabler/icons": "3.53.0",
     "katex": "0.19.1",
     "katex-hugo": "npm:katex@0.18.4",
+    "lucide-static": "1.84.0",
     "mathjax": "3.2.2",
     "pseudocode": "2.4.1"
   },
   "optionalDependencies": {
     "@material-design-icons/svg": "0.14.15",
-    "lucide-static": "1.84.0",
+    "@tabler/icons": "3.53.0",
     "node-tikzjax": "^1.0.5"
   }
 }

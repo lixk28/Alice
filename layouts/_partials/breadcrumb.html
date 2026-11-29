@@ -10,7 +10,7 @@ instead of a dead link.
 Configuration (params.breadcrumb):
   enable    (bool, default true)  : show the bar. A page's `breadcrumb: false` front matter overrides it.
   label     (string, default "Breadcrumb") : aria-label for the nav landmark.
-  separator (string, default "svg/tabler/slash.svg") : an icon path, or literal text / HTML.
+  separator (string, default "svg/lucide/slash.svg") : an icon path, or literal text / HTML.
                                      Set it to "" to render no separator.
 
 The Home crumb's text and icon come from the menu.main Home entry. A page may override the current
@@ -45,7 +45,7 @@ crumb through front matter:
 {{- if $enabled -}}
 
 {{- $label := $config.label | default "Breadcrumb" -}}
-{{- $separator := "svg/tabler/slash.svg" -}}
+{{- $separator := "svg/lucide/slash.svg" -}}
 {{- if isset $config "separator" -}}{{- $separator = $config.separator -}}{{- end -}}
 {{- $pageTitle := "" -}}
 {{- with $pageConfig.label -}}{{- $label = . -}}{{- end -}}

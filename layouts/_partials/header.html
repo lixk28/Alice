@@ -8,7 +8,7 @@
 	<div id="header-bg"></div>
 	{{- if .Params.toc.show -}}
 	<label id="droptoc-btn-icon-wrapper" for="droptoc-btn">
-		{{ partial "icon.html" (dict "path" ($sidetoc.icon | default "svg/tabler/layout-sidebar-right.svg")) }}
+		{{ partial "icon.html" (dict "path" ($sidetoc.icon | default "svg/lucide/panel-right.svg")) }}
 	</label>
 	<input type="checkbox" id="droptoc-btn" name="droptoc-btn">
 	<aside id="droptoc">

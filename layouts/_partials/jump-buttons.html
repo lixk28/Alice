@@ -3,10 +3,10 @@
 {{- $jumpIcons := $jump.icons | default dict -}}
 <div class="jump-buttons">
     <button id="jump-top" class="jump-btn jump-top" title="Jump to top">
-        {{ partial "icon.html" (dict "path" ($jumpIcons.up | default "svg/tabler/chevron-up.svg")) }}
+        {{ partial "icon.html" (dict "path" ($jumpIcons.up | default "svg/lucide/chevron-up.svg")) }}
     </button>
     <button id="jump-bottom" class="jump-btn jump-bottom" title="Jump to bottom">
-        {{ partial "icon.html" (dict "path" ($jumpIcons.down | default "svg/tabler/chevron-down.svg")) }}
+        {{ partial "icon.html" (dict "path" ($jumpIcons.down | default "svg/lucide/chevron-down.svg")) }}
     </button>
 </div>
 <script src="{{ "js/jumpButtons.js" | relURL }}"></script>

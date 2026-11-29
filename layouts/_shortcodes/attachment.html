@@ -3,7 +3,9 @@
 
   Args:
     path     — resource path (required)
-    type     — icon key in params.attachment.iconmap (default: "default")
+    type     — icon key in params.attachment.iconmap; when omitted, the
+               file extension picks the key ("link" for a remote URL with
+               no extension, "default" otherwise)
     name     — link label (default: path.Base path)
     location — "page" | "global" | "remote" (default: "page"); remote
                files are linked directly instead of fetched at build time
@@ -15,9 +17,27 @@
 */ -}}
 
 {{- $path := .Get "path" -}}
-{{- $type := .Get "type" | default "default" | lower -}}
 {{- $name := .Get "name" | default (path.Base $path) -}}
 {{- $location := .Get "location" | default "page" -}}
+{{- $type := .Get "type" -}}
+{{- if $type -}}
+    {{- $type = $type | lower -}}
+{{- else -}}
+    {{/* A remote URL may carry a query string or fragment after the name. */}}
+    {{- $extPath := $path -}}
+    {{- if eq $location "remote" -}}
+        {{- $extPath = index (split $extPath "?") 0 -}}
+        {{- $extPath = index (split $extPath "#") 0 -}}
+    {{- end -}}
+    {{- $type = strings.TrimPrefix "." (path.Ext $extPath) | lower -}}
+    {{- if not $type -}}
+        {{- if eq $location "remote" -}}
+            {{- $type = "link" -}}
+        {{- else -}}
+            {{- $type = "default" -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
 
 {{- $res := false -}}
 {{- $href := "" -}}
@@ -35,7 +55,11 @@
     {{- $href = .RelPermalink -}}
 {{- end -}}
 {{- if not $href -}}
-    {{- errorf "Attachment %q not found." $path -}}
+    {{- if $res -}}
+        {{- errorf "Attachment %q has no published URL; a Markdown file in a page bundle is not published. Put it under assets/ and use location=\"global\", or link it remotely." $path -}}
+    {{- else -}}
+        {{- errorf "Attachment %q not found." $path -}}
+    {{- end -}}
 {{- end -}}
 
 {{- $cfg := site.Params.attachment | default dict -}}

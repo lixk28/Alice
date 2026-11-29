@@ -319,15 +319,15 @@
 {{- if not $autoplayPosition -}}{{- $autoplayPosition = "top-right" -}}{{- end -}}
 
 {{- $iconDefaults := dict
-	"prev" "svg/tabler/chevron-left.svg"
-	"next" "svg/tabler/chevron-right.svg"
-	"play" "svg/tabler/player-play.svg"
-	"pause" "svg/tabler/player-pause.svg"
+	"prev" "svg/lucide/chevron-left.svg"
+	"next" "svg/lucide/chevron-right.svg"
+	"play" "svg/lucide/play.svg"
+	"pause" "svg/lucide/pause.svg"
 -}}
 {{- $icons := merge $iconDefaults (site.Params.carousel.icons | default dict) -}}
-{{- $prevIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.prev | default "svg/tabler/chevron-left.svg"))) -}}
-{{- $nextIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.next | default "svg/tabler/chevron-right.svg"))) -}}
-{{- $playIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.play | default "svg/tabler/player-play.svg"))) -}}
+{{- $prevIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.prev | default "svg/lucide/chevron-left.svg"))) -}}
+{{- $nextIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.next | default "svg/lucide/chevron-right.svg"))) -}}
+{{- $playIcon := printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" ($icons.play | default "svg/lucide/play.svg"))) -}}
 {{- $pauseIcon := "" -}}
 {{- with $icons.pause -}}
 	{{- $pauseIcon = printf `<span class="icon-wrap carousel-control-icon">%s</span>` (partial "icon.html" (dict "path" .)) -}}

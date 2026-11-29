@@ -472,8 +472,8 @@ Set defaults under `params.carousel` in the site configuration. Autoplay, naviga
         position = "center"
 
     [params.carousel.icons]
-        prev = "svg/tabler/chevron-left.svg"
-        next = "svg/tabler/chevron-right.svg"
-        play = "svg/tabler/player-play.svg"
-        pause = "svg/tabler/player-pause.svg"
+        prev = "svg/lucide/chevron-left.svg"
+        next = "svg/lucide/chevron-right.svg"
+        play = "svg/lucide/play.svg"
+        pause = "svg/lucide/pause.svg"
 ```

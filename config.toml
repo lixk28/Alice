@@ -21,10 +21,10 @@
             mode = "hover"
         # TOC toggle icon
         [params.header.sidetoc]
-            icon = "svg/tabler/layout-sidebar-right.svg"
+            icon = "svg/lucide/panel-right.svg"
         # Hamburger menu icon
         [params.header.hamburger]
-            icon = "svg/tabler/menu-2.svg"
+            icon = "svg/lucide/menu.svg"
 
     # Shared dropdown component / shortcode defaults
     [params.dropdown]
@@ -166,7 +166,7 @@
         label = "Breadcrumb"
         # Separator between crumbs: an icon path, or literal text / HTML.
         # Set it to "" to render no separator.
-        separator = "svg/tabler/slash.svg"
+        separator = "svg/lucide/slash.svg"
 
     # Page tree navigation on docs pages. Page front matter under `treenav`
     # overrides these site params (page params win); `autoCollapse` is
@@ -240,14 +240,14 @@
             position = "center"
 
         [params.carousel.icons]
-            prev = "svg/tabler/chevron-left.svg"
-            next = "svg/tabler/chevron-right.svg"
-            play = "svg/tabler/player-play.svg"
-            pause = "svg/tabler/player-pause.svg"
+            prev = "svg/lucide/chevron-left.svg"
+            next = "svg/lucide/chevron-right.svg"
+            play = "svg/lucide/play.svg"
+            pause = "svg/lucide/pause.svg"
 
     # Link render hook
     [params.link.icons]
-        external = "svg/tabler/external-link.svg"
+        external = "svg/lucide/external-link.svg"
 
     # Admonition shortcode defaults ({admonition, note, tip, info, help, alert}).
     # All of these are fallbacks — any per-shortcode argument still wins.
@@ -265,8 +265,8 @@
 
         [params.admonition.note]
             title = "NOTE"
-            icon = "svg/tabler/edit.svg"
-            marker = "svg/tabler/chevron-left.svg"
+            icon = "svg/lucide/square-pen.svg"
+            marker = "svg/lucide/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -274,8 +274,8 @@
 
         [params.admonition.info]
             title = "INFO"
-            icon = "svg/tabler/info-circle.svg"
-            marker = "svg/tabler/chevron-left.svg"
+            icon = "svg/lucide/info.svg"
+            marker = "svg/lucide/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -283,8 +283,8 @@
 
         [params.admonition.tip]
             title = "TIP"
-            icon = "svg/tabler/bulb.svg"
-            marker = "svg/tabler/chevron-left.svg"
+            icon = "svg/lucide/lightbulb.svg"
+            marker = "svg/lucide/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -292,8 +292,8 @@
 
         [params.admonition.help]
             title = "QUESTION"
-            icon = "svg/tabler/help-circle.svg"
-            marker = "svg/tabler/chevron-left.svg"
+            icon = "svg/lucide/circle-help.svg"
+            marker = "svg/lucide/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -301,8 +301,8 @@
 
         [params.admonition.alert]
             title = "WARN"
-            icon = "svg/tabler/alert-triangle.svg"
-            marker = "svg/tabler/chevron-left.svg"
+            icon = "svg/lucide/triangle-alert.svg"
+            marker = "svg/lucide/chevron-left.svg"
             collapsible = false
             open = false
             markerPosition = "end"
@@ -311,15 +311,15 @@
     # Details shortcode defaults
     [params.details.icons]
         # Summary icon used when icon= is not passed.
-        icon = "svg/tabler/info-circle.svg"
+        icon = "svg/lucide/info.svg"
         # Collapse marker used when marker= is not passed. Admonitions use
         # params.admonition.<type>.marker instead.
-        marker = "svg/tabler/player-play.svg"
+        marker = "svg/lucide/play.svg"
 
     # Sidenote shortcode defaults
     [params.sidenote]
         # sidenote icon
-        icon = "svg/tabler/pin.svg"
+        icon = "svg/lucide/pin.svg"
 
     # Attachment shortcode defaults.
     [params.attachment]
@@ -327,42 +327,119 @@
         showIcon = true
         # Show the file size next to the attachment name.
         showSize = true
-        # Icon for each attachment type. `default` is used for an unset,
-        # "file", or unknown type.
+        # Icon for each file type. When the shortcode has no `type`, it reads
+        # the lower-case extension from `path` and looks it up here; passing
+        # `type` overrides the extension. `default` covers an unknown
+        # extension and `link` a remote URL without one.
         [params.attachment.iconmap]
-            default = "svg/tabler/file-text.svg"
-            code = "svg/tabler/file-code.svg"
-            image = "svg/tabler/photo.svg"
-            tarball = "svg/tabler/box.svg"
+            default = "svg/lucide/file.svg"
+            file = "svg/lucide/file.svg"
+            link = "svg/lucide/link.svg"
+
+            # Text
+            text = "svg/lucide/file-text.svg"
+            txt = "svg/lucide/file-text.svg"
+            md = "svg/lucide/file-text.svg"
+            markdown = "svg/lucide/file-text.svg"
+
+            # Documents
+            document = "svg/lucide/file-text.svg"
+            doc = "svg/lucide/file-text.svg"
+            docx = "svg/lucide/file-text.svg"
+            pdf = "svg/lucide/file-text.svg"
+
+            # Spreadsheets
+            spreadsheet = "svg/lucide/file-spreadsheet.svg"
+            xls = "svg/lucide/file-spreadsheet.svg"
+            xlsx = "svg/lucide/file-spreadsheet.svg"
+            csv = "svg/lucide/file-spreadsheet.svg"
+
+            # Presentations
+            presentation = "svg/lucide/file-chart-column.svg"
+            ppt = "svg/lucide/file-chart-column.svg"
+            pptx = "svg/lucide/file-chart-column.svg"
+
+            # Ebooks
+            ebook = "svg/lucide/book.svg"
+            epub = "svg/lucide/book.svg"
+
+            # Archives
+            archive = "svg/lucide/file-archive.svg"
+            tarball = "svg/lucide/file-archive.svg"
+            zip = "svg/lucide/file-archive.svg"
+            rar = "svg/lucide/file-archive.svg"
+            7z = "svg/lucide/file-archive.svg"
+            tar = "svg/lucide/file-archive.svg"
+            gz = "svg/lucide/file-archive.svg"
+
+            # Images
+            image = "svg/lucide/file-image.svg"
+            jpg = "svg/lucide/file-image.svg"
+            jpeg = "svg/lucide/file-image.svg"
+            png = "svg/lucide/file-image.svg"
+            gif = "svg/lucide/file-image.svg"
+            webp = "svg/lucide/file-image.svg"
+            svg = "svg/lucide/file-image.svg"
+
+            # Audio
+            audio = "svg/lucide/file-audio.svg"
+            mp3 = "svg/lucide/file-audio.svg"
+            wav = "svg/lucide/file-audio.svg"
+            ogg = "svg/lucide/file-audio.svg"
+
+            # Video
+            video = "svg/lucide/file-video.svg"
+            mp4 = "svg/lucide/file-video.svg"
+            mov = "svg/lucide/file-video.svg"
+            mkv = "svg/lucide/file-video.svg"
+
+            # Code
+            code = "svg/lucide/file-code.svg"
+            html = "svg/lucide/file-code.svg"
+            css = "svg/lucide/file-code.svg"
+            js = "svg/lucide/file-code.svg"
+            ts = "svg/lucide/file-code.svg"
+            json = "svg/lucide/file-braces.svg"
+            yaml = "svg/lucide/file-cog.svg"
+            yml = "svg/lucide/file-cog.svg"
+            py = "svg/lucide/file-code.svg"
+            cpp = "svg/lucide/file-code.svg"
+            sh = "svg/lucide/file-terminal.svg"
+            sql = "svg/lucide/file-database.svg"
+
+            # Fonts
+            font = "svg/lucide/file-type.svg"
+            ttf = "svg/lucide/file-type.svg"
+            otf = "svg/lucide/file-type.svg"
 
     # Post metadata icons
     [params.post.meta.icons]
-        date = "svg/tabler/calendar.svg"
-        lastmod = "svg/tabler/calendar-plus.svg"
-        location = "svg/tabler/map-pin.svg"
-        category = "svg/tabler/folder.svg"
-        tag = "svg/tabler/tag.svg"
+        date = "svg/lucide/calendar.svg"
+        lastmod = "svg/lucide/calendar-plus.svg"
+        location = "svg/lucide/map-pin.svg"
+        category = "svg/lucide/folder.svg"
+        tag = "svg/lucide/tag.svg"
 
     # Previous/next post links
     [params.post.prext.icons]
-        prev = "svg/tabler/arrow-bar-to-left.svg"
-        next = "svg/tabler/arrow-bar-to-right.svg"
+        prev = "svg/lucide/arrow-left-to-line.svg"
+        next = "svg/lucide/arrow-right-to-line.svg"
 
     # Jump to top/bottom buttons
     [params.post.jump.icons]
-        up = "svg/tabler/chevron-up.svg"
-        down = "svg/tabler/chevron-down.svg"
+        up = "svg/lucide/chevron-up.svg"
+        down = "svg/lucide/chevron-down.svg"
 
     # Icon defaults and system settings: the `icon` shortcode and every icon
     # call site. Any shortcode argument wins over these.
     [params.icon]
-        # Icon set directory for a bare `name`. Tabler is the default and is
-        # installed from @tabler/icons (mounted at assets/svg/tabler and
-        # assets/svg/tabler-filled). Optional sets: "lucide" from lucide-static;
-        # Material styles "material" (filled), "material-outlined",
-        # "material-round", "material-sharp", and "material-two-tone" from
+        # Icon set directory for a bare `name`. Lucide is the default and is
+        # installed from lucide-static (mounted at assets/svg/lucide). Optional
+        # sets: "tabler" and "tabler-filled" from @tabler/icons; Material styles
+        # "material" (filled), "material-outlined", "material-round",
+        # "material-sharp", and "material-two-tone" from
         # @material-design-icons/svg.
-        set = "tabler"
+        set = "lucide"
         # Default size (any CSS length; a bare number means px). Empty uses
         # 1em from static/css/icon.css.
         size = ""
@@ -504,9 +581,9 @@
         maxLinesOfCode = 64
 
         [params.codeblock.icons]
-            copy = "svg/tabler/copy.svg"
-            check = "svg/tabler/check.svg"
-            close = "svg/tabler/x.svg"
+            copy = "svg/lucide/copy.svg"
+            check = "svg/lucide/check.svg"
+            close = "svg/lucide/x.svg"
 
     [params.tex]
         # mathjax (default, client) | katex (client) | hugo (build time, hugo's transform.ToMath)
@@ -586,7 +663,7 @@
             # Heading above the pinned group; set to "" to hide the heading
             title = "Pinned"
             # Pin icon (in the heading and next to each pinned post)
-            icon = "svg/tabler/pin.svg"
+            icon = "svg/lucide/pin.svg"
 
     # waline v3 comment system
     [params.waline]
@@ -612,7 +689,7 @@
     [[module.mounts]]
         source = "assets"
         target = "assets"
-    # Lucide Icons (optional: npm install lucide-static). Selected with set="lucide".
+    # Lucide Icons (default; installed from lucide-static).
     [[module.mounts]]
         source = "node_modules/lucide-static/icons"
         target = "assets/svg/lucide"
@@ -634,7 +711,7 @@
         source = "node_modules/@material-design-icons/svg/two-tone"
         target = "assets/svg/material-two-tone"
 
-    # Tabler Icons (default; installed from @tabler/icons). Two styles:
+    # Tabler Icons (optional; installed from @tabler/icons). Two styles:
     # "tabler" (outline) and "tabler-filled".
     [[module.mounts]]
         source = "node_modules/@tabler/icons/icons/outline"
@@ -727,10 +804,10 @@
 
 
 # Menu icons — params.icon is a map. Required:
-#   path = the icon path ("svg/tabler/home.svg", or a site-owned path such as
-#          "svg/site/camera.svg"). Tabler icons are installed from @tabler/icons.
-# To use a new Tabler icon, set path to "svg/tabler/<tabler-name>.svg"; the icon is
-# published from the `@tabler/icons` dependency. A site can also point at its own SVG
+#   path = the icon path ("svg/lucide/house.svg", or a site-owned path such as
+#          "svg/site/camera.svg"). Lucide icons are installed from lucide-static.
+# To use a new Lucide icon, set path to "svg/lucide/<lucide-name>.svg"; the icon is
+# published from the `lucide-static` dependency. A site can also point at its own SVG
 # under static/. Omit params.icon to use the placeholder icon.
 [menu]
     [[menu.main]]
@@ -739,7 +816,7 @@
         url = "/"
         weight = 1
         [menu.main.params.icon]
-            path = "svg/tabler/home.svg"
+            path = "svg/lucide/house.svg"
 
     [[menu.main]]
         identifier = "posts"
@@ -747,7 +824,7 @@
         url = "/posts/"
         weight = 2
         [menu.main.params.icon]
-            path = "svg/tabler/archive.svg"
+            path = "svg/lucide/archive.svg"
 
     [[menu.main]]
         identifier = "categories"
@@ -755,7 +832,7 @@
         url = "/categories/"
         weight = 3
         [menu.main.params.icon]
-            path = "svg/tabler/folder.svg"
+            path = "svg/lucide/folder.svg"
 
     [[menu.main]]
         identifier = "tags"
@@ -763,7 +840,7 @@
         url = "/tags/"
         weight = 4
         [menu.main.params.icon]
-            path = "svg/tabler/tag.svg"
+            path = "svg/lucide/tag.svg"
 
     # Optional More hub: content/more/_index.md + menu entry (section, not taxonomy).
     # Dropdown children use parent = "more" (section or taxonomy URLs both work).
@@ -773,7 +850,7 @@
     #     url = "/more/"
     #     weight = 5
     #     [menu.main.params.icon]
-    #         path = "svg/tabler/braces.svg"
+    #         path = "svg/lucide/braces.svg"
     # [[menu.main]]
     #     identifier = "gallery"
     #     name = "Gallery"
@@ -781,7 +858,7 @@
     #     parent = "more"
     #     weight = 1
     #     [menu.main.params.icon]
-    #         path = "svg/tabler/photo.svg"
+    #         path = "svg/lucide/image.svg"
     # [[menu.main]]
     #     identifier = "jokes"
     #     name = "Jokes"
@@ -789,7 +866,7 @@
     #     parent = "more"
     #     weight = 2
     #     [menu.main.params.icon]
-    #         path = "svg/tabler/message.svg"
+    #         path = "svg/lucide/sticker.svg"
 
     # [[menu.main]]
     #     identifier = "friends"
@@ -797,7 +874,7 @@
     #     url = "/friends/"
     #     weight = 6
     #     [menu.main.params.icon]
-    #         path = "svg/tabler/users.svg"
+    #         path = "svg/lucide/users.svg"
 
     [[menu.main]]
         identifier = "about"
@@ -805,7 +882,7 @@
         url = "/about/"
         weight = 7
         [menu.main.params.icon]
-            path = "svg/tabler/user.svg"
+            path = "svg/lucide/user.svg"
 
     [[menu.main]]
         identifier = "rss"
@@ -813,7 +890,7 @@
         url = "/index.xml"
         weight = 8
         [menu.main.params.icon]
-            path = "svg/tabler/rss.svg"
+            path = "svg/lucide/rss.svg"
 
 [sitemap]
     changefreq = 'weekly'

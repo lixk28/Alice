@@ -8,12 +8,12 @@ inlined. The referenced SVG keeps its own `viewBox`, and `<use>` is sized to
 (`aria-hidden`).
 
 Parameters (flat dict, all optional):
-  path      — icon path relative to static/ or assets/, e.g. "svg/tabler/check.svg"; wins over name.
+  path      — icon path relative to static/ or assets/, e.g. "svg/lucide/check.svg"; wins over name.
   name      — icon name inside `set`; the renderer builds `svg/<set>/<name>.svg`.
-  set       — icon set directory for `name`. Default: params.icon.set or "tabler".
-              Built-ins: tabler, tabler-filled, lucide, material,
+  set       — icon set directory for `name`. Default: params.icon.set or "lucide".
+              Built-ins: lucide, tabler, tabler-filled, material,
               material-outlined, material-round, material-sharp,
-              material-two-tone (Lucide and Material are optional).
+              material-two-tone (Tabler and Material are optional).
   width     — CSS width (a bare number means px).
   height    — CSS height (a bare number means px); styled icons default both
               to params.icon.size or 1em.
@@ -30,10 +30,10 @@ Stylesheet: static/css/icon.css, imported by style.css.
 {{- $styled := in (slice "true" "yes" "1" "on") (lower (printf "%v" ($ctx.styled | default false))) -}}
 {{- $site := site.Params.icon | default dict -}}
 
-{{- $setDefault := "tabler" -}}
-{{- if $styled -}}{{- $setDefault = index $site "set" | default "tabler" -}}{{- end -}}
+{{- $setDefault := "lucide" -}}
+{{- if $styled -}}{{- $setDefault = index $site "set" | default "lucide" -}}{{- end -}}
 {{- $set := trim (printf "%v" ($ctx.set | default $setDefault)) " \t\r\n/" -}}
-{{- if not $set -}}{{- $set = "tabler" -}}{{- end -}}
+{{- if not $set -}}{{- $set = "lucide" -}}{{- end -}}
 
 {{- /* width / height: a bare number means px; other values must be a plain
        CSS length, var(--token), or calc()/clamp()/min()/max(). Styled icons

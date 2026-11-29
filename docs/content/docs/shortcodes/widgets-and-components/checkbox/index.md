@@ -16,7 +16,7 @@ codeblock:
     cursed: true
 ---
 
-`checkbox` renders a theme-styled checkbox: a small square box with a thin SlateGray border and an inset shadow that fills with the theme's CornflowerBlue and shows the theme's `svg/tabler/check.svg` check mark when selected. It is a native `<input type="checkbox">` under the styled box, so it works without JavaScript, is reachable with <kbd>Tab</kbd>, and toggles with <kbd>Space</kbd>. The `label` accepts inline Markdown.
+`checkbox` renders a theme-styled checkbox: a small square box with a thin SlateGray border and an inset shadow that fills with the theme's CornflowerBlue and shows the theme's `svg/lucide/check.svg` check mark when selected. It is a native `<input type="checkbox">` under the styled box, so it works without JavaScript, is reachable with <kbd>Tab</kbd>, and toggles with <kbd>Space</kbd>. The `label` accepts inline Markdown.
 
 ## Usage
 

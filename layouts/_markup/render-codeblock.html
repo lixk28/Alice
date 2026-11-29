@@ -19,9 +19,9 @@
 {{ if $copyable }}
 
 
-    {{ $copySVG := printf `<span class="icon-wrap code-block-copy-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.copy | default "svg/tabler/copy.svg"))) }}
-    {{ $checkSVG := printf `<span class="icon-wrap code-block-check-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.check | default "svg/tabler/check.svg"))) }}
-    {{ $closeSVG := printf `<span class="icon-wrap code-block-close-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.close | default "svg/tabler/x.svg"))) }}
+    {{ $copySVG := printf `<span class="icon-wrap code-block-copy-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.copy | default "svg/lucide/copy.svg"))) }}
+    {{ $checkSVG := printf `<span class="icon-wrap code-block-check-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.check | default "svg/lucide/check.svg"))) }}
+    {{ $closeSVG := printf `<span class="icon-wrap code-block-close-icon">%s</span>` (partial "icon.html" (dict "path" ($codeblockIcons.close | default "svg/lucide/x.svg"))) }}
 
     {{ $noLineNumber := or (not (isset .Options "linenos")) (eq .Options.linenos false) }}
     {{ $chromaElement := cond $noLineNumber `<pre tabindex="0" class="chroma">` `<div class="chroma">` }}

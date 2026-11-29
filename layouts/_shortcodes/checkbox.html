@@ -236,7 +236,7 @@
 		{{- if $disabled }} disabled{{ end }}
 		{{- with $ariaLabel }} aria-label="{{ . }}"{{ end }}>
 	<span class="checkbox-box" aria-hidden="true">
-		{{- printf `<span class="icon-wrap checkbox-mark">%s</span>` (partial "icon.html" (dict "path" "svg/tabler/check.svg")) | safeHTML -}}
+		{{- printf `<span class="icon-wrap checkbox-mark">%s</span>` (partial "icon.html" (dict "path" "svg/lucide/check.svg")) | safeHTML -}}
 	</span>
 	{{- with $labelHTML }}
 	<span class="checkbox-label">{{ . | safeHTML }}</span>

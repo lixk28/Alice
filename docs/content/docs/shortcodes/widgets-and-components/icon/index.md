@@ -1,6 +1,6 @@
 ---
 title: "Icon"
-description: "Render SVG icons from Tabler, Lucide, Google Material Icons, or a site-owned SVG."
+description: "Render SVG icons from Lucide, Tabler, Google Material Icons, or a site-owned SVG."
 date: 2024-10-04T00:09:24+08:00
 lastmod: 2024-10-04T00:09:24+08:00
 type: docs
@@ -18,12 +18,12 @@ codeblock:
 
 `icon` renders an SVG icon. The icon inherits the surrounding text color by default; `color` and `size` override it per use. `size` accepts any CSS length, and a bare number means pixels.
 
-{{< icon name="bulb" >}} default size (1em)<br>
-{{< icon name="bulb" size="16" >}} 16px<br>
-{{< icon name="bulb" size="24" color="Navy" >}} 24px, Navy<br>
-{{< icon name="bulb" size="2em" color="RoyalBlue" >}} 2em, RoyalBlue
+{{< icon name="lightbulb" >}} default size (1em)<br>
+{{< icon name="lightbulb" size="16" >}} 16px<br>
+{{< icon name="lightbulb" size="24" color="Navy" >}} 24px, Navy<br>
+{{< icon name="lightbulb" size="2em" color="RoyalBlue" >}} 2em, RoyalBlue
 
-Icons flow with text too: a {{< icon name="check" color="Green" >}} check, a {{< icon name="x" color="Crimson" >}} cross, and a {{< icon name="info-circle" color="RoyalBlue" >}} note.
+Icons flow with text too: a {{< icon name="check" color="Green" >}} check, a {{< icon name="x" color="Crimson" >}} cross, and a {{< icon name="info" color="RoyalBlue" >}} note.
 
 
 ## Usage
@@ -31,18 +31,18 @@ Icons flow with text too: a {{< icon name="check" color="Green" >}} check, a {{<
 ```
 {{</* icon name="check" size="24" color="Navy" */>}}
 
-{{</* icon path="svg/tabler/check.svg" size="1.5em" */>}}
+{{</* icon path="svg/lucide/check.svg" size="1.5em" */>}}
 ```
 
-A bare `name` is looked up in `params.icon.set` (default `tabler`), so `name="check"` renders `svg/tabler/check.svg`; a name ending in `.svg` is accepted too. Tabler is the default set, installed from `@tabler/icons` and mounted at `assets/svg/tabler`; no sprite build is involved. The optional Lucide (`lucide`) and Material (`material`, `material-outlined`, …) sets are selected with `set` or by changing `params.icon.set`. Use `path` for a site-owned icon under `static/` (or an asset), or for any full icon path.
+A bare `name` is looked up in `params.icon.set` (default `lucide`), so `name="check"` renders `svg/lucide/check.svg`; a name ending in `.svg` is accepted too. Lucide is the default set, installed from `lucide-static` and mounted at `assets/svg/lucide`; no sprite build is involved. The optional Tabler (`tabler`, `tabler-filled`) and Material (`material`, `material-outlined`, …) sets are selected with `set` or by changing `params.icon.set`. Use `path` for a site-owned icon under `static/` (or an asset), or for any full icon path.
 
 ## Parameters
 
 | Name | Description |
 | --- | --- |
 | `name` | Icon name in `set`, e.g. `check`; renders `svg/<set>/<name>.svg`. |
-| `path` | Icon path relative to `static/` or `assets/`, e.g. `svg/tabler/check.svg`; wins over `name`. |
-| `set` | Icon set directory for `name`. Default: `params.icon.set` or `tabler`. Built-ins: `tabler`, `tabler-filled`, `lucide`, `material`, `material-outlined`, `material-round`, `material-sharp`, `material-two-tone`. |
+| `path` | Icon path relative to `static/` or `assets/`, e.g. `svg/lucide/check.svg`; wins over `name`. |
+| `set` | Icon set directory for `name`. Default: `params.icon.set` or `lucide`. Built-ins: `lucide`, `tabler`, `tabler-filled`, `material`, `material-outlined`, `material-round`, `material-sharp`, `material-two-tone`. |
 | `size` | CSS length written as inline `width` and `height`; a bare number means px. Default: `params.icon.size`, then `1em`. |
 | `color` | Any CSS color (named, hex, `rgb()`, `hsl()`, or `var(--token)`), written inline. Empty inherits the text color. |
 
@@ -51,11 +51,11 @@ A bare `name` is looked up in `params.icon.set` (default `tabler`), so `name="ch
 Icons are decorative (`aria-hidden`). The shortcode does not take `class`, `id`, `title`, `ariaLabel`, `style`, or raw `attrs`; the renderer adds a fixed set class:
 
 ```go-html-template
-{{< icon name="home" set="tabler" >}}
+{{< icon name="house" set="lucide" >}}
 ```
 
 ```html
-<svg class="icon icon-set-tabler" ...>
+<svg class="icon icon-set-lucide" ...>
 ```
 
 The built-in sets are painted in `static/css/icon.css`:
@@ -68,11 +68,11 @@ The built-in sets are painted in `static/css/icon.css`:
 Override a family, or one placement through its container:
 
 ```css
-/* the whole Tabler family */
-svg.icon-set-tabler { stroke-width: 1.5; }
+/* the whole Lucide family */
+svg.icon-set-lucide { stroke-width: 1.5; }
 
 /* one placement */
-.my-callout svg.icon-set-tabler { color: Navy; }
+.my-callout svg.icon-set-lucide { color: Navy; }
 ```
 
 The rules use `:where()`, so component styles (admonition colors, carousel controls, code copy buttons, …) still take precedence.
@@ -89,9 +89,33 @@ A site-owned asset set can keep its source paint or add a rule for `icon-set-<se
 }
 ```
 
-## Tabler Icons
+## Lucide Icons
 
-[Tabler Icons](https://github.com/tabler/tabler-icons) are the default set. The theme depends on [`@tabler/icons`](https://www.npmjs.com/package/@tabler/icons) and mounts two styles:
+[Lucide](https://lucide.dev) is the default set. The theme depends on [`lucide-static`](https://www.npmjs.com/package/lucide-static) and mounts `node_modules/lucide-static/icons` at `assets/svg/lucide`. The icon path is the Lucide file name, for example:
+
+| Lucide name | Icon path |
+| --- | --- |
+| `check` | `svg/lucide/check.svg` |
+| `triangle-alert` | `svg/lucide/triangle-alert.svg` |
+| `arrow-left-to-line` | `svg/lucide/arrow-left-to-line.svg` |
+| `circle-help` | `svg/lucide/circle-help.svg` |
+| `square-pen` | `svg/lucide/square-pen.svg` |
+
+{{< icon name="house" size="24" >}} default
+{{< icon name="triangle-alert" color="Crimson" size="24" >}} colored
+{{< icon name="square-pen" size="24" >}} square-pen
+
+Browse the full set at [lucide.dev/icons](https://lucide.dev/icons). Lucide is ISC-licensed; the package ships the license text. `params.icon.set` defaults to `lucide`.
+
+## Tabler Icons (optional)
+
+[Tabler Icons](https://github.com/tabler/tabler-icons) are an optional set. Install the package when you want it; `hugo mod npm pack` does not add optional dependencies:
+
+```bash
+npm install @tabler/icons
+```
+
+The theme mounts two styles:
 
 | Style | `set` | Icon path |
 | --- | --- | --- |
@@ -102,29 +126,7 @@ A site-owned asset set can keep its source paint or add a rule for `icon-set-<se
 {{< icon name="home" set="tabler-filled" size="24" >}} filled
 {{< icon name="brand-github" set="tabler" size="24" >}} brand icon
 
-Use the Tabler file names (`home`, `chevron-right`, `brand-github`) with `name`, or a full path with `path` (for example `path="svg/tabler/home.svg"`). The icons are 24×24; the outline style is stroke-based and the filled style is fill-based, and both use `currentColor`. Tabler is MIT-licensed; the npm package ships the license text.
-
-`params.icon.set` defaults to `tabler`; set it to `tabler-filled` to make the filled style the default.
-
-## Lucide icons (optional)
-
-[`lucide-static`](https://lucide.dev) is an optional Lucide set. Install it with the optional dependencies:
-
-```bash
-npm install lucide-static
-```
-
-The theme mounts `node_modules/lucide-static/icons` at `assets/svg/lucide`; select it with `set="lucide"` or change `params.icon.set`. The icon path is the Lucide file name, for example:
-
-| Lucide name | Icon path |
-| --- | --- |
-| `check` | `svg/lucide/check.svg` |
-| `triangle-alert` | `svg/lucide/triangle-alert.svg` |
-| `arrow-left-to-line` | `svg/lucide/arrow-left-to-line.svg` |
-| `circle-help` | `svg/lucide/circle-help.svg` |
-| `square-pen` | `svg/lucide/square-pen.svg` |
-
-Browse the full set at [lucide.dev/icons](https://lucide.dev/icons). Lucide is ISC-licensed; the package ships the license text.
+Use the Tabler file names (`home`, `chevron-right`, `brand-github`) with `name` and `set="tabler"`, or a full path with `path` (for example `path="svg/tabler/home.svg"`). The icons are 24×24; the outline style is stroke-based and the filled style is fill-based, and both use `currentColor`. Tabler is MIT-licensed; the npm package ships the license text.
 
 ## Google Material Icons
 
@@ -154,7 +156,7 @@ It is an optional dependency, so `hugo mod npm pack` does not add it; install it
 
 Use the Material file names (`home`, `arrow_back`, `add_circle`) with `name`, or a full path with `path` (for example `path="svg/material/home.svg"`). To make Material the default set, set `params.icon.set`, for example `material-outlined`.
 
-Material icons are filled paths; `icon.css` paints `icon-set-material*` with `fill: currentColor`, so they take the surrounding text color and `color` / `size` work exactly as for Tabler. The icons are Apache-2.0 licensed; the npm package ships the license text.
+Material icons are filled paths; `icon.css` paints `icon-set-material*` with `fill: currentColor`, so they take the surrounding text color and `color` / `size` work exactly as for Lucide and Tabler. The icons are Apache-2.0 licensed; the npm package ships the license text.
 
 ## Site-owned icons
 
@@ -166,7 +168,7 @@ Adding another icon set needs a `module.mounts` entry under `assets/svg/<set>`; 
 
 ```toml
 [params.icon]
-    set = "tabler"
+    set = "lucide"
     size = ""
     color = ""
     placeholder = "svg/placeholder.svg"

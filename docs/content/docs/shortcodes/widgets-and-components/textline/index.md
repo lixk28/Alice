@@ -36,11 +36,11 @@ The `tip` is linked to the input with `aria-describedby`, so it is announced as 
 
 ## Icon placement
 
-`icon` takes an icon path under `static/` or `assets/`, or a bare icon name such as `user` (looked up in `iconSet`, default `tabler`). `iconPos` places it at the `start` (left, the default) or `end` (right); `left`/`right` and `before`/`after` are accepted as aliases.
+`icon` takes an icon path under `static/` or `assets/`, or a bare icon name such as `user` (looked up in `iconSet`, default `lucide`). `iconPos` places it at the `start` (left, the default) or `end` (right); `left`/`right` and `before`/`after` are accepted as aliases.
 
 {{< textline icon="user" placeholder="Username" ariaLabel="Username" tip="Letters, numbers, and underscores only." >}}
 
-{{< textline icon="svg/tabler/help-circle.svg" iconPos="right" placeholder="Ask a question" ariaLabel="Your question" >}}
+{{< textline icon="svg/lucide/circle-help.svg" iconPos="right" placeholder="Ask a question" ariaLabel="Your question" >}}
 
 The icon is decorative and does not take the field's accessible name; pass `ariaLabel` when there is no visible `label`.
 
@@ -87,7 +87,7 @@ A script loaded this way can find the field through its `id` (`textline-<ordinal
 | `label` | Visible text above the field; inline Markdown. |
 | `tip` | Short hint below the field; inline Markdown. Linked with `aria-describedby`. |
 | `icon` | Icon path under `static/` or `assets/`, or a bare icon name such as `user`; resolved by `icon.html`. |
-| `iconSet` | Icon set directory for a bare icon name. Default: `tabler`. |
+| `iconSet` | Icon set directory for a bare icon name. Default: `lucide`. |
 | `iconPos` | `start`/`left` (default) or `end`/`right`; `before`/`after` are aliases. |
 | `type` | `text` (default), `search`, `email`, `url`, `tel`, or `password`. |
 | `size` | `small`/`s`, `medium`/`m` (default), or `large`/`l`. Default: `params.textline.size` or `medium`. |

@@ -2,7 +2,7 @@
 {{- $isExternal := $url.IsAbs -}}
 {{- $link := site.Params.link | default dict -}}
 {{- $linkIcons := $link.icons | default dict -}}
-{{- $externalIcon := printf `<span class="icon-wrap external-anchor-icon">%s</span>` (partial "icon.html" (dict "path" ($linkIcons.external | default "svg/tabler/external-link.svg"))) -}}
+{{- $externalIcon := printf `<span class="icon-wrap external-anchor-icon">%s</span>` (partial "icon.html" (dict "path" ($linkIcons.external | default "svg/lucide/external-link.svg"))) -}}
 
 <a href="{{ .Destination | safeURL }}"
     {{- with .Title }} title="{{ . }}"{{ end -}}
