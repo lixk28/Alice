@@ -20,10 +20,10 @@ site turn those components on or off.
 
 ## Documentation map
 
-- [Basic Markdown Syntax](../basic-markdown-syntax/) covers headings, lists,
+- [Basic Markdown Syntax](../markdown-writing-guide/basic-markdown-syntax/) covers headings, lists,
   links, images, tables, and other everyday Markdown.
-- [Markdown Options and Extensions](../markdown-options-and-extensions/) covers
-  the Goldmark settings that change how Markdown renders.
+- [Markdown Enhancements and Render Hooks](../markdown-enhancements-and-render-hooks/) covers
+  the Goldmark settings and render hooks that extend Markdown.
 - [Shortcodes](../shortcodes/) covers the component library and content helpers:
     - [Widgets & Components](../shortcodes/widgets-and-components/) covers icons,
       labels, cards, buttons, form controls, tabs, dropdowns, admonitions,
