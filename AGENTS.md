@@ -13,6 +13,7 @@ CI uses Hugo 0.170.0 (single binary; the extended edition was removed upstream i
 - `assets/` holds files passed through `resources.Get`. The default `lucide-static` dependency is mounted at `assets/svg/lucide`. `layouts/_partials/icon.html` references any SVG asset with `<use>`, adding an `icon-set-<set>` class; `static/css/icon.css` defines fill/stroke per set. Optional sets: `@tabler/icons` at `assets/svg/tabler*` (outline and filled), and `@material-design-icons/svg` at `assets/svg/material*` (five styles). The theme does not build or use icon sprites.
 - Example data lives under `docs/data/`. Friend YAML is in `docs/data/friends/`. Homepage news is in `docs/data/news/`. Change those files when editing the Friends page or the home sidebar; do not add a second copy at the theme root.
 - Example documentation lives under `docs/content/docs/` (`type: docs`); the `/posts/` section has been removed, old `/posts/...` URLs alias to the matching docs page (or to the joke page under `docs/content/jokes/`), and the home feed paginates `docs`. The Docs menu entry lives in `docs/config.toml`; the page tree is configured under `[params.treenav]`.
+  - `docs/content/docs/markdown-writing-guide/` (the Markdown Guide cheat sheet, basic, and extended syntax pages) is adapted from [The Markdown Guide](https://www.markdownguide.org/) under CC BY-SA 4.0; keep its attribution footers and section license notices, and note adaptations when editing it.
 
 Which template, stylesheet, and script belongs to which page or shortcode is listed under Components.
 

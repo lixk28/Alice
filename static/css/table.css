@@ -78,3 +78,10 @@ table > caption.bottom {
     margin-top: .4em;
     margin-bottom: 0;
 }
+
+/* Reference tables with prose or multi-line cells should wrap instead of
+   inheriting the one-line rule above. */
+table.wrap-cells th,
+table.wrap-cells td {
+    white-space: normal;
+}
