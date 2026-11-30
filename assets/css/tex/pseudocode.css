@@ -1,10 +1,11 @@
 /*
-    pseudocode.js layout overrides.
+    pseudocode.js stylesheet entry.
 
-    tex.html prepends the upstream pseudocode.min.css to this file (after
-    stripping its CDN KaTeX @import) and runs the result through css.Build, so
-    these rules win over the library defaults.
+    The upstream package stylesheet is inlined by postcss-import; the PostCSS
+    config in assets/postcss/ removes its CDN KaTeX @import. The rules below
+    are the theme's layout overrides and win over the library defaults.
 */
+@import "pseudocode/build/pseudocode.min.css";
 
 div.ps-root {
 	font-size: 1.2em !important;

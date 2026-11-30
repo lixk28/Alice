@@ -551,19 +551,12 @@ themesDir = "../.."
         inlineEndDelimiter = ''
         blockBeginDelimiter = ''
         blockEndDelimiter = ''
-        [params.tex.mathjax]
-            version = '3.2.2'
-        [params.tex.katex]
-            version = '0.19.1'
         [params.tex.hugo]
-            # KaTeX embedded in this Hugo release. Not params.tex.katex.version.
-            version = '0.18.4'
             # mathml (no CSS) | html | htmlAndMathml (needs that KaTeX's CSS).
             # Only "mathml", "html", and "htmlAndMathml" are accepted.
             output = 'mathml'
 
         [params.tex.pseudocode]
-            version = '2.4.1'
             indentSize = '1.6em'
             commentDelimiter = '//'
             lineNumber = true
@@ -610,11 +603,10 @@ themesDir = "../.."
         addons = []
 
 
-# js.Build and css.Build read katex, katex-hugo, mathjax, and pseudocode from
-# node_modules directly. These mounts cover what templates read themselves: the
-# package.json version checks, MathJax's runtime fonts, and pseudocode's
-# stylesheet source. In this repository the dependencies are installed at
-# the theme root, so point the example site at those copies.
+# js.Build and PostCSS read katex, katex-hugo, mathjax, and pseudocode from
+# node_modules directly. The one mount below exposes the MathJax CHTML fonts
+# the templates must republish themselves. In this repository the dependencies
+# are installed at the theme root, so point the example site at those copies.
 [module]
     # Declaring any mount for a target replaces that target's default mount, so
     # keep the site's own assets directory (where build:tikz writes its cache).
@@ -652,23 +644,8 @@ themesDir = "../.."
         source = "../node_modules/@tabler/icons/icons/filled"
         target = "assets/svg/tabler-filled"
     [[module.mounts]]
-        source = "../node_modules/katex/package.json"
-        target = "assets/node_modules/katex/package.json"
-    [[module.mounts]]
-        source = "../node_modules/katex-hugo/package.json"
-        target = "assets/node_modules/katex-hugo/package.json"
-    [[module.mounts]]
         source = "../node_modules/mathjax/es5"
         target = "assets/node_modules/mathjax/es5"
-    [[module.mounts]]
-        source = "../node_modules/mathjax/package.json"
-        target = "assets/node_modules/mathjax/package.json"
-    [[module.mounts]]
-        source = "../node_modules/pseudocode/build"
-        target = "assets/node_modules/pseudocode/build"
-    [[module.mounts]]
-        source = "../node_modules/pseudocode/package.json"
-        target = "assets/node_modules/pseudocode/package.json"
 
 # Hugo parameters with Alice default initialization
 [markup]

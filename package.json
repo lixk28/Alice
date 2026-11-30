@@ -2,7 +2,7 @@
   "name": "hugo-alice",
   "version": "1.0.0",
   "private": true,
-  "description": "Node dependencies and build tools for the Alice Hugo theme: KaTeX/MathJax assets, Lucide/Tabler/Material icons, PhotoSwipe/Viewer.js, and the TikZ pre-renderer.",
+  "description": "Node dependencies and build tools for the Alice Hugo theme: KaTeX/MathJax assets, Lucide/Tabler/Material icons, PhotoSwipe/Viewer.js, PostCSS, and the TikZ pre-renderer.",
   "scripts": {
     "build:tikz": "node scripts/build-tikz.js",
     "build": "npm run build:tikz && hugo",
@@ -24,5 +24,10 @@
     "@material-design-icons/svg": "0.14.15",
     "@tabler/icons": "3.53.0",
     "node-tikzjax": "^1.0.5"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.34",
+    "postcss-cli": "^11.0.1",
+    "postcss-import": "^16.2.0"
   }
 }

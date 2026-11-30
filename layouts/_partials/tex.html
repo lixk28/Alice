@@ -18,9 +18,8 @@
     stylesheet is read from the mounted package so its CDN KaTeX @import can be
     stripped before css.Build.
 
-    Each engine's version (params.tex.mathjax, params.tex.katex,
-    params.tex.hugo) is checked against the installed package.json; a mismatch
-    fails the build. params.tex.pseudocode is checked the same way.
+    Versions come from the packages npm installed; the theme does not duplicate
+    them in params. MathJax's runtime font path uses the installed version.
 
     TikZ is pre-rendered by `scripts/build-tikz.js` and inlined as static SVG;
     only sites that have not run that script fall back to TikZJax from
@@ -38,29 +37,6 @@
 {{- $math := .Param "tex.math" | default ($tex.math | default false) -}}
 {{- $algorithm := .Param "tex.algorithm" | default ($tex.algorithm | default false) -}}
 {{- $tikz := .Param "tex.tikz" | default ($tex.tikz | default false) -}}
-
-{{- /* Once per build: the config pins must match the packages npm installed. */ -}}
-{{- if not (hugo.Store.Get "alice-tex-versions") -}}
-    {{- hugo.Store.Set "alice-tex-versions" true -}}
-    {{- $hugo := $tex.hugo | default dict -}}
-    {{- $pseudocode := ($tex.pseudocode | default dict) -}}
-    {{- range slice
-        (dict "key" "params.tex.katex.version" "asset" "node_modules/katex/package.json" "want" (($tex.katex | default dict).version | default "0.19.1"))
-        (dict "key" "params.tex.mathjax.version" "asset" "node_modules/mathjax/package.json" "want" (($tex.mathjax | default dict).version | default "3.2.2"))
-        (dict "key" "params.tex.hugo.version" "asset" "node_modules/katex-hugo/package.json" "want" ($hugo.version | default "0.18.4"))
-        (dict "key" "params.tex.pseudocode.version" "asset" "node_modules/pseudocode/package.json" "want" ($pseudocode.version | default "2.4.1"))
-    -}}
-        {{- $pkg := resources.Get .asset -}}
-        {{- if not $pkg -}}
-            {{- warnf "Alice: %s package.json is not mounted at assets/%s, so %s was not checked." .key .asset .key -}}
-        {{- else -}}
-            {{- $installed := (transform.Unmarshal $pkg.Content).version | default "" -}}
-            {{- if ne (string $installed) (string .want) -}}
-                {{- errorf "Alice: %s is %q but the installed package is %q. Update package.json or the config pin so they match." .key .want $installed -}}
-            {{- end -}}
-        {{- end -}}
-    {{- end -}}
-{{- end -}}
 
 {{- /* Client-side delimiters. The hugo engine ignores these: it uses the
        Goldmark passthrough delimiters, which the site configures. */ -}}
@@ -88,10 +64,6 @@
        renders its math through the client-side katex, whose classes live in
        that same stylesheet. */ -}}
 {{- $hugoNeedsKatexCSS := and $isHugo (or (ne $hugoOutput "mathml") $algorithm) -}}
-
-{{- /* The MathJax font directory keeps its versioned npm-style path; the checks
-       above compare every pin with the installed package. */ -}}
-{{- $mathjaxVersion := ($tex.mathjax | default dict).version | default "3.2.2" -}}
 
 {{- /*
     ---------- asset bundles ----------
@@ -171,6 +143,16 @@
     {{- if not $jsEntry -}}
         {{- errorf "Alice: the MathJax entry file is missing. Make sure assets/js/tex/mathjax.js ships with the theme." -}}
     {{- end -}}
+    {{- /* The font path carries the installed package version; read it from
+           package.json instead of duplicating it in params.tex. */ -}}
+    {{- $mathjaxPkg := os.ReadFile "node_modules/mathjax/package.json" -}}
+    {{- if not $mathjaxPkg -}}
+        {{- errorf "Alice: MathJax package.json not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/mathjax exists." -}}
+    {{- end -}}
+    {{- $mathjaxVersion := (transform.Unmarshal $mathjaxPkg).version | default "" -}}
+    {{- if not $mathjaxVersion -}}
+        {{- errorf "Alice: node_modules/mathjax/package.json has no version field." -}}
+    {{- end -}}
     {{- /*
         MathJax resolves its CHTML fonts at runtime, so the build cannot bundle
         them and the URL cannot be fingerprinted. Keep the npm-style path: the
@@ -204,11 +186,10 @@
 
 {{- /* ---------- algorithm (pseudocode.js) ---------- */ -}}
 {{- if $algorithm -}}
-    {{- $pcVendor := resources.Get "node_modules/pseudocode/build/pseudocode.min.css" -}}
-    {{- $pcOverrides := resources.Get "css/tex/pseudocode.css" -}}
+    {{- $pcCSSEntry := resources.Get "css/tex/pseudocode.css" -}}
     {{- $pcJS := resources.Get "js/tex/pseudocode.js" -}}
-    {{- if not (and $pcVendor $pcOverrides $pcJS) -}}
-        {{- errorf "Alice: pseudocode.js assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/pseudocode is mounted at assets/node_modules/pseudocode/build, and make sure assets/css/tex/pseudocode.css and assets/js/tex/pseudocode.js ship with the theme." -}}
+    {{- if not (and $pcCSSEntry $pcJS) -}}
+        {{- errorf "Alice: pseudocode.js entry files not found. Make sure assets/css/tex/pseudocode.css and assets/js/tex/pseudocode.js ship with the theme, and run `hugo mod npm pack` then `npm install` in the site root for pseudocode and the PostCSS toolchain." -}}
     {{- end -}}
     {{- /*
         Options follow the global options of pseudocode.js:
@@ -234,13 +215,13 @@
     {{- if isset $pc "scopelines" -}}{{- $pcOpts = merge $pcOpts (dict "scopeLines" $pc.scopelines) -}}{{- end -}}
     {{- if isset $pc "captioncount" -}}{{- $pcOpts = merge $pcOpts (dict "captionCount" $pc.captioncount) -}}{{- end -}}
     {{- /*
-        The upstream stylesheet starts with `@import url(...KaTeX/0.16.7...)`,
-        which would pull a second, mismatched KaTeX build from a CDN and fight
-        the one this theme ships. Drop the import, then prepend the result to
-        the theme's overrides and let css.Build minify the pair.
+        postcss-import inlines node_modules/pseudocode/build/pseudocode.min.css;
+        the theme's assets/postcss/postcss.config.cjs removes its CDN KaTeX
+        @import. The entry also carries the theme's layout overrides, so the
+        result is one local stylesheet. minify/fingerprint it like any other CSS
+        entry.
     */ -}}
-    {{- $pcSource := printf "%s\n%s" (replaceRE `@import url\([^)]*\);\s*` "" $pcVendor.Content) $pcOverrides.Content -}}
-    {{- $pcCSS := $pcSource | resources.FromString "css/tex/pseudocode.bundle.css" | css.Build (dict "minify" true "targetPath" "css/tex/pseudocode.css") | fingerprint -}}
+    {{- $pcCSS := $pcCSSEntry | css.PostCSS (dict "config" "assets/postcss") | minify | fingerprint -}}
     {{- $pcJS = $pcJS | js.Build (dict "targetPath" "js/tex/pseudocode.js" "format" "iife" "minify" true) | fingerprint -}}
 <link rel="stylesheet" href="{{ $pcCSS.RelPermalink }}" integrity="{{ $pcCSS.Data.Integrity }}" crossorigin="anonymous">
     {{- /* jsonify escapes "<" to \u003c, so a stray "</script>" in an option cannot break out. */ -}}

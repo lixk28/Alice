@@ -54,6 +54,9 @@ jobs:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
         run: |
+          # PostCSS uses a Node CLI, and the example site's dependencies live
+          # at the repository root rather than in docs/.
+          export PATH="$PWD/node_modules/.bin:$PATH"
           hugo \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
