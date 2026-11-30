@@ -27,14 +27,46 @@
 {{- $title := .Title | default (.Attributes.title | default "") -}}
 {{- $titlePlain := "" -}}
 {{- with $title -}}{{- $titlePlain = . | markdownify | plainify -}}{{- end -}}
-{{- $loading := .Attributes.loading | default "lazy" -}}
+{{- $loading := .Attributes.loading | default "" -}}
 {{- $fetchpriority := .Attributes.fetchpriority | default "" -}}
+{{- if not $loading -}}
+	{{- if and $isBlock (eq .Ordinal 0) -}}
+		{{- $loading = "eager" -}}
+		{{- if not $fetchpriority -}}{{- $fetchpriority = "high" -}}{{- end -}}
+	{{- else -}}
+		{{- $loading = "lazy" -}}
+	{{- end -}}
+{{- end -}}
 {{- $srcset := .Attributes.srcset | default "" -}}
 {{- $sizes := .Attributes.sizes | default "" -}}
 {{- $gallery := trim (printf "%v" (.Attributes.gallery | default "")) " " -}}
 {{- $galleryKey := $gallery -}}
 {{- if not $galleryKey -}}{{- $galleryKey = printf "single-%d" .Ordinal -}}{{- end -}}
 {{- $src := partial "image-url.html" (dict "url" .Destination "page" .Page) -}}
+{{- $intrinsicWidth := 0 -}}
+{{- $intrinsicHeight := 0 -}}
+{{- with .Destination -}}
+	{{- $u := urls.Parse . -}}
+	{{- if not (or $u.IsAbs $u.Host) -}}
+		{{- $path := strings.TrimPrefix "/" $u.Path -}}
+		{{- $res := "" -}}
+		{{- with $.Page -}}{{- $res = .Resources.Get $path -}}{{- end -}}
+		{{- if not $res -}}{{- $res = resources.Get $path -}}{{- end -}}
+		{{- with $res -}}
+			{{- if reflect.IsImageResourceWithMeta . -}}
+				{{- $intrinsicWidth = .Width -}}
+				{{- $intrinsicHeight = .Height -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $ext := lower (path.Ext $path) -}}
+		{{- $imageExts := slice ".jpg" ".jpeg" ".png" ".webp" ".gif" ".avif" ".bmp" ".tif" ".tiff" ".heic" ".heif" -}}
+		{{- if and (not $intrinsicWidth) (in $imageExts $ext) (os.FileExists (path.Join "static" $path)) -}}
+			{{- $config := images.Config (path.Join "static" $path) -}}
+			{{- $intrinsicWidth = $config.Width -}}
+			{{- $intrinsicHeight = $config.Height -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
 
 {{- $noLink := in (slice "true" "1" "yes" "on") (lower (printf "%v" (.Attributes.nolink | default ""))) -}}
 {{- $linkValue := trim (printf "%v" (.Attributes.link | default "")) " " -}}
@@ -73,10 +105,10 @@
 	{{- with $anchorHref }}
 	<a href="{{ . | safeURL }}"{{ if eq $anchorVendor "photoswipe" }} class="pswp-item"{{ with $gallery }} data-pswp-gallery="{{ . }}"{{ end }} data-pswp-thumb="{{ $src | safeURL }}"{{ with $srcset }} data-pswp-srcset="{{ . }}"{{ end }}{{ else if eq $anchorVendor "glightbox" }} class="glightbox" data-gallery="{{ $galleryKey }}"{{ else if eq $anchorVendor "viewerjs" }} class="viewerjs-item"{{ with $gallery }} data-viewer-gallery="{{ . }}"{{ end }}{{ end }}{{ with $anchorTarget }} target="{{ . }}"{{ end }}{{ with $anchorRel }} rel="{{ . }}"{{ end }}>
 	{{- end }}
-	<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ if and (not $isFloat) $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}"{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+	<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ if $intrinsicWidth }} width="{{ $intrinsicWidth }}"{{ end }}{{ if $intrinsicHeight }} height="{{ $intrinsicHeight }}"{{ end }}{{ if and (not $isFloat) $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}" decoding="async"{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
 	{{- with $anchorHref }}</a>{{ end }}
 	{{- with $title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>
 {{- else -}}
-<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $id }} id="{{ . }}"{{ end }}{{ if $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}"{{ with $titlePlain }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ if $intrinsicWidth }} width="{{ $intrinsicWidth }}"{{ end }}{{ if $intrinsicHeight }} height="{{ $intrinsicHeight }}"{{ end }}{{ with $class }} class="{{ . }}"{{ end }}{{ with $id }} id="{{ . }}"{{ end }}{{ if $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}"{{ with $titlePlain }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }} decoding="async">
 {{- end -}}

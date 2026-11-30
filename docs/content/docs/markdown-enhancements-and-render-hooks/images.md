@@ -16,7 +16,7 @@ lightbox: true
 
 `layouts/_markup/render-image.html` renders standalone images as a `<figure>` and keeps inline images as a plain `<img>`. See [the section overview](../) for the `markup.goldmark.parser` settings this needs; Hugo does not merge `[markup]` from a theme.
 
-- The hook adds a link to a block image only when the page has a lightbox, or when the image has a `link` attribute (and `nolink` is not set). Otherwise it leaves the image unlinked.
+- The hook adds a link to a block image only when the page has a lightbox, or when the image has a `link` attribute (and `nolink` is not set). Otherwise it leaves the image unlinked. It also reads intrinsic dimensions from page resources, assets, or static files, emits `width`/`height` plus `decoding="async"`, and marks the first block image as eager/high priority.
 - `title` becomes a `<figcaption>` (and the `title` attribute on inline images).
 - `alt` comes from the image's plain text; `alt="..."` overrides it.
 - `width`, `height`, `class`, `id`, `loading`, `alt`, `srcset`, `sizes`, and `fetchpriority` come from the attributes on the following line.
@@ -30,9 +30,9 @@ Put image attributes on the line after the image:
 - `class` — classes on the `<figure>`. Default `center`. The usual `{.right}` / `{#id}` shorthand is accepted.
 - `gallery` — group name for the page lightbox. Images with the same name form one group; images without one each open in their own single-image lightbox. GLightbox and Viewer.js use the same grouping.
 - `id` — an id on the `<figure>` (or on the `<img>` for an inline image).
-- `loading` — `lazy` (default) or `eager`.
+- `loading` — `lazy` or `eager`. The first block image defaults to `eager` with `fetchpriority="high"`; later images default to `lazy`.
 - `alt` — overrides the image's plain-text alt.
-- `srcset` / `sizes` / `fetchpriority` — passed through unchanged.
+- `srcset` / `sizes` / `fetchpriority` — passed through unchanged. The first block image gets `fetchpriority="high"` unless overridden.
 - `link` — a URL, or `true` to link to the image file. A link wins over the page lightbox.
 - `target` / `rel` — the link target and rel; `target="_blank"` gets `rel="noopener noreferrer"` by default.
 - `nolink` — `true` suppresses the automatic image link (lightbox included).
