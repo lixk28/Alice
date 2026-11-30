@@ -30,7 +30,7 @@ The hooks covered here are:
 - [Images](images/) — figures, captions, width and float classes, lightbox.
 - [Links](links/) — external-link icons and new-tab behavior.
 - [Headings](headings/) — anchors, visible hashes, and custom IDs.
-- [Tables](tables/) — the responsive wrapper, captions, sizing, and column alignment.
+- [Tables](tables/) — the responsive wrapper, captions, numbering, sizing, alignment, and float/caption classes.
 - [Blockquotes](blockquotes/) — quotation marks, source lines, and citation metadata.
 
 ## Shared Goldmark settings

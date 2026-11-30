@@ -5,13 +5,14 @@
 {{ with .Attributes.maxwidth }}
     {{ $styleRules = printf `%s max-width: %s;` $styleRules . }}
 {{ end }}
-{{ $classes := .Attributes.classes | default "" }}
-{{ $capclasses := .Attributes.capclasses | default "" }}
+{{ $class := .Attributes.class | default "" }}
+{{ $capclass := .Attributes.capclass | default "" }}
+{{ $id := trim (printf "%v" (.Attributes.id | default "")) " \t\r\n" }}
 
-<div class="table-container {{ with $classes }}{{ . }}{{ end }}" {{ printf `style="%s"` $styleRules | safeHTMLAttr }}>
+<div class="table-container{{ with $class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}{{ printf ` style="%s"` $styleRules | safeHTMLAttr }}>
 <table>
     {{ with .Attributes.caption }}
-        <caption class="table-caption {{ with $capclasses }}{{ . }}{{ end }}">{{ if $.Attributes.capord }}Table {{ $.Ordinal }}. {{ end }}{{ . }}</caption>
+        <caption class="table-caption{{ with $capclass }} {{ . }}{{ end }}">{{ if $.Attributes.capord }}Table {{ $.Ordinal }}. {{ end }}{{ . }}</caption>
     {{ end }}
     <thead>
         {{- range .THead }}
