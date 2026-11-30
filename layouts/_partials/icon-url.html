@@ -6,15 +6,20 @@ Resolve an icon path (and, optionally, its URL).
 name ending in ".svg" loses that suffix, and leading/trailing slashes are
 trimmed.
 
-An asset path is published through `resources.Get`, a static path is served
-as-is, and a missing path falls back to `params.icon.placeholder`.
+An asset path is read through `resources.Get`, a static path through
+`readFile`, and a missing path falls back to `params.icon.placeholder`. The
+source SVG is copied to a generated asset with a root `id`, and the returned
+URL includes that fragment (`generated.svg#id`). Chrome before 137 requires
+the fragment for external `<use>` references; current Chrome also accepts it.
+The source file is not modified.
 
 Parameters (flat dict):
   path (string) : full path relative to static/ or assets/, e.g. "svg/site/check.svg"
   name (string) : icon name inside `set`, used when `path` is empty
   set  (string) : icon set directory for `name`; required when `name` is used
 
-Returns the URL for `<use>` as a string (asset/static, or the placeholder).
+Returns the URL for `<use>` as a string (`generated.svg#id`, or empty if the
+source could not be read).
 */ -}}
 {{- $icon := site.Params.icon | default dict -}}
 {{- $placeholder := $icon.placeholder | default "svg/placeholder.svg" -}}
@@ -50,18 +55,27 @@ Returns the URL for `<use>` as a string (asset/static, or the placeholder).
 {{- end -}}
 
 {{- $resolvedPath := $path | default $placeholder -}}
-{{- $iconURL := "" -}}
+{{- $raw := "" -}}
 {{- with resources.Get $resolvedPath -}}
-	{{- $iconURL = .RelPermalink -}}
+	{{- $raw = .Content -}}
 {{- else -}}
-	{{- if or (eq $resolvedPath $placeholder) (os.FileExists (printf "static/%s" $resolvedPath)) -}}
-		{{- $iconURL = $resolvedPath | relURL -}}
+	{{- if os.FileExists (printf "static/%s" $resolvedPath) -}}
+		{{- $raw = readFile (printf "static/%s" $resolvedPath) -}}
 	{{- else -}}
 		{{- warnf "icon: %q not found under assets/ or static/; check that its icon set is installed (using the placeholder)" $resolvedPath -}}
-		{{- $iconURL = $placeholder | relURL -}}
-		{{- with resources.Get $placeholder -}}
-			{{- $iconURL = .RelPermalink -}}
+		{{- if os.FileExists (printf "static/%s" $placeholder) -}}
+			{{- $raw = readFile (printf "static/%s" $placeholder) -}}
+		{{- else -}}
+			{{- with resources.Get $placeholder -}}{{- $raw = .Content -}}{{- end -}}
 		{{- end -}}
 	{{- end -}}
+{{- end -}}
+{{- $iconURL := "" -}}
+{{- if $raw -}}
+	{{- $id := printf "alice-icon-%s" (md5 $resolvedPath) -}}
+	{{- $raw = replaceRE `(?s)(<svg\b[^>]*?)\s+id="[^"]*"` "${1}" $raw -}}
+	{{- $raw = replaceRE `(?s)<svg\b([^>]*)>` (printf `<svg${1} id="%s">` $id) $raw -}}
+	{{- $sprite := resources.FromString (printf "svg/generated/%s.svg" $id) $raw -}}
+	{{- $iconURL = printf "%s#%s" $sprite.RelPermalink $id -}}
 {{- end -}}
 {{- return $iconURL -}}
