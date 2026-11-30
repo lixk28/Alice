@@ -581,9 +581,12 @@ themesDir = "../.."
         quality = 75
 
     [params.lightbox]
-        # Default vendor for pages that set `lightbox: true` (or a map without
-        # `vendor`). Pages without `lightbox` front matter stay off.
-        # photoswipe, glightbox, or viewerjs
+        # Site-wide gate (default true when omitted). When false, lightbox stays
+        # off on every page even if a page sets `lightbox.enable = true`.
+        enable = true
+        # Default vendor when a page sets `lightbox.enable = true` without
+        # `lightbox.vendor`. Pages without `lightbox` front matter stay off.
+        # viewerjs | photoswipe | glightbox
         vendor = 'viewerjs'
 
     # waline v3 comment system

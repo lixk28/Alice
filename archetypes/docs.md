@@ -34,6 +34,9 @@ codeblock:
     highlight: true
     cursed: true
 lightbox:
+    # Requires params.lightbox.enable at the site level. Set false to keep
+    # this page out of the lightbox.
+    enable: true
     # photoswipe, glightbox, or viewerjs
     vendor: viewerjs
 tex:

@@ -14,7 +14,9 @@ toc:
 codeblock:
     highlight: true
     cursed: true
-lightbox: true
+lightbox:
+    enable: true
+    vendor: viewerjs
 ---
 
 `carousel` is an image-only, dependency-free slideshow. It wraps one or more `slide` shortcodes, and each `slide` contributes one image. It supports previous/next buttons, several indicator styles (dots, segments, counter, or thumbnails), keyboard navigation, autoplay, a cross-fade effect, multiple images per view, and overlaid captions. Swipe, drag, or scroll horizontally to change slides.

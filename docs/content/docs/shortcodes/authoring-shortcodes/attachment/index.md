@@ -10,7 +10,8 @@ toc:
 codeblock:
     highlight: true
     cursed: true
-lightbox: false
+lightbox:
+    enable: false
 ---
 
 The `attachment` shortcode links to a page, global, or remote resource. The icon

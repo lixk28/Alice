@@ -1,34 +1,49 @@
 {{- /*
   Resolve the lightbox vendor for the current page.
 
-  Page opt-in is required: a page without `lightbox` front matter stays off.
-  `lightbox: true`, `lightbox: {}`, or a map without `vendor` uses
-  `site.Params.lightbox.vendor` (default `viewerjs`). A string is treated as
-  the vendor name. `false`, `none`, `off`, and an empty string disable it.
+  `params.lightbox.enable` is a site-wide gate (default true). When false the
+  lightbox stays off on every page. When true, a page opts in with a
+  `lightbox` front matter map that must set `enable`:
+
+    lightbox:
+        enable: true
+        vendor: viewerjs   # optional; params.lightbox.vendor is the default
+
+  Scalar page values (`lightbox: true`, `lightbox: false`, and
+  `lightbox: viewerjs`) are not supported. A page without `lightbox` front
+  matter stays off. `enable = false` turns that page off; `vendor: none` also
+  disables it.
 
   Returns "" when the lightbox is off, otherwise "photoswipe", "glightbox", or "viewerjs".
 */ -}}
 
-{{- $siteDefault := "viewerjs" -}}
-{{- with site.Params.lightbox -}}
-	{{- if reflect.IsMap . -}}
-		{{- with .vendor -}}
-			{{- $siteDefault = lower (printf "%v" .) -}}
-		{{- end -}}
+{{- $site := site.Params.lightbox | default dict -}}
+{{- $siteEnabled := true -}}
+{{- $siteVendor := "viewerjs" -}}
+{{- if reflect.IsMap $site -}}
+	{{- if isset $site "enable" -}}
+		{{- $siteEnabled = not (in (slice "" "false" "0" "no" "off") (lower (printf "%v" $site.enable))) -}}
+	{{- end -}}
+	{{- with $site.vendor -}}
+		{{- $siteVendor = lower (printf "%v" .) -}}
 	{{- end -}}
 {{- end -}}
 
 {{- $vendor := "" -}}
 {{- if isset .Params "lightbox" -}}
 	{{- $raw := .Params.lightbox -}}
-	{{- if reflect.IsMap $raw -}}
-		{{- $vendor = lower (printf "%v" ($raw.vendor | default $siteDefault)) -}}
-	{{- else if eq (printf "%T" $raw) "bool" -}}
-		{{- if $raw -}}{{- $vendor = $siteDefault -}}{{- end -}}
-	{{- else if eq (printf "%T" $raw) "string" -}}
-		{{- $vendor = lower $raw -}}
-	{{- else if $raw -}}
-		{{- errorf "lightbox: expected a boolean, string, or map on %s, got %T" .Path $raw -}}
+	{{- if not (reflect.IsMap $raw) -}}
+		{{- errorf "lightbox: use a map with `lightbox.enable` on %s; scalar values such as `lightbox: true` or `lightbox: viewerjs` are not supported" .Path -}}
+	{{- else if not (isset $raw "enable") -}}
+		{{- errorf "lightbox: set `lightbox.enable` on %s (with an optional `lightbox.vendor`)" .Path -}}
+	{{- else -}}
+		{{- $pageEnabled := not (in (slice "" "false" "0" "no" "off") (lower (printf "%v" $raw.enable))) -}}
+		{{- if and $pageEnabled $siteEnabled -}}
+			{{- $vendor = $siteVendor -}}
+			{{- if isset $raw "vendor" -}}
+				{{- $vendor = lower (printf "%v" $raw.vendor) -}}
+			{{- end -}}
+		{{- end -}}
 	{{- end -}}
 {{- end -}}
 
