@@ -23,6 +23,8 @@ linkTitle: ""
 toc:
     show: true
     snake: true
+    # Start TOC groups with children folded. Default: expanded.
+    collapse: false
 
 # Content feature switches shared with posts. Remove what the page does not
 # use; a missing switch falls back to the site default.

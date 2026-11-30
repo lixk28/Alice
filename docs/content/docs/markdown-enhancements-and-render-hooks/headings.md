@@ -50,4 +50,7 @@ The TOC is built from headings 2–4:
     endLevel = 4
 ```
 
-`toc.show` and `toc.snake` decide whether the page shows the TOC and the snake progress path.
+`toc.show` and `toc.snake` decide whether the page shows the TOC and the snake
+progress path. Each TOC entry with subheadings can be folded with its chevron;
+groups start expanded. Set `toc.collapse: true` in a page's front matter (or
+`params.toc.collapse = true` site-wide) to start every group folded.

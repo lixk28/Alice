@@ -1,0 +1,50 @@
+{{- /*
+Renders the page table of contents and makes every entry with child levels
+collapsible (h2 -> h3, h3 -> h4, ...).
+
+Hugo renders the nested TOC as pretty-printed markup: a parent <li> puts its
+anchor on one line and its child list on the next line. That lets the regex
+below add the toggle to exactly those entries without touching leaf items or
+reimplementing Hugo's start/end level handling.
+
+The toggle is a visually hidden checkbox plus a chevron label, like the docs
+page tree, so collapsing works without JavaScript. It starts checked
+(expanded) unless the page's `toc.collapse` (or the site's
+`params.toc.collapse`) is true.
+
+Context: dict with "page" (the current Page) and optional "idPrefix" for the
+checkbox ids, which must be unique when a page renders two TOCs (the mobile
+drop TOC and the desktop side TOC).
+*/ -}}
+{{- $page := .page -}}
+{{- $idPrefix := .idPrefix | default "toc" -}}
+{{- $toc := $page.TableOfContents -}}
+{{- if $toc -}}
+	{{- /* Page params win over the site default. */ -}}
+	{{- $collapse := false -}}
+	{{- with site.Params.toc -}}
+		{{- if and (reflect.IsMap .) (isset . "collapse") -}}
+			{{- $collapse = .collapse -}}
+		{{- end -}}
+	{{- end -}}
+	{{- with $page.Params.toc -}}
+		{{- if and (reflect.IsMap .) (isset . "collapse") -}}
+			{{- $collapse = .collapse -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{- $checked := " checked" -}}
+	{{- if $collapse -}}
+		{{- $checked = "" -}}
+	{{- end -}}
+	{{- $icon := partial "icon.html" (dict "path" "svg/lucide/chevron-right.svg") -}}
+	{{- /* replaceRE treats $ in the replacement as a group reference, so a site
+	       subpath containing one cannot leak into the icon URL. */ -}}
+	{{- $icon = replace $icon "$" "$$" -}}
+	{{- /* Greedy `.*` stays on the anchor's line, so inline heading markup is
+	       kept and a leaf </li> can never be crossed. */ -}}
+	{{- $pattern := `(?m)^([ \t]*)<li>(<a href="#([^"]+)">.*</a>)[ \t]*(\n[ \t]*<(?:ul|ol)>)` -}}
+	{{- $replacement := printf `${1}<li class="toc-parent">${2}<input type="checkbox" class="toc-collapse-input" id="toc-collapse-%s-${3}"%s aria-label="Toggle section"><label class="toc-collapse-toggle" for="toc-collapse-%s-${3}">%s</label>${4}` $idPrefix $checked $idPrefix $icon -}}
+	{{- $toc = replaceRE $pattern $replacement $toc -}}
+	{{- $toc | safeHTML -}}
+{{- end -}}

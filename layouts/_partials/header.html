@@ -14,7 +14,7 @@
 	<aside id="droptoc">
 		<h3 id="toc-title">{{ .Title | markdownify | safeHTML }}</h3>
 		<div id="toc-hunting-land">
-			{{ .TableOfContents }}
+			{{ partial "toc.html" (dict "page" . "idPrefix" "droptoc") }}
 			<svg id="toc-snake" xmlns="http://www.w3.org/2000/svg" version="1.1">
 				<path stroke="navy"
 					stroke-width="3"

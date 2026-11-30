@@ -17,6 +17,15 @@ window.addEventListener('DOMContentLoaded', function() {
         drawPath();
     });
     window.addEventListener('scroll', syncState);
+    // Collapsible TOC groups (native checkboxes) change which anchors the
+    // snake should cover.
+    document.addEventListener('change', function (event) {
+        if (event.target.classList &&
+            event.target.classList.contains('toc-collapse-input')) {
+            updateTOC();
+            drawPath();
+        }
+    });
 
     updateTOC();
     drawPath();
@@ -36,7 +45,10 @@ window.addEventListener('DOMContentLoaded', function() {
 
         huntland = toc.querySelector("div#toc-hunting-land");
         snakePath = huntland.querySelector("svg#toc-snake > path");
-        tocItems = Array.from(huntland.querySelectorAll("li"));
+        // Skip anchors hidden inside a collapsed group.
+        tocItems = Array.from(huntland.querySelectorAll("li")).filter(function (item) {
+            return item.offsetParent !== null;
+        });
 
         // Cache toc item data
         tocItemDataArr = tocItems.map(function (item) {

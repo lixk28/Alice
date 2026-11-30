@@ -92,13 +92,15 @@ nav#TableOfContents {
     /* padding-left: 1.4em; */
 }
 
-nav#TableOfContents ul {
+nav#TableOfContents ul,
+nav#TableOfContents ol {
     list-style: none !important;
     padding-left: 1em !important;
     margin: 0 !important;
 }
 
-nav#TableOfContents > ul {
+nav#TableOfContents > ul,
+nav#TableOfContents > ol {
     padding: 0 0 0 1em !important;
     margin: 0 !important;
 }
@@ -117,6 +119,89 @@ nav#TableOfContents li a {
 nav#TableOfContents li.visible > a {
     color: navy !important;
     transform: translate(.15em) !important;
+}
+
+/* Collapsible groups. A parent entry is a two-column grid: the link, then the
+   chevron; its child list spans the full width below. The checkbox stays
+   focusable but visually hidden, and the label is the button. Keep the <li>
+   unpositioned: snakeTOC2.js measures anchors with offsetLeft/offsetTop,
+   which are relative to the nearest positioned ancestor (the TOC aside). The
+   clipped checkbox does not need a containing block here. */
+nav#TableOfContents li.toc-parent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+}
+
+nav#TableOfContents li.toc-parent > a {
+    grid-column: 1;
+    min-width: 0;
+}
+
+nav#TableOfContents li.toc-parent > ul,
+nav#TableOfContents li.toc-parent > ol {
+    grid-column: 1 / -1;
+}
+
+nav#TableOfContents .toc-collapse-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+nav#TableOfContents .toc-collapse-toggle {
+    display: flex;
+    grid-column: 2;
+    align-items: center;
+    justify-content: center;
+    /* Match the first line box so the chevron centers on the parent title,
+       even when a long title wraps. */
+    width: 1.6em;
+    height: var(--line-height);
+    margin-left: .1em;
+    border-radius: .2em;
+    color: dimgray;
+    cursor: pointer;
+    transition: color var(--transition-duration-fast) ease,
+                background-color var(--transition-duration-fast) ease;
+}
+
+nav#TableOfContents .toc-collapse-toggle:hover {
+    color: navy;
+    background-color: lavender;
+}
+
+nav#TableOfContents .toc-collapse-toggle > svg {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform var(--transition-duration-fast) ease;
+}
+
+/* checked = expanded, so the chevron points down */
+nav#TableOfContents .toc-collapse-input:checked ~ .toc-collapse-toggle > svg {
+    transform: rotate(90deg);
+}
+
+nav#TableOfContents .toc-collapse-input:focus-visible ~ .toc-collapse-toggle {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
+}
+
+nav#TableOfContents .toc-collapse-input:not(:checked) ~ ul,
+nav#TableOfContents .toc-collapse-input:not(:checked) ~ ol {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav#TableOfContents .toc-collapse-toggle > svg {
+        transition: none;
+    }
 }
 
 /* snakeTOC 🐍🐍🐍 */

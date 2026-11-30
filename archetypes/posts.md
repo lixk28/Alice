@@ -23,6 +23,8 @@ featuredimage:
 toc:
     show: true
     snake: true
+    # Start TOC groups with children folded. Default: expanded.
+    collapse: false
 tab:
     cursed: true
 codeblock:

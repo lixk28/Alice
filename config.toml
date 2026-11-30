@@ -168,6 +168,12 @@
         # Set it to "" to render no separator.
         separator = "svg/lucide/slash.svg"
 
+    # Side table of contents (post and docs pages). Page front matter under
+    # `toc` also sets show / snake / collapse; page params win. `collapse`
+    # starts every TOC group with children folded (default: expanded).
+    [params.toc]
+        collapse = false
+
     # Page tree navigation on docs pages. Page front matter under `treenav`
     # overrides these site params (page params win); `autoCollapse` is
     # site-only. The docs section always renders the left page tree; when a
