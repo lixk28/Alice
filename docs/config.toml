@@ -610,9 +610,11 @@ themesDir = "../.."
         addons = []
 
 
-# The theme mounts node_modules/katex, node_modules/mathjax, and
-# node_modules/pseudocode. In this repository the dependencies are installed at
-# the theme root, so point the example site at those copies as well.
+# js.Build and css.Build read katex, katex-hugo, mathjax, and pseudocode from
+# node_modules directly. These mounts cover what templates read themselves: the
+# package.json version checks, MathJax's runtime fonts, and pseudocode's
+# stylesheet and script. In this repository the dependencies are installed at
+# the theme root, so point the example site at those copies.
 [module]
     # Declaring any mount for a target replaces that target's default mount, so
     # keep the site's own assets directory (where build:tikz writes its cache).
@@ -650,14 +652,8 @@ themesDir = "../.."
         source = "../node_modules/@tabler/icons/icons/filled"
         target = "assets/svg/tabler-filled"
     [[module.mounts]]
-        source = "../node_modules/katex/dist"
-        target = "assets/node_modules/katex/dist"
-    [[module.mounts]]
         source = "../node_modules/katex/package.json"
         target = "assets/node_modules/katex/package.json"
-    [[module.mounts]]
-        source = "../node_modules/katex-hugo/dist"
-        target = "assets/node_modules/katex-hugo/dist"
     [[module.mounts]]
         source = "../node_modules/katex-hugo/package.json"
         target = "assets/node_modules/katex-hugo/package.json"

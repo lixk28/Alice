@@ -7,10 +7,16 @@
         katex    client-side KaTeX
         hugo     build time, via Hugo's built-in KaTeX (transform.ToMath)
 
-    Assets ship from npm: config.toml mounts node_modules/{katex,katex-hugo,
-    mathjax,pseudocode} into assets/node_modules/..., and this partial loads
-    those files with resources.Get and republishes them under /npm/<pkg>@<version>
-    (see below). Each engine's version (params.tex.mathjax, params.tex.katex,
+    The client engines are bundled with css.Build / js.Build from the entry
+    files under assets/css/tex and assets/js/tex, the same way the lightbox
+    vendors are. js.Build resolves katex, katex-hugo, and mathjax from
+    node_modules, so those packages do not need module.mounts for the code.
+    css.Build emits the KaTeX font files next to the generated stylesheet.
+    MathJax loads its fonts at runtime from a URL built into the script, so
+    those files are still republished from the mounted package; the URL is
+    passed to the bundle through window.ALICE_TEX.
+
+    Each engine's version (params.tex.mathjax, params.tex.katex,
     params.tex.hugo) is checked against the installed package.json; a mismatch
     fails the build.
 
@@ -81,13 +87,14 @@
        that same stylesheet. */ -}}
 {{- $hugoNeedsKatexCSS := and $isHugo (or (ne $hugoOutput "mathml") $algorithm) -}}
 
-{{- /*
-    ---------- asset publishing ----------
+{{- /* Versions still matter: MathJax's runtime font path and pseudocode.js keep
+       their npm-style directories, and the checks above compare the pins with
+       the installed packages. */ -}}
+{{- $mathjaxVersion := ($tex.mathjax | default dict).version | default "3.2.2" -}}
+{{- $pseudocodeVersion := ($tex.pseudocode | default dict).version | default "2.4.1" -}}
 
-    Every package asset is published under an npm-style path,
-    /npm/<pkg>@<version>/<subdir>/<file>, the same layout jsDelivr serves.
-    The version in the URL makes caching safe across upgrades, which matters
-    because the font files reference each other and keep their upstream names.
+{{- /*
+    ---------- asset bundles ----------
 
     Two independent KaTeX copies, because they answer to different masters:
 
@@ -95,76 +102,104 @@
       katex-hugo   what the build-time engine needs. Hugo renders with its own
                    embedded KaTeX, so this must match that version exactly.
 
+    The CSS entries live in assets/css/tex, the JS entries in assets/js/tex.
+    css.Build publishes the woff2 fonts the stylesheet references; the woff and
+    ttf sources map to the empty loader because the theme published only woff2
+    before and every target browser supports it. Both outputs are fingerprinted,
+    so no /npm/<pkg>@<version> path is needed for them.
+
     With engine = "hugo", output = "mathml", and no algorithm, nothing is
-    published. An algorithm still needs the hugo copy: its CSS for the KaTeX
+    bundled. An algorithm still needs the hugo copy: its CSS for the KaTeX
     classes pseudocode emits, and its JS for the `katex` global.
 */ -}}
-{{- $katexVersion := ($tex.katex | default dict).version | default "0.19.1" -}}
-{{- $mathjaxVersion := ($tex.mathjax | default dict).version | default "3.2.2" -}}
-{{- $katexHugoVersion := ($tex.hugo | default dict).version | default "0.18.4" -}}
-{{- $pseudocodeVersion := ($tex.pseudocode | default dict).version | default "2.4.1" -}}
-
-{{- /*
-    Assets publish to npm/<pkg>@<version>/<subdir>/<file>, the layout jsDelivr
-    serves. The version in the path keeps upgrades cache-safe, which matters
-    because the font files keep their upstream names and reference each other
-    by relative path. Names come from .Name, not .RelPermalink: reading
-    RelPermalink inside a resources.Match loop publishes the original asset too,
-    leaving a duplicate under assets/node_modules/. Integrity uses a throwaway
-    fingerprint so the published file keeps its upstream name.
-*/ -}}
+{{- $katexCSSOpts := dict
+    "minify" true
+    "targetPath" "css/tex/katex.css"
+    "loaders" (dict ".woff" "empty" ".ttf" "empty")
+-}}
+{{- $katexJSOpts := dict
+    "targetPath" "js/tex/katex.js"
+    "format" "esm"
+    "minify" true
+-}}
 
 {{- $katex := false -}}
 {{- if and (eq $engine "katex") (or $math $algorithm) -}}
-    {{- $cssRes := resources.Get "node_modules/katex/dist/katex.min.css" -}}
-    {{- $jsRes := resources.Get "node_modules/katex/dist/katex.min.js" -}}
-    {{- $autoRenderRes := resources.Get "node_modules/katex/dist/contrib/auto-render.min.js" -}}
-    {{- if not (and $cssRes $jsRes $autoRenderRes) -}}
-        {{- errorf "Alice: KaTeX assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/katex is mounted at assets/node_modules/katex/dist." -}}
-    {{- end -}}
-    {{- $base := printf "npm/katex@%s/dist" $katexVersion -}}
-    {{- $css := $cssRes | resources.Copy (printf "%s/%s" $base (path.Base $cssRes.Name)) -}}
-    {{- $js := $jsRes | resources.Copy (printf "%s/%s" $base (path.Base $jsRes.Name)) -}}
-    {{- $autoRender := $autoRenderRes | resources.Copy (printf "%s/contrib/%s" $base (path.Base $autoRenderRes.Name)) -}}
-    {{- /* katex.min.css loads its fonts by relative path, so publish them next to it. */ -}}
-    {{- range resources.Match "node_modules/katex/dist/fonts/*.woff2" -}}
-        {{- $_ := (. | resources.Copy (printf "%s/fonts/%s" $base (path.Base .Name))).RelPermalink -}}
+    {{- $cssEntry := resources.Get "css/tex/katex.css" -}}
+    {{- $jsEntry := resources.Get "js/tex/katex.js" -}}
+    {{- if not (and $cssEntry $jsEntry) -}}
+        {{- errorf "Alice: the KaTeX entry files are missing. Make sure assets/css/tex/katex.css and assets/js/tex/katex.js ship with the theme." -}}
     {{- end -}}
     {{- $katex = dict
-        "css" (dict "res" $css "sri" (($cssRes | fingerprint).Data.Integrity))
-        "js" (dict "res" $js "sri" (($jsRes | fingerprint).Data.Integrity))
-        "autoRender" (dict "res" $autoRender "sri" (($autoRenderRes | fingerprint).Data.Integrity))
+        "css" ($cssEntry | css.Build $katexCSSOpts | fingerprint)
+        "js" ($jsEntry | js.Build $katexJSOpts | fingerprint)
     -}}
 {{- end -}}
+
 {{- $katexHugo := false -}}
 {{- if and $isHugo (or $hugoNeedsKatexCSS $algorithm) -}}
     {{- $css := false -}}
     {{- $js := false -}}
-    {{- $base := printf "npm/katex@%s/dist" $katexHugoVersion -}}
     {{- if $hugoNeedsKatexCSS -}}
-        {{- $cssRes := resources.Get "node_modules/katex-hugo/dist/katex.min.css" -}}
-        {{- if not $cssRes -}}
-            {{- errorf "Alice: KaTeX (hugo engine) stylesheet not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/katex-hugo is mounted at assets/node_modules/katex-hugo/dist, or set params.tex.hugo.output = 'mathml' (which needs no CSS)." -}}
+        {{- $cssEntry := resources.Get "css/tex/katex-hugo.css" -}}
+        {{- if not $cssEntry -}}
+            {{- errorf "Alice: the KaTeX (hugo engine) stylesheet entry is missing. Make sure assets/css/tex/katex-hugo.css ships with the theme, or set params.tex.hugo.output = 'mathml' (which needs no CSS)." -}}
         {{- end -}}
-        {{- $css = dict
-            "res" ($cssRes | resources.Copy (printf "%s/%s" $base (path.Base $cssRes.Name)))
-            "sri" (($cssRes | fingerprint).Data.Integrity)
-        -}}
-        {{- range resources.Match "node_modules/katex-hugo/dist/fonts/*.woff2" -}}
-            {{- $_ := (. | resources.Copy (printf "%s/fonts/%s" $base (path.Base .Name))).RelPermalink -}}
-        {{- end -}}
+        {{- $css = $cssEntry | css.Build (dict
+            "minify" true
+            "targetPath" "css/tex/katex-hugo.css"
+            "loaders" (dict ".woff" "empty" ".ttf" "empty")
+        ) | fingerprint -}}
     {{- end -}}
     {{- if $algorithm -}}
-        {{- $jsRes := resources.Get "node_modules/katex-hugo/dist/katex.min.js" -}}
-        {{- if not $jsRes -}}
-            {{- errorf "Alice: KaTeX (hugo engine) script not found. tex.algorithm needs the client-side `katex` global for pseudocode.js; run `hugo mod npm pack` then `npm install` so node_modules/katex-hugo is mounted at assets/node_modules/katex-hugo/dist." -}}
+        {{- $jsEntry := resources.Get "js/tex/katex-hugo.js" -}}
+        {{- if not $jsEntry -}}
+            {{- errorf "Alice: the KaTeX (hugo engine) script entry is missing. Make sure assets/js/tex/katex-hugo.js ships with the theme. tex.algorithm needs the client-side `katex` global for pseudocode.js." -}}
         {{- end -}}
-        {{- $js = dict
-            "res" ($jsRes | resources.Copy (printf "%s/%s" $base (path.Base $jsRes.Name)))
-            "sri" (($jsRes | fingerprint).Data.Integrity)
-        -}}
+        {{- $js = $jsEntry | js.Build (dict
+            "targetPath" "js/tex/katex-hugo.js"
+            "format" "esm"
+            "minify" true
+        ) | fingerprint -}}
     {{- end -}}
     {{- $katexHugo = dict "css" $css "js" $js -}}
+{{- end -}}
+
+{{- $mathjax := false -}}
+{{- if and (eq $engine "mathjax") (or $math $algorithm) -}}
+    {{- $jsEntry := resources.Get "js/tex/mathjax.js" -}}
+    {{- if not $jsEntry -}}
+        {{- errorf "Alice: the MathJax entry file is missing. Make sure assets/js/tex/mathjax.js ships with the theme." -}}
+    {{- end -}}
+    {{- /*
+        MathJax resolves its CHTML fonts at runtime, so the build cannot bundle
+        them and the URL cannot be fingerprinted. Keep the npm-style path: the
+        version in it makes caching safe across upgrades, and the font files
+        keep their upstream names.
+    */ -}}
+    {{- $fontURL := "" -}}
+    {{- range $font := resources.Match "node_modules/mathjax/es5/output/chtml/fonts/woff-v2/*.woff" -}}
+        {{- $published := $font | resources.Copy (printf "npm/mathjax@%s/es5/output/chtml/fonts/woff-v2/%s" $mathjaxVersion (path.Base $font.Name)) -}}
+        {{- /* Reading RelPermalink publishes the copy; Hugo otherwise leaves
+               every font except the first one unpublished. */ -}}
+        {{- $link := $published.RelPermalink -}}
+        {{- if not $fontURL -}}
+            {{- $fontURL = path.Dir $link -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if not $fontURL -}}
+        {{- errorf "Alice: MathJax assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/mathjax is mounted at assets/node_modules/mathjax/es5." -}}
+    {{- end -}}
+    {{- $mathjaxRoot := replaceRE `/output/chtml/fonts/woff-v2$` "" $fontURL -}}
+    {{- $mathjax = dict
+        "js" ($jsEntry | js.Build (dict
+            "targetPath" "js/tex/mathjax.js"
+            "format" "esm"
+            "minify" true
+        ) | fingerprint)
+        "fontURL" $fontURL
+        "root" $mathjaxRoot
+    -}}
 {{- end -}}
 
 {{- /* ---------- algorithm (pseudocode.js) ---------- */ -}}
@@ -252,73 +287,35 @@
 
 {{- /* ---------- engine ---------- */ -}}
 {{- if and (eq $engine "mathjax") (or $math $algorithm) -}}
-        {{- $jsRes := resources.Get "node_modules/mathjax/es5/tex-chtml-full.js" -}}
-        {{- if not $jsRes -}}
-            {{- errorf "Alice: MathJax assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/mathjax is mounted at assets/node_modules/mathjax/es5." -}}
-        {{- end -}}
-        {{- $js := $jsRes | resources.Copy (printf "npm/mathjax@%s/es5/%s" $mathjaxVersion (path.Base $jsRes.Name)) -}}
-        {{- /* MathJax resolves its CHTML fonts relative to the script, so keep
-               them under output/chtml/fonts/woff-v2 beside it. */ -}}
-        {{- range resources.Match "node_modules/mathjax/es5/output/chtml/fonts/woff-v2/*.woff" -}}
-            {{- $_ := (. | resources.Copy (printf "npm/mathjax@%s/es5/output/chtml/fonts/woff-v2/%s" $mathjaxVersion (path.Base .Name))).RelPermalink -}}
-        {{- end -}}
-<script>
-MathJax = {
-    tex: {
-{{- if $math }}
-        inlineMath: [
-            [{{ $inlineBegin | jsonify | safeJS }}, {{ $inlineEnd | jsonify | safeJS }}]{{ if not (and (eq $inlineBegin "\\(") (eq $inlineEnd "\\)")) }},
-            ['\\(', '\\)']{{ end }}
-        ],
-        displayMath: [
-            [{{ $blockBegin | jsonify | safeJS }}, {{ $blockEnd | jsonify | safeJS }}]{{ if not (and (eq $blockBegin "\\[") (eq $blockEnd "\\]")) }},
-            ['\\[', '\\]']{{ end }}
-        ],
-        processEnvironments: true,
-{{- else }}
-        inlineMath: [],
-        displayMath: [],
-        processEnvironments: false,
-{{- end }}
-        processEscapes: true
-    },
-    startup: {
-        ready: () => {
-            MathJax.startup.defaultReady();
-{{ if $algorithm }}            renderAlgorithm();
-{{ end }}        }
-    }
-}
-</script>
-<script defer src="{{ $js.RelPermalink }}" integrity="{{ ($jsRes | fingerprint).Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- with $mathjax -}}
+        {{- $config := dict
+            "math" $math
+            "algorithm" $algorithm
+            "inlineBegin" $inlineBegin
+            "inlineEnd" $inlineEnd
+            "blockBegin" $blockBegin
+            "blockEnd" $blockEnd
+            "fontURL" .fontURL
+            "mathjaxRoot" .root
+        -}}
+<script>window.ALICE_TEX = {{ $config | jsonify | safeJS }};</script>
+<script id="MathJax-script" type="module" src="{{ .js.RelPermalink }}" integrity="{{ .js.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end -}}
 
 {{- else if and (eq $engine "katex") (or $math $algorithm) -}}
-<link rel="stylesheet" href="{{ $katex.css.res.RelPermalink }}" integrity="{{ $katex.css.sri }}" crossorigin="anonymous">
-<script defer src="{{ $katex.js.res.RelPermalink }}" integrity="{{ $katex.js.sri }}" crossorigin="anonymous"></script>
-{{- if $math -}}
-<script defer src="{{ $katex.autoRender.res.RelPermalink }}" integrity="{{ $katex.autoRender.sri }}" crossorigin="anonymous"></script>
-{{- end -}}
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-{{- if $math }}
-    renderMathInElement(document.body, {
-        // https://katex.org/docs/autorender.html
-        // Rules are processed in order, so block delimiters must come before
-        // their inline counterparts (otherwise $$ is read as an empty $...$).
-        delimiters: [
-            { left: {{ $blockBegin | jsonify | safeJS }}, right: {{ $blockEnd | jsonify | safeJS }}, display: true }{{ if not (and (eq $blockBegin "\\[") (eq $blockEnd "\\]")) }},
-            { left: '\\[', right: '\\]', display: true }{{ end }},
-            { left: {{ $inlineBegin | jsonify | safeJS }}, right: {{ $inlineEnd | jsonify | safeJS }}, display: false }{{ if not (and (eq $inlineBegin "\\(") (eq $inlineEnd "\\)")) }},
-            { left: '\\(', right: '\\)', display: false }{{ end }}
-        ],
-        throwOnError : false
-    });
-{{- end }}
-{{- if $algorithm }}
-    renderAlgorithm();
-{{- end }}
-});
-</script>
+    {{- with $katex -}}
+        {{- $config := dict
+            "math" $math
+            "algorithm" $algorithm
+            "inlineBegin" $inlineBegin
+            "inlineEnd" $inlineEnd
+            "blockBegin" $blockBegin
+            "blockEnd" $blockEnd
+        -}}
+<link rel="stylesheet" href="{{ .css.RelPermalink }}" integrity="{{ .css.Data.Integrity }}" crossorigin="anonymous">
+<script>window.ALICE_TEX = {{ $config | jsonify | safeJS }};</script>
+<script type="module" src="{{ .js.RelPermalink }}" integrity="{{ .js.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end -}}
 
 {{- else if $isHugo -}}
     {{- /*
@@ -339,15 +336,11 @@ document.addEventListener("DOMContentLoaded", function() {
     {{- end -}}
     {{- with $katexHugo -}}
         {{- with .css -}}
-<link rel="stylesheet" href="{{ .res.RelPermalink }}" integrity="{{ .sri }}" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
         {{- end -}}
         {{- with .js -}}
-<script defer src="{{ .res.RelPermalink }}" integrity="{{ .sri }}" crossorigin="anonymous"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    renderAlgorithm();
-});
-</script>
+<script>window.ALICE_TEX = {{ (dict "algorithm" true) | jsonify | safeJS }};</script>
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
         {{- end -}}
     {{- end -}}
 {{- end -}}

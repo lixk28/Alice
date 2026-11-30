@@ -1,0 +1,9 @@
+/*
+    Client-side KaTeX (params.tex.engine = "katex").
+
+    css.Build inlines the package stylesheet and publishes its woff2 fonts next
+    to the generated stylesheet; the build maps the woff and ttf sources to the
+    empty loader, since every browser this theme targets supports woff2 (the
+    same single format the theme published before).
+*/
+@import "katex/dist/katex.min.css";

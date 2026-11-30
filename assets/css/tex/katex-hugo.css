@@ -1,0 +1,9 @@
+/*
+    KaTeX stylesheet for the build-time ("hugo") engine.
+
+    Hugo's transform.ToMath emits classes from the KaTeX version embedded in
+    Hugo, so this imports the pinned katex-hugo copy rather than the client one.
+    It is loaded when params.tex.hugo.output is not "mathml" and when
+    tex.algorithm is on (pseudocode.js renders through KaTeX).
+*/
+@import "katex-hugo/dist/katex.min.css";
