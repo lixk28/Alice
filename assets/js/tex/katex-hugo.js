@@ -11,9 +11,9 @@ import katex from 'katex-hugo';
 window.katex = katex;
 
 if (window.ALICE_TEX && window.ALICE_TEX.algorithm && typeof window.renderAlgorithm === 'function') {
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', window.renderAlgorithm, { once: true });
-	} else {
+	if (document.readyState === 'complete') {
 		window.renderAlgorithm();
+	} else {
+		document.addEventListener('DOMContentLoaded', window.renderAlgorithm, { once: true });
 	}
 }

@@ -34,10 +34,10 @@ if (config.math) {
 }
 
 const onReady = (fn) => {
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', fn, { once: true });
-	} else {
+	if (document.readyState === 'complete') {
 		fn();
+	} else {
+		document.addEventListener('DOMContentLoaded', fn, { once: true });
 	}
 };
 
