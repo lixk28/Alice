@@ -188,7 +188,7 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
   - `layouts/_partials/lightbox.html` picks `lightbox/photoswipe.html`, `lightbox/glightbox.html`, or `lightbox/viewerjs.html`.
   - `params.lightbox.enable` is a site-wide gate (default true); when false, no page can enable the lightbox. With the gate on, a page opts in with a `lightbox` map that must set `enable` (and may set `vendor`); scalar values such as `lightbox: true` or `lightbox: viewerjs` are rejected. Pages without `lightbox` front matter stay off; `params.lightbox.vendor` supplies the default vendor.
   - Vendor init scripts live in `assets/js/lightbox/` and are bundled with `js.Build`; their CSS entries live in `assets/css/lightbox/` and are bundled with `css.Build`. Both are fingerprinted at build time, with no lightbox JS/CSS inlined in the partials.
-  - PhotoSwipe and `photoswipe-thumbs-plugin` are imported directly from `node_modules` by `js.Build`/`css.Build`; they do not need `module.mounts`. Images with a `gallery` name share a hidden clone source (`data-pswp-gallery`); an image without one gets its own single-image source. The shared PhotoSwipe instance opens the clicked source, so the thumbnail strip follows that image or group. GLightbox still loads its CSS and JS from a CDN. `static/css/lightbox.css` is not imported by `style.css`.
+  - PhotoSwipe and `photoswipe-thumbs-plugin` are imported directly from `node_modules` by `js.Build`/`css.Build`; they do not need `module.mounts`. Images with a `gallery` name share a hidden clone source (`data-pswp-gallery`); an image without one gets its own single-image source. The shared PhotoSwipe instance opens the clicked source, so the thumbnail strip follows that image or group. GLightbox still loads its CSS and JS from a CDN.
   - Viewer.js is the default vendor (`params.lightbox.vendor = 'viewerjs'`) and the third supported integration: `assets/js/lightbox/viewerjs.js` groups `a.viewerjs-item` links by `data-viewer-gallery`, builds a hidden image source, and opens it with a shared Viewer.js instance. Its CSS/JS are bundled with `css.Build`/`js.Build` from `node_modules` and need no `module.mounts`.
   - The example site runs with `--source=docs`, so `docs/config.toml` adds `security.node.permissions.allowRead = [".", "../node_modules"]`; otherwise `js.Build`/`css.Build` cannot read the dependencies at the theme root.
 - Math, TikZ, algorithms, and Mermaid:
@@ -232,9 +232,6 @@ Scripts in `static/js/` are served as-is and linked with `relURL`. A template lo
   - Draws the table-of-contents progress path. Styles: `static/css/toc.css`.
   - Skips anchors hidden by a collapsed TOC group and redraws after the CSS grid-row fold transition settles, with a timer fallback for reduced motion.
   - `static/js/snakeTOC.js` is the previous version; its script tag in `baseof.html` is commented out.
-- `static/js/lightbox.js`
-  - Custom figure lightbox. No template loads it.
-  - The live lightboxes are PhotoSwipe (served from npm assets) and GLightbox (CDN), loaded by `layouts/_partials/lightbox/`.
 - `assets/js/switchTab.js` is not under `static/js/`.
   - `baseof.html` loads it with `resources.Get` when the page sets `tab.cursed`. It remembers the selected tab.
 - `js/codemirror6.min.js` is linked from `baseof.html` when the code editor vendor is CodeMirror 6. That bundle is not in this repository.
