@@ -15,23 +15,35 @@ codeblock:
     cursed: true
 ---
 
-Math is handled by two hooks:
+Two hooks render math: `render-passthrough.html` for `\(...\)` / `\[...\]`, and `render-codeblock-math.html` for the `math` fence. Both only run when the page opts in with `tex.math`; otherwise the delimiters stay as text.
 
-- `render-passthrough.html` for delimited formulas (`\(...\)` and `\[...\]`).
-- `render-codeblock-math.html` for the `math` fence.
+Hugo does not merge `[markup]` from a theme, so every site that uses math must enable Goldmark passthrough itself (see [the section overview](../)). Without it, Goldmark strips the backslashes before the hook sees the formula.
 
-Both hooks only render math when the page opts in with `tex.math: true`; otherwise the delimiters are left in the output as text. The site must also enable Goldmark passthrough, because Hugo does not merge `[markup]` from a theme.
+## Configurations
 
-## Enable it
+Site defaults live under `[params.tex]`. Setting `math = true` there turns math on for every page. A page can still override any of these keys; page front matter wins over `params.tex`.
 
-```yaml
-tex:
-  math: true
+```toml {title="config.toml"}
+[params.tex]
+    # mathjax (browser, widest LaTeX; use for CJK) |
+    # katex (browser, faster; no CJK) |
+    # hugo (build-time KaTeX; no math JS on the page)
+    engine = 'mathjax'
+    math = false
+    # Empty = defaults \(...\) / \[...\]. Set '$' / '$$' to use dollars
+    # instead; keep these in sync with the passthrough pairs below.
+    inlineBeginDelimiter = ''
+    inlineEndDelimiter = ''
+    blockBeginDelimiter = ''
+    blockEndDelimiter = ''
+    [params.tex.hugo]
+        # mathml | html | htmlAndMathml
+        output = 'mathml'
 ```
 
-The page value wins over `params.tex.math`. Site-wide defaults live under `[params.tex]`; setting `math = true` there turns math on for every page.
+Passthrough is required in the **site** config (not the theme):
 
-```toml
+```toml {title="config.toml"}
 [markup.goldmark.extensions.passthrough]
     enable = true
     [markup.goldmark.extensions.passthrough.delimiters]
@@ -39,114 +51,144 @@ The page value wins over `params.tex.math`. Site-wide defaults live under `[para
         inline = [['\(', '\)']]
 ```
 
-Without passthrough, Goldmark strips the backslashes before the math hook sees them.
+`$...$` / `$$...$$` stay off by default so a price like $5 is not math. To use them, set both the passthrough pairs and the `params.tex` delimiters; do not add `$` casually (`$5 and $10` would become a formula).
 
-## Parameters
+Typically, you would set the math engine in the site config, and then override it on a page basis if needed.
+Add the following to the page front matter to enable math on the page:
 
-- `tex.math` — `true` renders formulas on the page; `false` leaves the delimiters as text. Default `false`.
-- `tex.engine` — `mathjax` (default), `katex`, or `hugo`.
-- `tex.hugo.output` — with the `hugo` engine, `mathml` (default), `html`, or `htmlAndMathml`.
-- `tex.inlineBeginDelimiter` / `tex.inlineEndDelimiter` — inline delimiters, default `\(` / `\)`.
-- `tex.blockBeginDelimiter` / `tex.blockEndDelimiter` — block delimiters, default `\[` / `\]`.
+```yaml
+tex:
+    math: true
+    engine: mathjax    # mathjax (default) | katex | hugo
+```
 
-Page front matter overrides the site values. Keep the `params.tex` delimiters in sync with the passthrough delimiters.
+## Writing math
 
-## Inline math
+### Inline math
 
-Inline math goes in `\(...\)`:
+Wrap inline formulas in `\(...\)`:
 
 ````markdown
-Inline math sits in a sentence: \(a^2 + b^2 = c^2\).
+The Pythagorean theorem: \(a^2 + b^2 = c^2\).
 ````
 
-Rendered: inline math sits in a sentence, \(a^2 + b^2 = c^2\).
+The Pythagorean theorem: \(a^2 + b^2 = c^2\).
 
-`$...$` is off by default so a price like $5 stays text; set `params.tex.inlineBeginDelimiter` and `inlineEndDelimiter` to `$` to use it. The default `\(...\)` needs Hugo's passthrough extension, which the example site enables in `docs/config.toml`.
+### Block math
 
-## Block math
-
-Display math goes in `\[...\]`:
+Display math goes in `\[...\]`.
 
 ````markdown
+The Pythagorean theorem:
 \[
-A = \begin{pmatrix}
-a_{11} & a_{12} \\
-a_{21} & a_{22}
-\end{pmatrix},
-\qquad
-f(x) = \begin{cases}
-x^2 & x \ge 0, \\
--x  & x < 0.
-\end{cases}
+a^2 + b^2 = c^2
 \]
 ````
 
-Which renders as:
-
+The Pythagorean theorem:
 \[
-A = \begin{pmatrix}
-a_{11} & a_{12} \\
-a_{21} & a_{22}
-\end{pmatrix},
-\qquad
-f(x) = \begin{cases}
-x^2 & x \ge 0, \\
--x  & x < 0.
-\end{cases}
+a^2 + b^2 = c^2
 \]
 
-Aligned equations, with summation and fractions:
+### Math fence
+
+A fence tagged `math` is always display math. Prefer it for long sources, or for environments like `align` that are not covered by the passthrough pairs:
 
 ````markdown
-\[
-\begin{aligned}
-\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, \\
-\nabla \times \mathbf{B} &= \mu_0 \mathbf{J}
-    + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}, \\
-\sum_{k=1}^{n} k &= \frac{n(n+1)}{2}.
-\end{aligned}
-\]
-````
-
-Which renders as:
-
-\[
-\begin{aligned}
-\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, \\
-\nabla \times \mathbf{B} &= \mu_0 \mathbf{J}
-    + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}, \\
-\sum_{k=1}^{n} k &= \frac{n(n+1)}{2}.
-\end{aligned}
-\]
-
-## The math fence
-
-A fence tagged `math` is always display math and keeps long expressions readable in the source.
-
-````markdown
+The Gaussian integral:
 ```math
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 ```
 ````
 
+The Gaussian integral:
 ```math
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 ```
 
-`math` is the only math fence. A fence tagged `katex` or `mathjax` would fall through to the normal code block renderer and be shown as source.
+## Examples
 
-## Delimiters
+Adapted from the [MathJax v4 TeX / HTML demo](https://mathjax.github.io/MathJax-demos-web/page/tex-chtml.html). Delimiters use Alice defaults; `\begin{align}` uses the `math` fence.
 
-- `$...$` and `$$...$$` are not enabled by default. To use them, add the delimiter pair to both the passthrough config and `params.tex`; do not add `$` casually, because `$5 and $10` would become a formula.
-- KaTeX (the `katex` and `hugo` engines) has no CJK glyphs, so use `mathjax` for formulas containing Chinese.
-- With `engine = 'hugo'`, `params.tex.hugo.output` picks `mathml` (the default), `html`, or `htmlAndMathml`; page front matter can override it.
+When \(a \ne 0\), there are two solutions to \(ax^2 + bx + c = 0\) and they are
 
-## Engines
+\[
+x = {-b \pm \sqrt{b^2-4ac} \over 2a}.
+\]
 
-- `mathjax` — browser rendering, widest LaTeX coverage.
-- `katex` — browser rendering, faster startup.
-- `hugo` — build-time rendering with Hugo's built-in KaTeX; the page ships no math JavaScript. The output must be `mathml`, `html`, or `htmlAndMathml`.
+The Lorenz equations:
 
-## Algorithms and TikZ
+```math
+\begin{align}
+\dot{x} & = \sigma(y-x) \\
+\dot{y} & = \rho x - y - xz \\
+\dot{z} & = -\beta z + xy
+\end{align}
+```
 
-The `algorithm` and `tikz` shortcodes are documented in [Algorithm](../../shortcodes/authoring-shortcodes/algorithm/) and [TikZ](../../shortcodes/authoring-shortcodes/tikz/). They have their own switches and do not use the inline/block math delimiters above.
+The Cauchy–Schwarz inequality:
+
+\[
+\left( \sum_{k=1}^n a_k b_k \right)^{\!\!2} \leq
+\left( \sum_{k=1}^n a_k^2 \right)
+\left( \sum_{k=1}^n b_k^2 \right)
+\]
+
+A cross product formula:
+
+\[
+\mathbf{V}_1 \times \mathbf{V}_2 =
+\begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+\frac{\partial X}{\partial u} & \frac{\partial Y}{\partial u} & 0 \\
+\frac{\partial X}{\partial v} & \frac{\partial Y}{\partial v} & 0
+\end{vmatrix}
+\]
+
+The probability of getting \(k\) heads when flipping \(n\) coins is
+
+\[
+P(E) = {n \choose k} p^k (1-p)^{n-k}
+\]
+
+An identity of Ramanujan:
+
+```math
+\frac{1}{\left(\sqrt{\phi \sqrt{5}}-\phi\right) e^{\frac{2}{5} \pi}}
+=
+1 + \dfrac{e^{-2\pi}}{1 + \dfrac{e^{-4\pi}}{1 + \dfrac{e^{-6\pi}}{1 + \dfrac{e^{-8\pi}}{1+\ldots}}}}
+```
+
+A Rogers–Ramanujan identity:
+
+```math
+1 + \frac{q^2}{(1-q)}+\frac{q^6}{(1-q)(1-q^2)}+\cdots
+=
+\prod_{j=0}^{\infty}\frac{1}{(1-q^{5j+2})(1-q^{5j+3})},
+\quad\quad \text{for } |q| < 1.
+```
+
+Maxwell's equations:
+
+```math
+\begin{align}
+\nabla \times \vec{\mathbf{B}}\, - \frac{1}{c}\, \frac{\partial\vec{\mathbf{E}}}{\partial t}
+  & = \frac{4\pi}{c}\vec{\mathbf{j}} \\[3pt]
+\nabla \cdot \vec{\mathbf{E}}
+  & = 4 \pi \rho \\[3pt]
+\nabla \times \vec{\mathbf{E}}\, + \frac{1}{c}\, \frac{\partial\vec{\mathbf{B}}}{\partial t}
+  & = \vec{\mathbf{0}} \\[3pt]
+\nabla \cdot \vec{\mathbf{B}}
+  & = 0
+\end{align}
+```
+
+Finally, while display equations look good for a page of samples, the ability to mix math and text in a paragraph is also important. This expression \(\sqrt{3x-1}+(1+x)^2\) is an example of an inline equation. As you see, MathJax equations can be used this way as well, without unduly disturbing the spacing between lines.
+
+## Writing Algorithms
+
+See [Algorithm]({{< relref "docs/shortcodes/authoring-shortcodes/algorithm" >}}).
+
+## Rendering TikZ
+
+See [TikZ]({{< relref "docs/shortcodes/authoring-shortcodes/tikz" >}}).

@@ -26,7 +26,7 @@ tex:
   algorithm: true
 ```
 
-Page front matter wins over `params.tex`. `tex.math` is not required for algorithms; formulas outside pseudocode are documented in [Math](../../../markdown-enhancements-and-render-hooks/math/).
+Page front matter wins over `params.tex`. `tex.math` is not required for algorithms; formulas outside pseudocode are documented in [Math]({{< relref "docs/markdown-enhancements-and-render-hooks/math" >}}).
 
 ## Example
 
