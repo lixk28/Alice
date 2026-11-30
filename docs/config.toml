@@ -397,6 +397,21 @@ themesDir = "../.."
         # Extra classes added to every label.
         class = ""
 
+    # Date shortcode defaults ({{< date >}}). Any shortcode argument wins.
+    [params.date]
+        # Display layout or preset (date, datetime, time, iso, long, medium,
+        # short, full). Empty uses params.dateFmt.
+        format = ""
+        # IANA time zone for a value without an offset. Empty parses it as UTC.
+        zone = ""
+        # Icon shown before the date: a path, or a bare name in iconSet.
+        # Empty hides the icon; icon=true uses the calendar when this is empty.
+        icon = ""
+        # Icon set for a bare icon name. Empty uses params.icon.set.
+        iconSet = ""
+        # Extra classes added to every date.
+        class = ""
+
     # Card shortcode defaults ({{< card >}}). Any shortcode argument wins.
     [params.card]
         # row|column. Empty follows the card's own default ("row").

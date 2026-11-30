@@ -1,0 +1,16 @@
+/*
+ * Date shortcode — an inline <time> with an optional leading icon.
+ *
+ * A formatted date is a single short run of text, so it stays on one line;
+ * a long month name would otherwise break at the space. The icon is sized in
+ * the shortcode (width/height 1em) and carries .date-shortcode-icon.
+ */
+
+time.date-shortcode {
+    white-space: nowrap;
+}
+
+time.date-shortcode svg.date-shortcode-icon {
+    vertical-align: -0.15em;
+    margin-inline-end: 0.35em;
+}

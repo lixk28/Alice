@@ -1,7 +1,222 @@
-{{- $year := .Get "year" -}}
-{{- $month := .Get "month" -}}
-{{- $day := .Get "day" -}}
-{{- $hour := .Get "hour" -}}
-{{- $minute := .Get "minute" -}}
-{{- $seconds := .Get "seconds" -}}
-{{- $zone := .Get "zone" -}}
+{{- /*
+  Date shortcode — renders an inline, semantic <time> element.
+
+  A date comes from the first source that is set:
+    date / value / datetime (or the first positional argument)
+    year + month + day (+ hour/minute/seconds/second and zone)
+    the page's date; lastmod=true uses the page's lastmod instead
+
+  Args:
+    date, value, datetime — date or date-time string (ISO 8601 recommended)
+    year, month, day      — date parts; all three are required together
+    hour, minute, seconds — optional time parts (second is an alias)
+    zone                  — IANA time zone for a value without an offset
+    lastmod               — use the page's lastmod when no value is given
+    format                — preset, Go layout, or Hugo :date_* token
+    icon                  — true, false, a path, or an icon name
+    iconSet               — icon set for a bare icon name
+    title                 — tooltip; true uses the ISO 8601 timestamp
+    id, class             — extra attributes
+
+  Presets: date (default), datetime, time, iso, long, medium, short, full.
+  Display defaults: params.date.format, then params.dateFmt, then 2006-01-02.
+*/ -}}
+{{- $cfg := site.Params.date | default dict -}}
+{{- $iconCfg := site.Params.icon | default dict -}}
+{{- $baseFmt := site.Params.dateFmt | default "2006-01-02" -}}
+{{- $presets := dict
+	"date" $baseFmt
+	"datetime" (printf "%s 15:04" $baseFmt)
+	"time" "15:04"
+	"iso" "2006-01-02T15:04:05Z07:00"
+	"long" ":date_long"
+	"medium" ":date_medium"
+	"short" ":date_short"
+	"full" ":date_full"
+-}}
+
+{{- /* Source: an explicit value, date parts, or the page date. */ -}}
+{{- $raw := .Get "date" | default (.Get "value") | default (.Get "datetime") -}}
+{{- if not $raw -}}
+	{{- $raw = .Get 0 -}}
+{{- end -}}
+{{- $raw = trim (printf "%v" ($raw | default "")) " \t\r\n" -}}
+
+{{- $year := trim (printf "%v" (.Get "year" | default "")) " \t\r\n" -}}
+{{- $month := trim (printf "%v" (.Get "month" | default "")) " \t\r\n" -}}
+{{- $day := trim (printf "%v" (.Get "day" | default "")) " \t\r\n" -}}
+{{- $hour := trim (printf "%v" (.Get "hour" | default "")) " \t\r\n" -}}
+{{- $minute := trim (printf "%v" (.Get "minute" | default "")) " \t\r\n" -}}
+{{- $seconds := trim (printf "%v" (.Get "seconds" | default (.Get "second") | default "")) " \t\r\n" -}}
+{{- $hasParts := or $year $month $day $hour $minute $seconds -}}
+
+{{- $zone := trim (printf "%v" (.Get "zone" | default $cfg.zone | default "")) " \t\r\n" -}}
+
+{{- $t := false -}}
+{{- $dateOnly := false -}}
+
+{{- if and $raw $hasParts -}}
+	{{- warnf "date shortcode at %s: both a date and date parts were given; using the date" .Position -}}
+{{- end -}}
+
+{{- if $raw -}}
+	{{- if findRE `^\d{4}-\d{2}-\d{2}$` $raw -}}
+		{{- $dateOnly = true -}}
+	{{- end -}}
+	{{- $parsed := dict -}}
+	{{- if $zone -}}
+		{{- $parsed = try (time.AsTime $raw $zone) -}}
+	{{- else -}}
+		{{- $parsed = try (time.AsTime $raw) -}}
+	{{- end -}}
+	{{- with $parsed.Err -}}
+		{{- errorf "date shortcode at %s: cannot parse %q: %s" $.Position $raw . -}}
+	{{- end -}}
+	{{- $t = $parsed.Value -}}
+{{- else if $hasParts -}}
+	{{- $problem := "" -}}
+	{{- $value := "" -}}
+	{{- $hasTime := false -}}
+	{{- if not (and $year $month $day) -}}
+		{{- $problem = "year, month, and day are required together" -}}
+	{{- else if not (findRE `^\d{4}$` $year) -}}
+		{{- $problem = printf "invalid year %q; use four digits" $year -}}
+	{{- end -}}
+	{{- if not $problem -}}
+		{{- range $name, $part := dict "month" $month "day" $day "hour" $hour "minute" $minute "seconds" $seconds -}}
+			{{- if and $part (not (findRE `^\d{1,2}$` $part)) -}}
+				{{- $problem = printf "invalid %s %q; use a number" $name $part -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if not $problem -}}
+		{{- $hasTime = or $hour $minute $seconds -}}
+		{{- /* int does not accept a leading zero ("09"), so trim it first; keep
+		       one zero so "00" still fails the range check below. */ -}}
+		{{- $year = strings.TrimLeft "0" $year -}}
+		{{- $month = strings.TrimLeft "0" $month -}}
+		{{- $day = strings.TrimLeft "0" $day -}}
+		{{- $hour = strings.TrimLeft "0" $hour -}}
+		{{- $minute = strings.TrimLeft "0" $minute -}}
+		{{- $seconds = strings.TrimLeft "0" $seconds -}}
+		{{- if not $year -}}{{- $year = "0" -}}{{- end -}}
+		{{- if not $month -}}{{- $month = "0" -}}{{- end -}}
+		{{- if not $day -}}{{- $day = "0" -}}{{- end -}}
+		{{- if not $hour -}}{{- $hour = "0" -}}{{- end -}}
+		{{- if not $minute -}}{{- $minute = "0" -}}{{- end -}}
+		{{- if not $seconds -}}{{- $seconds = "0" -}}{{- end -}}
+		{{- $yearN := int $year -}}
+		{{- $monthN := int $month -}}
+		{{- $dayN := int $day -}}
+		{{- $hourN := int $hour -}}
+		{{- $minuteN := int $minute -}}
+		{{- $secondsN := int $seconds -}}
+		{{- if or (lt $monthN 1) (gt $monthN 12) -}}
+			{{- $problem = printf "month %q is out of range (1-12)" $month -}}
+		{{- else if or (lt $dayN 1) (gt $dayN 31) -}}
+			{{- $problem = printf "day %q is out of range (1-31)" $day -}}
+		{{- else if or (lt $hourN 0) (gt $hourN 23) -}}
+			{{- $problem = printf "hour %q is out of range (0-23)" $hour -}}
+		{{- else if or (lt $minuteN 0) (gt $minuteN 59) -}}
+			{{- $problem = printf "minute %q is out of range (0-59)" $minute -}}
+		{{- else if or (lt $secondsN 0) (gt $secondsN 59) -}}
+			{{- $problem = printf "seconds %q is out of range (0-59)" $seconds -}}
+		{{- else -}}
+			{{- $value = printf "%04d-%02d-%02dT%02d:%02d:%02d" $yearN $monthN $dayN $hourN $minuteN $secondsN -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if $problem -}}
+		{{- errorf "date shortcode at %s: %s" .Position $problem -}}
+	{{- else -}}
+		{{- $dateOnly = not $hasTime -}}
+		{{- $parsed := dict -}}
+		{{- if $zone -}}
+			{{- $parsed = try (time.AsTime $value $zone) -}}
+		{{- else -}}
+			{{- $parsed = try (time.AsTime $value) -}}
+		{{- end -}}
+		{{- with $parsed.Err -}}
+			{{- errorf "date shortcode at %s: cannot build a date from its parts: %s" $.Position . -}}
+		{{- end -}}
+		{{- $t = $parsed.Value -}}
+	{{- end -}}
+{{- else -}}
+	{{- $pageTime := .Page.Date -}}
+	{{- $useLastmod := in (slice true "true" "yes" "1" "on") (lower (printf "%v" (.Get "lastmod"))) -}}
+	{{- if $useLastmod -}}
+		{{- $pageTime = .Page.Lastmod -}}
+		{{- if $pageTime.IsZero -}}
+			{{- $pageTime = .Page.Date -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if $pageTime.IsZero -}}
+		{{- warnf "date shortcode at %s: the page has no date; pass date=... or set date in front matter" .Position -}}
+	{{- else -}}
+		{{- $t = $pageTime -}}
+	{{- end -}}
+{{- end -}}
+
+{{- if $t -}}
+	{{- /* Format: preset name, Hugo :date_* token, or a raw Go layout.
+	       A site default can be a preset too; a shortcode argument wins. */ -}}
+	{{- $format := $baseFmt -}}
+	{{- with trim (printf "%v" ($cfg.format | default "")) " \t\r\n" -}}
+		{{- $format = index $presets (lower .) | default . -}}
+	{{- end -}}
+	{{- with trim (printf "%v" (.Get "format" | default "")) " \t\r\n" -}}
+		{{- $format = index $presets (lower .) | default . -}}
+	{{- end -}}
+	{{- $display := time.Format $format $t -}}
+	{{- $machine := $t.Format "2006-01-02T15:04:05Z07:00" -}}
+	{{- if $dateOnly -}}
+		{{- $machine = $t.Format "2006-01-02" -}}
+	{{- end -}}
+	{{- if eq $format (index $presets "iso") -}}
+		{{- $display = $machine -}}
+	{{- end -}}
+
+	{{- $title := "" -}}
+	{{- with .Get "title" -}}
+		{{- if in (slice true "true" "yes" "1" "on") (lower (printf "%v" .)) -}}
+			{{- $title = $machine -}}
+		{{- else -}}
+			{{- $title = printf "%v" . -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{- /* Icon: true uses params.date.icon (or a calendar), false hides it.
+	       An absent or empty icon argument keeps the site default. */ -}}
+	{{- $iconDefault := trim (printf "%v" ($cfg.icon | default "")) " \t\r\n" -}}
+	{{- $iconValue := $iconDefault -}}
+	{{- $iconArgToken := lower (trim (printf "%v" (.Get "icon" | default "")) " \t\r\n") -}}
+	{{- if in (slice "false" "no" "off" "0") $iconArgToken -}}
+		{{- $iconValue = "" -}}
+	{{- else if in (slice "true" "yes" "on" "1") $iconArgToken -}}
+		{{- $iconValue = $iconDefault | default "calendar" -}}
+	{{- else if $iconArgToken -}}
+		{{- $iconValue = trim (printf "%v" (.Get "icon")) " \t\r\n" -}}
+	{{- end -}}
+	{{- $iconHTML := "" -}}
+	{{- with $iconValue -}}
+		{{- $iconSet := trim (printf "%v" ($.Get "iconSet" | default $cfg.iconSet | default $iconCfg.set | default "lucide")) " \t\r\n/" -}}
+		{{- $iconArgs := dict "set" $iconSet "width" "1em" "height" "1em" "class" "date-shortcode-icon" -}}
+		{{- if or (strings.Contains . "/") (hasSuffix (lower .) ".svg") -}}
+			{{- $iconArgs = merge $iconArgs (dict "path" .) -}}
+		{{- else -}}
+			{{- $iconArgs = merge $iconArgs (dict "name" .) -}}
+		{{- end -}}
+		{{- $iconHTML = partial "icon.html" $iconArgs -}}
+	{{- end -}}
+
+	{{- $classes := slice "date-shortcode" -}}
+	{{- with $cfg.class -}}
+		{{- $classes = $classes | append (trim (printf "%v" .) " \t\r\n") -}}
+	{{- end -}}
+	{{- with .Get "class" -}}
+		{{- $classes = $classes | append (trim (printf "%v" .) " \t\r\n") -}}
+	{{- end -}}
+	{{- $class := delimit $classes " " -}}
+	{{- $id := trim (printf "%v" (.Get "id" | default "")) " \t\r\n" -}}
+
+	<time class="{{ $class }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $title }} title="{{ . }}"{{ end }} datetime="{{ $machine }}">{{ with $iconHTML }}{{ . | safeHTML }}{{ end }}{{ $display }}</time>
+{{- end -}}

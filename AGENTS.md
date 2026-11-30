@@ -160,6 +160,10 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
 - `tab` and `tabpanel`: `static/css/tabs.css`.
 - `kbd`: `static/css/kbd.css`.
 - `ruby`: `static/css/ruby.css`.
+- `date`:
+  - Template: `layouts/_shortcodes/date.html`. Styles: `static/css/date.css` (imported by `style.css`).
+  - Renders an inline `<time datetime="…">` from an explicit value (`date`/`value`/`datetime`, or the first positional argument), from `year`/`month`/`day` plus optional `hour`/`minute`/`seconds`/`zone`, or from the page's `date` (or `lastmod` with `lastmod=true`). A `YYYY-MM-DD` value, or parts without a time, emits a date-only `datetime`; a value with a time emits RFC 3339.
+  - `format` takes a preset (`date`, `datetime`, `time`, `iso`, `long`, `medium`, `short`, `full`) or any Go layout / Hugo `:date_*` token; the default is `params.date.format`, then `params.dateFmt`. `zone` is an IANA name used only when the value has no offset (default `params.date.zone`, else UTC). Optional icon from `icon`/`iconSet` (`true` uses `params.date.icon` or a calendar), tooltip from `title` (`true` = ISO), plus `id`/`class`. Defaults: `params.date`. Invalid values fail the build; a page with no date warns and emits nothing.
 - `shell`, `cmd`, and `cmdout`: `static/css/shell.css`.
 - `secret`: `static/css/secret.css`.
 - `sidenote`: `static/css/sidenote.css`. On docs pages the right gutter belongs to the snaketoc, so `static/css/docs.css` renders `span.sidenote-content` inline instead of floating.
@@ -199,7 +203,7 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
   - TikZ has two modes, chosen by whether `assets/tikz/manifest.json` exists. **Build mode** (`npm run build:tikz` ran): `_partials/tikz.html` hashes the block source (`strings.TrimSpace`, CRLF→LF, SHA-256, first 16 hex chars), finds `assets/tikz/<hash>.svg`, and inlines it; `tex.html` (also in `<head>`) emits one `<style>` of `@font-face` rules per page from the manifest's font list, publishing `assets/tikz/fonts/<family>.ttf` through `resources.Fingerprint`, so the diagram is self-contained and needs no network. A production build **fails** when the manifest exists but a block has no SVG, rather than shipping an empty figure. **Client mode** (no manifest, or `hugo server`): `_partials/tikz.html` emits the classic `<script type="text/tikz">` and `tex.html` loads TikZJax's CSS + JS from `tikzjax.com`; `hugo server` always takes this path so editing a diagram does not require rerunning the script. The Node writer (`scripts/build-tikz.js`) also moves `\usepackage` / `\usetikzlibrary` lines into the node-tikzjax preamble and wraps the source in `\begin{document}…\end{document}` when the author did not. Fonts come from `node_modules/node-tikzjax/css/bakoma/ttf` (Computer Modern as TTF), and only the families an SVG actually names are copied.
   - Waline's `texRender` follows the page engine (`single.html`): MathJax if loaded, KaTeX otherwise, and none under `hugo` (no client engine is guaranteed there).
 - Waline comments: `static/css/waline.css`, linked from `baseof.html` when the page sets `waline`.
-- Markup only, no theme stylesheet: `bilibili`, `spotify`, `netease-cloud-music`, `loremipsum`. The `date` template is currently a stub that emits nothing.
+- Markup only, no theme stylesheet: `bilibili`, `spotify`, `netease-cloud-music`, `loremipsum`.
 
 Scripts in `static/js/` are served as-is and linked with `relURL`. A template loads each one only when that page needs it:
 
