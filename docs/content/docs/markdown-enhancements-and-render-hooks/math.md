@@ -1,6 +1,6 @@
 ---
 title: "Math"
-description: "Inline and block formulas, the math fence, and Alice's three math engines."
+description: "Inline and block formulas, delimiters, the math fence, and engine selection."
 type: docs
 weight: 2
 categories: ["Documentation"]
@@ -51,37 +51,95 @@ Without passthrough, Goldmark strips the backslashes before the math hook sees t
 
 Page front matter overrides the site values. Keep the `params.tex` delimiters in sync with the passthrough delimiters.
 
-## Inline and block delimiters
+## Inline math
 
-Inline math uses `\(...\)`. For example, `\(E = mc^2\)` renders as \(E = mc^2\).
+Inline math goes in `\(...\)`:
 
-Block math uses `\[...\]`.
+````markdown
+Inline math sits in a sentence: \(a^2 + b^2 = c^2\).
+````
+
+Rendered: inline math sits in a sentence, \(a^2 + b^2 = c^2\).
+
+`$...$` is off by default so a price like $5 stays text; set `params.tex.inlineBeginDelimiter` and `inlineEndDelimiter` to `$` to use it. The default `\(...\)` needs Hugo's passthrough extension, which the example site enables in `docs/config.toml`.
+
+## Block math
+
+Display math goes in `\[...\]`:
 
 ````markdown
 \[
-\int_0^1 x^2\,dx = \frac{1}{3}
+A = \begin{pmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{pmatrix},
+\qquad
+f(x) = \begin{cases}
+x^2 & x \ge 0, \\
+-x  & x < 0.
+\end{cases}
 \]
 ````
 
+Which renders as:
+
 \[
-\int_0^1 x^2\,dx = \frac{1}{3}
+A = \begin{pmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{pmatrix},
+\qquad
+f(x) = \begin{cases}
+x^2 & x \ge 0, \\
+-x  & x < 0.
+\end{cases}
+\]
+
+Aligned equations, with summation and fractions:
+
+````markdown
+\[
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, \\
+\nabla \times \mathbf{B} &= \mu_0 \mathbf{J}
+    + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}, \\
+\sum_{k=1}^{n} k &= \frac{n(n+1)}{2}.
+\end{aligned}
+\]
+````
+
+Which renders as:
+
+\[
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, \\
+\nabla \times \mathbf{B} &= \mu_0 \mathbf{J}
+    + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}, \\
+\sum_{k=1}^{n} k &= \frac{n(n+1)}{2}.
+\end{aligned}
 \]
 
 ## The math fence
 
-A fence tagged `math` is always display math.
+A fence tagged `math` is always display math and keeps long expressions readable in the source.
 
 ````markdown
 ```math
-\int_0^1 x^2\,dx = \frac{1}{3}
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 ```
 ````
 
 ```math
-\int_0^1 x^2\,dx = \frac{1}{3}
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 ```
 
 `math` is the only math fence. A fence tagged `katex` or `mathjax` would fall through to the normal code block renderer and be shown as source.
+
+## Delimiters
+
+- `$...$` and `$$...$$` are not enabled by default. To use them, add the delimiter pair to both the passthrough config and `params.tex`; do not add `$` casually, because `$5 and $10` would become a formula.
+- KaTeX (the `katex` and `hugo` engines) has no CJK glyphs, so use `mathjax` for formulas containing Chinese.
+- With `engine = 'hugo'`, `params.tex.hugo.output` picks `mathml` (the default), `html`, or `htmlAndMathml`; page front matter can override it.
 
 ## Engines
 
@@ -89,6 +147,6 @@ A fence tagged `math` is always display math.
 - `katex` — browser rendering, faster startup.
 - `hugo` — build-time rendering with Hugo's built-in KaTeX; the page ships no math JavaScript. The output must be `mathml`, `html`, or `htmlAndMathml`.
 
-`$...$` and `$$...$$` are not enabled by default. To use them, add the delimiter pair to both the passthrough config and `params.tex`; do not add `$` casually, because `$5 and $10` would become a formula.
+## Algorithms and TikZ
 
-See [LaTeX](../../shortcodes/authoring-shortcodes/latex/) for algorithms and TikZ, which have their own switches.
+The `algorithm` and `tikz` shortcodes are documented in [Algorithm](../../shortcodes/authoring-shortcodes/algorithm/) and [TikZ](../../shortcodes/authoring-shortcodes/tikz/). They have their own switches and do not use the inline/block math delimiters above.

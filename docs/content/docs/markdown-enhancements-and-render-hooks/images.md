@@ -56,6 +56,26 @@ Common classes:
 
 When `class` contains `float`, the hook puts `width` and `height` on the figure and lets the image fill it. Without `float`, the size is applied to the `<img>`.
 
+## Linking images
+
+`nolink=true` suppresses the automatic image link (lightbox included):
+
+````markdown
+![No lightbox](img/IMG_0669.webp)
+{width="42%" nolink=true}
+````
+
+![No lightbox](img/IMG_0669.webp "No lightbox")
+{width="42%" nolink=true}
+
+`link` or a Markdown link around the image wins over the lightbox. `{link=true}` links to the image file:
+
+````markdown
+![Open the example](img/DSC_1662.webp)
+{link="https://example.com"}
+
+[![Open the example](img/DSC_1662.webp)](https://example.com)
+````
 
 ## Using images
 
@@ -183,12 +203,7 @@ Floating right:
 
 ## Lightbox
 
-Two switches control the lightbox:
-
-1. **Site** — `params.lightbox.enable` (default `true`). Set `false` to disable it site-wide, even if a page opts in.
-2. **Page** — front matter `lightbox.enable`. Pages without it stay off.
-
-Site defaults:
+Both the site and the page must enable it. Site defaults:
 
 ```toml
 [params.lightbox]
@@ -196,61 +211,59 @@ Site defaults:
     vendor = 'viewerjs'    # viewerjs | photoswipe | glightbox
 ```
 
-This page opts in with a `lightbox` map:
+`params.lightbox.enable = false` turns lightbox off for every page. With the site gate on, each page still opts in with a front matter **map** that sets `enable` (and may set `vendor`):
 
 ```yaml
 lightbox:
     enable: true
-    vendor: viewerjs
+    vendor: viewerjs       # optional; defaults to params.lightbox.vendor
 ```
 
-| Front matter | Effect |
-| --- | --- |
-| `lightbox: {enable: true, vendor: viewerjs}` | On with that vendor (`photoswipe` / `glightbox` also work) |
-| `lightbox: {enable: true}` | On, use `params.lightbox.vendor` |
-| `lightbox: {enable: false}` | Off for this page |
+| Key | Required | Effect |
+| --- | --- | --- |
+| `enable` | yes | `true` turns the page on; `false` keeps it off |
+| `vendor` | no | `viewerjs` / `photoswipe` / `glightbox`; omit to use the site default; `none` disables |
 
-`lightbox` must be a map with `enable`; scalar forms such as `lightbox: true`, `lightbox: false`, and `lightbox: viewerjs` are not supported. An unknown vendor fails the build. Assets load only when a page enables a vendor: PhotoSwipe and Viewer.js from npm, GLightbox from its CDN.
-
-### Gallery
+A page without `lightbox` stays off. Scalar values (`lightbox: true`, `lightbox: viewerjs`, …) are rejected. An unknown vendor fails the build. Assets load only when a page enables a vendor: PhotoSwipe and Viewer.js from npm, GLightbox from its CDN.
 
 Every block image joins the lightbox (inline images do not). The same `gallery` name makes one navigable group; no name opens alone.
 
-````markdown
+These three images are in the same gallery named `live-demo`:
+
+```markdown
 ![Kyoto Station](img/IMG_0183.webp "Kyoto Station")
-{gallery="live-demo" width="38%" class="float left"}
+{gallery="live-demo-1" width="40%" class="float left"}
 
 ![Tee Mall](img/IMG_0466.webp "Tee Mall")
-{gallery="live-demo" width="38%" class="float right"}
-````
+{gallery="live-demo-1" width="49%" class="float right"}
+
+![Kada, Wakayama](img/DSC_1662.webp "Kada, Wakayama")
+{gallery="live-demo-1" width="40%" class="float left"}
+```
 
 ![Kyoto Station](img/IMG_0183.webp "Kyoto Station")
-{gallery="live-demo" width="38%" class="float left"}
+{gallery="live-demo-1" width="40%" class="float left"}
 
 ![Tee Mall](img/IMG_0466.webp "Tee Mall")
-{gallery="live-demo" width="38%" class="float right"}
+{gallery="live-demo-1" width="49%" class="float right"}
+
+![Kada, Wakayama](img/DSC_1662.webp "Kada, Wakayama")
+{gallery="live-demo-1" width="40%" class="float left"}
 
 <div style="clear: both;"></div>
 
-### Opting out and custom links
+But these two images are in different galleries named `live-demo-2`:
 
-Per image, `nolink=true` skips the lightbox:
+```markdown
+![The Bund, Shanghai](img/IMG_0183.webp "The Bund, Shanghai")
+{gallery="live-demo-2" width="40%" class="float left"}
 
-````markdown
-![No lightbox](img/IMG_0669.webp)
-{width="42%" nolink=true}
-````
+![Canton Tower, Guangzhou](img/IMG_0183.webp "Canton Tower, Guangzhou")
+{gallery="live-demo-2" width="40%" class="float right"}
+```
 
-![No lightbox](img/IMG_0669.webp "No lightbox")
-{width="42%" nolink=true}
+![The Bund, Shanghai](img/IMG_3710.webp "The Bund, Shanghai")
+{gallery="live-demo-2" width="40%" class="float left"}
 
-`link` or a Markdown link around the image wins over the lightbox. `{link=true}` links to the image file:
-
-````markdown
-![Open the example](img/DSC_1662.webp)
-{link="https://example.com"}
-
-[![Open the example](img/DSC_1662.webp)](https://example.com)
-````
-
-PhotoSwipe reads large-image dimensions from the thumbnail (or the resource at build time) and forwards `srcset` as `data-pswp-srcset`; no extra attributes are normally needed.
+![Canton Tower, Guangzhou](img/IMG_0896.webp "Canton Tower, Guangzhou")
+{gallery="live-demo-2" width="40%" class="float right"}

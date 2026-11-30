@@ -4,7 +4,7 @@ description: "A floated initial letter for the start of a paragraph."
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]
-weight: 49
+weight: 50
 toc:
     show: true
     snake: true

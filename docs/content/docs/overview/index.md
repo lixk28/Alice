@@ -29,7 +29,7 @@ site turn those components on or off.
       labels, cards, buttons, form controls, tabs, dropdowns, admonitions,
       details, the carousel, and the code editor.
     - [Authoring Shortcodes](../shortcodes/authoring-shortcodes/) covers
-      attachments, sidenotes, commands, math, diagrams, dropcaps, secrets,
+      attachments, sidenotes, commands, algorithms, TikZ diagrams, dropcaps, secrets,
       keyboard keys, ruby annotations, and other content helpers.
     - [Miscellaneous Shortcodes](../shortcodes/miscellaneous-shortcodes/)
       covers the smaller helpers that do not belong to a component.

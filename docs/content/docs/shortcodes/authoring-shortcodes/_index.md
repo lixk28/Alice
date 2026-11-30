@@ -1,6 +1,6 @@
 ---
 title: "Authoring Shortcodes"
-description: "Attachments, sidenotes, commands, math, diagrams, and other content helpers."
+description: "Attachments, sidenotes, commands, algorithms, TikZ diagrams, and other content helpers."
 type: docs
 weight: 40
 aliases: ["/posts/authoring-shortcodes/", "/docs/authoring-shortcodes/"]

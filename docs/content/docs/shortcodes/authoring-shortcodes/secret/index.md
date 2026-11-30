@@ -4,7 +4,7 @@ description: "Visually hidden text that is revealed on hover."
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]
-weight: 50
+weight: 51
 toc:
     show: true
     snake: true

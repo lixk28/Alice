@@ -4,7 +4,7 @@ description: "Phonetic annotations with HTML ruby."
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]
-weight: 52
+weight: 53
 toc:
     show: true
     snake: true

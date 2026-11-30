@@ -5,7 +5,7 @@ type: docs
 aliases: ["/docs/shortcodes/widgets-and-components/kbd/"]
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]
-weight: 51
+weight: 52
 toc:
     show: true
     snake: true

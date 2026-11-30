@@ -4,7 +4,7 @@ description: "GoAT and Mermaid diagrams."
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]
-weight: 46
+weight: 47
 toc:
     show: true
     snake: true
