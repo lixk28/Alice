@@ -2,7 +2,7 @@
 {{/* print "Options: " .Options */}}
 {{ $title := .Attributes.title }}
 {{ $copyable := .Attributes.copyable }}
-{{ $srcfile := .Attributes.srcfile }}
+{{- $srcfile := trim (printf "%v" (.Attributes.srcfile | default "")) " \t\r\n" -}}
 {{ $codeblock := site.Params.codeblock | default dict }}
 {{ $codeblockIcons := $codeblock.icons | default dict }}
 {{ $copyLabels := $codeblock.labels | default dict }}
@@ -12,8 +12,35 @@
 
 {{ $codeWrapped := "" }}
 {{ if $srcfile }}
-    {{ $src := .Page.Resources.GetMatch $srcfile }}
-    {{ $codeWrapped = transform.Highlight $src.Content .Type .Options }}
+    {{- /* Lookup order: page bundle, then static/, then assets/. The same
+           relative path is used for each; the first match wins. */ -}}
+    {{ if or (strings.HasPrefix $srcfile "/") (strings.Contains $srcfile "..") }}
+        {{ errorf "codeblock: invalid srcfile %q; use a path relative to the page bundle, static/, or assets/" $srcfile }}
+    {{ else }}
+        {{ $codeSource := "" }}
+        {{ $found := false }}
+        {{ with .Page.Resources.GetMatch $srcfile }}
+            {{ $codeSource = .Content }}
+            {{ $found = true }}
+        {{ end }}
+        {{ if not $found }}
+            {{ $staticPath := path.Join "static" $srcfile }}
+            {{ if os.FileExists $staticPath }}
+                {{ $codeSource = readFile $staticPath }}
+                {{ $found = true }}
+            {{ end }}
+        {{ end }}
+        {{ if not $found }}
+            {{ with resources.Get $srcfile }}
+                {{ $codeSource = .Content }}
+                {{ $found = true }}
+            {{ end }}
+        {{ end }}
+        {{ if not $found }}
+            {{ errorf "codeblock: srcfile %q not found in the page bundle, static/, or assets/" $srcfile }}
+        {{ end }}
+        {{ $codeWrapped = transform.Highlight $codeSource .Type .Options }}
+    {{ end }}
 {{ else }}
     {{ $code := transform.HighlightCodeBlock . }}
     {{ $codeWrapped = $code.Wrapped }}

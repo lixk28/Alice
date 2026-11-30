@@ -179,6 +179,7 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
 - Fenced code blocks and the `highlight` shortcode:
   - Template: `layouts/_markup/render-codeblock.html`.
   - Layout styles: `static/css/code.css`.
+  - `srcfile` lookup order: current page resource via `.Page.Resources.GetMatch` (glob patterns allowed), then `static/<srcfile>` via `os.FileExists`/`readFile`, then `assets/<srcfile>` via `resources.Get`. The first match wins; a missing source fails the build, and absolute paths or `..` are rejected. The fence body is ignored, while the fence language and Chroma options still drive highlighting.
   - Copy-button labels come from the site-wide `params.codeblock.labels` (`tooltip`, `success`, `failure`); page front matter does not override them. The hook emits them as data attributes, and `static/js/copyCodeBlock.js` falls back to the built-in English defaults when an attribute is missing.
   - Chroma colors: `static/css/syntax.css`, linked from `baseof.html` only when the page sets `codeblock.highlight`. Regenerate with `static/css/gensyntax.sh`.
 - `prism`:
