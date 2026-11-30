@@ -13,86 +13,158 @@ codeblock:
     cursed: true
 ---
 
-`layouts/_markup/render-codeblock.html` replaces Hugo's default code block output. Chroma still highlights the source, but Alice adds an optional title bar and copy button, can read the code from a page resource, and passes Chroma options through the fence.
+`layouts/_markup/render-codeblock.html` wraps Hugo's Chroma output. The fence language and highlighting stay the same; Alice adds an optional title bar and copy button, can load the body from a page resource, `static/`, or `assets/`, and still accepts Chroma options on the fence.
 
-## What changes
+A fence tagged `math` does not use this hook — it goes through `render-codeblock-math.html`. See [Math]({{< relref "docs/markdown-enhancements-and-render-hooks/math" >}}).
 
-- The fence keeps its language and Chroma output.
-- `title` adds a visible title bar above the code.
-- `copyable` adds a copy button with copy / success / failure states.
-- `srcfile` reads the code from a page resource instead of the fence body.
-- Chroma fence options such as `linenos` and `hl_lines` still work.
+## Configurations
 
-## Parameters
+Site defaults under `[params.codeblock]`:
 
-These are fence attributes, written inside the braces after the language:
-
-- `title="..."` — title text, rendered as inline Markdown. Adds `.code-block-title`.
-- `copyable=true` — injects the copy button. The page must also set `codeblock.cursed: true` so `copyCodeBlock.js` is loaded.
-- `srcfile="example.go"` — read the source from a page resource. The page must be a page bundle; the fence body can stay empty.
-- `linenos=table` (or `linenos=true`) — Chroma line numbers.
-- `hl_lines=[2, "4-6"]` — highlight specific lines.
-- `linenostart=10` — first line number when line numbers are on.
-- `hl_inline=true` — inline highlighting for short snippets.
-
-Any other Chroma option accepted by Hugo can be passed the same way; the list above is the common set.
-
-## Title and copy button
-
-````markdown
-```go {title="hello.go", copyable=true}
-fmt.Println("hello")
-```
-````
-
-```go {title="hello.go", copyable=true}
-fmt.Println("hello")
+```toml {title="config.toml"}
+[params.codeblock]
+    # Intended line cap for long fences; not wired up in the theme yet.
+    maxLinesOfCode = 64
+    # Copy-button labels (site-wide).
+    [params.codeblock.labels]
+        tooltip = "Copy!"
+        success = "Copied!"
+        failure = "Failed..."
+    [params.codeblock.icons]
+        copy = "svg/lucide/copy.svg"
+        check = "svg/lucide/check.svg"
+        close = "svg/lucide/x.svg"
 ```
 
-`title` is Markdownified, so emphasis and inline code work there. If the title itself contains backticks, use a `~~~` fence for the outer block.
+`codeblock.labels` sets the copy button's idle, success, and failure text. `codeblock.icons` sets the idle / success / failure icons (`copy`, `check`, `close`) as SVG paths under `assets/` or `static/`. Both are site-wide; page front matter cannot override them.
 
-## Source file
+Chroma’s site-wide defaults live under Hugo’s `[markup.highlight]` (also in `config.toml`): `guessSyntax`, `lineNos`, `tabWidth`, and the rest. See [the section overview]({{< relref "docs/markdown-enhancements-and-render-hooks" >}}) for the markup keys this section needs. Fence options on a single block still override those defaults.
 
-Put the file in the page bundle and name it in `srcfile`:
-
-````markdown
-```go {srcfile="example.go"}
-```
-````
-
-The hook calls `transform.Highlight` on the resource content. The fence body is ignored, so an empty body is normal.
-
-## Line numbers and highlighted lines
-
-````markdown
-```go {linenos=table, hl_lines=[2]}
-fmt.Println("one")
-fmt.Println("two")
-```
-````
-
-```go {linenos=table, hl_lines=[2]}
-fmt.Println("one")
-fmt.Println("two")
-```
-
-## Page settings
+## Front matter
 
 ```yaml
 codeblock:
-  highlight: true   # load static/css/syntax.css
-  cursed: true      # load static/js/copyCodeBlock.js
+    highlight: true   # load static/css/syntax.css (Chroma colors)
+    cursed: true      # load static/js/copyCodeBlock.js
 ```
 
-`highlight` controls the Chroma color stylesheet. `cursed` controls the copy script; the button can be injected without it, but clicking it will not copy anything.
+`highlight` turns on the color stylesheet. `cursed` loads the copy script — without it a `copyable` button still renders, but clicking it does nothing.
 
-## Site settings
 
-```toml
-[params.codeblock.icons]
-    copy = "svg/lucide/copy.svg"
-    check = "svg/lucide/check.svg"
-    close = "svg/lucide/x.svg"
+## Options
+
+Chroma options go in the same braces (`.Options` in the hook). Common ones:
+
+- `linenos=table` / `linenos=true` — line numbers
+- `hl_lines=[2, "4-6"]` — highlight those lines
+- `linenostart=10` — first line number when numbers are on
+
+````markdown
+```go {linenos=table, hl_lines=[2], linenostart=10}
+fmt.Println("one")
+fmt.Println("two")
+```
+````
+
+Any other [Chroma option](https://gohugo.io/content-management/syntax-highlighting/) Hugo accepts can be passed the same way. Attributes and options may be mixed in one brace list.
+
+## Attributes
+
+Alice-specific keys on the brace map after the language (`.Attributes` in the hook). They are not Chroma options.
+
+| Name | Default | Required | Description |
+| --- | --- | --- | --- |
+| `title` | none | No | Title bar above the code; rendered as inline Markdown |
+| `copyable` | `false` | No | `true` adds a copy button (needs `codeblock.cursed` on the page) |
+| `srcfile` | none | No | Body to load from a page resource, `static/`, or `assets/`; lookup order is page bundle → `static/` → `assets/`; the fence body is ignored |
+
+````markdown
+```go {title="hello.go", copyable=true}
+fmt.Println("hello")
+```
+````
+
+## Usage
+
+### Loading code from source file
+
+`srcfile` loads the body from disk. The same relative path is tried in order; the first match wins:
+
+1. a page resource in the current page bundle (`GetMatch`, so globs such as `*.go` work)
+2. a file under `static/`
+3. a file under `assets/`
+
+The fence language and options still control highlighting; the fence body is ignored. Absolute paths and `..` are rejected. A missing file fails the build.
+
+````markdown
+```c {srcfile="examples/hello.c", title="hello.c", copyable=true}
+```
+````
+
+```c {srcfile="examples/hello.c", title="hello.c", copyable=true}
 ```
 
-These override the copy-button icons. Math fences do not use this hook: `math` goes through `render-codeblock-math.html`.
+That sample resolves to `static/examples/hello.c` in this theme (no matching page resource). A same-named file in the page bundle would win over `static/` or `assets/`.
+
+### Setting code block title
+
+`title` adds a bar above the fence. The value is Markdownified:
+
+````markdown
+```c {srcfile="examples/hello.c", title="hello.c"}
+```
+````
+
+```c {srcfile="examples/hello.c", title="hello.c"}
+```
+
+Emphasis and inline code work in the title. If the title itself needs backticks, wrap the outer sample in a `~~~` fence instead of `` ``` ``.
+
+### Adding a copy button
+
+`copyable=true` injects the copy button. The page must set `codeblock.cursed: true` so the script loads:
+
+````markdown
+```c {srcfile="examples/hello.c", title="hello.c", copyable=true}
+```
+````
+
+```c {srcfile="examples/hello.c", title="hello.c", copyable=true}
+```
+
+Labels and icons come from `params.codeblock.labels` and `params.codeblock.icons`.
+
+### Line numbering
+
+Use Chroma’s `linenos` with a real file via `srcfile`. `linenos=true` also works; `table` keeps numbers in a side column:
+
+````markdown
+```py {srcfile="examples/quicksort.py", title="quicksort.py", linenos=table}
+```
+````
+
+```py {srcfile="examples/quicksort.py", title="quicksort.py", linenos=table}
+```
+
+`linenostart` sets the first line number when the snippet is an excerpt that should keep its original offsets. `hl_lines` is counted from that same start:
+
+````markdown
+```py {srcfile="examples/quicksort.py", title="quicksort.py", linenos=table, linenostart=100}
+```
+````
+
+```py {srcfile="examples/quicksort.py", title="quicksort.py", linenos=table, linenostart=100}
+```
+
+### Line highlighting
+
+`hl_lines` marks one or more lines (single indices or ranges). Here the base case and the recursive call are highlighted:
+
+````markdown
+```js {srcfile="examples/fibonacci.js", title="fibonacci.js", linenos=table, hl_lines=["7-9", 11]}
+```
+````
+
+```js {srcfile="examples/fibonacci.js", title="fibonacci.js", linenos=table, hl_lines=["7-9", 11]}
+```
+
