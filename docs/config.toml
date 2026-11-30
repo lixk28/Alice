@@ -613,7 +613,7 @@ themesDir = "../.."
 # js.Build and css.Build read katex, katex-hugo, mathjax, and pseudocode from
 # node_modules directly. These mounts cover what templates read themselves: the
 # package.json version checks, MathJax's runtime fonts, and pseudocode's
-# stylesheet and script. In this repository the dependencies are installed at
+# stylesheet source. In this repository the dependencies are installed at
 # the theme root, so point the example site at those copies.
 [module]
     # Declaring any mount for a target replaces that target's default mount, so

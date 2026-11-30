@@ -9,16 +9,18 @@
 
     The client engines are bundled with css.Build / js.Build from the entry
     files under assets/css/tex and assets/js/tex, the same way the lightbox
-    vendors are. js.Build resolves katex, katex-hugo, and mathjax from
-    node_modules, so those packages do not need module.mounts for the code.
-    css.Build emits the KaTeX font files next to the generated stylesheet.
-    MathJax loads its fonts at runtime from a URL built into the script, so
-    those files are still republished from the mounted package; the URL is
-    passed to the bundle through window.ALICE_TEX.
+    vendors are. js.Build resolves katex, katex-hugo, mathjax, and pseudocode
+    from node_modules, so those packages do not need module.mounts for the
+    code. css.Build emits the KaTeX font files next to the generated
+    stylesheet. MathJax loads its fonts at runtime from a URL built into the
+    script, so those files are still republished from the mounted package; the
+    URL is passed to the bundle through window.ALICE_TEX. pseudocode's
+    stylesheet is read from the mounted package so its CDN KaTeX @import can be
+    stripped before css.Build.
 
     Each engine's version (params.tex.mathjax, params.tex.katex,
     params.tex.hugo) is checked against the installed package.json; a mismatch
-    fails the build.
+    fails the build. params.tex.pseudocode is checked the same way.
 
     TikZ is pre-rendered by `scripts/build-tikz.js` and inlined as static SVG;
     only sites that have not run that script fall back to TikZJax from
@@ -87,11 +89,9 @@
        that same stylesheet. */ -}}
 {{- $hugoNeedsKatexCSS := and $isHugo (or (ne $hugoOutput "mathml") $algorithm) -}}
 
-{{- /* Versions still matter: MathJax's runtime font path and pseudocode.js keep
-       their npm-style directories, and the checks above compare the pins with
-       the installed packages. */ -}}
+{{- /* The MathJax font directory keeps its versioned npm-style path; the checks
+       above compare every pin with the installed package. */ -}}
 {{- $mathjaxVersion := ($tex.mathjax | default dict).version | default "3.2.2" -}}
-{{- $pseudocodeVersion := ($tex.pseudocode | default dict).version | default "2.4.1" -}}
 
 {{- /*
     ---------- asset bundles ----------
@@ -204,10 +204,11 @@
 
 {{- /* ---------- algorithm (pseudocode.js) ---------- */ -}}
 {{- if $algorithm -}}
-    {{- $pcCSS := resources.Get "node_modules/pseudocode/build/pseudocode.min.css" -}}
-    {{- $pcJS := resources.Get "node_modules/pseudocode/build/pseudocode.min.js" -}}
-    {{- if not (and $pcCSS $pcJS) -}}
-        {{- errorf "Alice: pseudocode.js assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/pseudocode is mounted at assets/node_modules/pseudocode/build." -}}
+    {{- $pcVendor := resources.Get "node_modules/pseudocode/build/pseudocode.min.css" -}}
+    {{- $pcOverrides := resources.Get "css/tex/pseudocode.css" -}}
+    {{- $pcJS := resources.Get "js/tex/pseudocode.js" -}}
+    {{- if not (and $pcVendor $pcOverrides $pcJS) -}}
+        {{- errorf "Alice: pseudocode.js assets not found. Run `hugo mod npm pack` then `npm install` in the site root so node_modules/pseudocode is mounted at assets/node_modules/pseudocode/build, and make sure assets/css/tex/pseudocode.css and assets/js/tex/pseudocode.js ship with the theme." -}}
     {{- end -}}
     {{- /*
         Options follow the global options of pseudocode.js:
@@ -235,38 +236,16 @@
     {{- /*
         The upstream stylesheet starts with `@import url(...KaTeX/0.16.7...)`,
         which would pull a second, mismatched KaTeX build from a CDN and fight
-        the one this theme ships. Drop the import and rely on the stylesheet
-        the active engine already loaded.
+        the one this theme ships. Drop the import, then prepend the result to
+        the theme's overrides and let css.Build minify the pair.
     */ -}}
-    {{- $pcCSS = replaceRE `@import url\([^)]*\);\s*` "" $pcCSS.Content | resources.FromString "node_modules/pseudocode/build/pseudocode.min.css" | resources.Copy (printf "npm/pseudocode@%s/build/pseudocode.min.css" $pseudocodeVersion) -}}
-    {{- $pcJS = $pcJS | resources.Copy (printf "npm/pseudocode@%s/build/%s" $pseudocodeVersion (path.Base $pcJS.Name)) -}}
-    <link rel="stylesheet" href="{{ $pcCSS.RelPermalink }}">
-    <style>
-        div.ps-root {
-            font-size: 1.2em !important;
-        }
-        @media screen and (max-width: 600px) {
-            div.ps-root {
-                font-size: 1em !important;
-            }
-        }
-
-        div.ps-root p.ps-line {
-            line-height: 1.4em !important;
-        }
-        div[class^=ps-algorithmic] > div.ps-block {
-            margin-left: 1.4em !important;
-        }
-        span.ps-linenum {
-            width: 2.2em !important;
-            padding-left: 0 !important;
-            padding-right: .6em !important;
-        }
-    </style>
+    {{- $pcSource := printf "%s\n%s" (replaceRE `@import url\([^)]*\);\s*` "" $pcVendor.Content) $pcOverrides.Content -}}
+    {{- $pcCSS := $pcSource | resources.FromString "css/tex/pseudocode.bundle.css" | css.Build (dict "minify" true "targetPath" "css/tex/pseudocode.css") | fingerprint -}}
+    {{- $pcJS = $pcJS | js.Build (dict "targetPath" "js/tex/pseudocode.js" "format" "iife" "minify" true) | fingerprint -}}
+<link rel="stylesheet" href="{{ $pcCSS.RelPermalink }}" integrity="{{ $pcCSS.Data.Integrity }}" crossorigin="anonymous">
     {{- /* jsonify escapes "<" to \u003c, so a stray "</script>" in an option cannot break out. */ -}}
-    <script>window.ALICE_PSEUDOCODE_OPTIONS = {{ $pcOpts | jsonify | safeJS }};</script>
-    <script src="{{ "js/renderAlgorithm.js" | relURL }}"></script>
-    <script defer src="{{ $pcJS.RelPermalink }}"></script>
+<script>window.ALICE_PSEUDOCODE_OPTIONS = {{ $pcOpts | jsonify | safeJS }};</script>
+<script defer src="{{ $pcJS.RelPermalink }}" integrity="{{ $pcJS.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
 
 {{- /* The default delimiters start with a backslash, which CommonMark would

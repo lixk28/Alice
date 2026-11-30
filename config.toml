@@ -705,7 +705,7 @@
 # Node-installed math assets. js.Build and css.Build read katex, katex-hugo,
 # mathjax, and pseudocode from node_modules directly. The mounts below cover
 # only what templates read themselves: the package.json version checks,
-# MathJax's runtime CHTML fonts, and pseudocode's stylesheet and script.
+# MathJax's runtime CHTML fonts, and pseudocode's stylesheet source.
 # A site only needs to install the dependencies:
 #   hugo mod npm pack
 #   npm install
