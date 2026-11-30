@@ -9,7 +9,7 @@ window.addEventListener('DOMContentLoaded', function() {
     var toc, huntland, snakePath;
     var tocItems = [];
     var tocItemDataArr = [];
-    var pathLength, lastPathStart, lastPathEnd;
+    var pathLength, lastPathStart, lastPathEnd, lastPathLength;
 
     window.addEventListener('resize', function () {
         // console.log('resize');
@@ -17,14 +17,28 @@ window.addEventListener('DOMContentLoaded', function() {
         drawPath();
     });
     window.addEventListener('scroll', syncState);
-    // Collapsible TOC groups (native checkboxes) change which anchors the
-    // snake should cover.
+    // The fold animation is CSS. Redraw after the grid-row transition settles,
+    // and keep a timer fallback for reduced motion, where it is disabled.
+    var tocRedrawTimer;
+    function redrawTOC() {
+        updateTOC();
+        drawPath();
+    }
     document.addEventListener('change', function (event) {
-        if (event.target.classList &&
-            event.target.classList.contains('toc-collapse-input')) {
-            updateTOC();
-            drawPath();
-        }
+        if (!event.target.classList ||
+            !event.target.classList.contains('toc-collapse-input')) return;
+        var reduceMotion = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var animated = !!(window.CSS && CSS.supports &&
+            CSS.supports("selector(:has(*))"));
+        clearTimeout(tocRedrawTimer);
+        tocRedrawTimer = setTimeout(redrawTOC, reduceMotion || !animated ? 0 : 230);
+    });
+    document.addEventListener('transitionend', function (event) {
+        if (event.propertyName !== 'grid-template-rows') return;
+        if (!event.target.classList ||
+            !event.target.classList.contains('toc-parent')) return;
+        redrawTOC();
     });
 
     updateTOC();
@@ -45,9 +59,20 @@ window.addEventListener('DOMContentLoaded', function() {
 
         huntland = toc.querySelector("div#toc-hunting-land");
         snakePath = huntland.querySelector("svg#toc-snake > path");
-        // Skip anchors hidden inside a collapsed group.
+        // Skip anchors hidden by the display fallback or by a collapsed
+        // ancestor. The CSS animation clips the group without taking it out
+        // of layout, so the checkbox state is the reliable source.
         tocItems = Array.from(huntland.querySelectorAll("li")).filter(function (item) {
-            return item.offsetParent !== null;
+            if (item.offsetParent === null) return false;
+            var node = item.parentElement;
+            while (node && node !== huntland) {
+                if (node.matches && node.matches("li.toc-parent")) {
+                    var input = node.querySelector(":scope > .toc-collapse-input");
+                    if (input && !input.checked) return false;
+                }
+                node = node.parentElement;
+            }
+            return true;
         });
 
         // Cache toc item data
@@ -123,7 +148,7 @@ window.addEventListener('DOMContentLoaded', function() {
         });
 
         if (nVisibleItems > 0 && pathStart < pathEnd) {
-			if (pathStart !== lastPathStart || pathEnd !== lastPathEnd) {
+			if (pathStart !== lastPathStart || pathEnd !== lastPathEnd || pathLength !== lastPathLength) {
 				snakePath.setAttribute('stroke-dashoffset', '1');
 				snakePath.setAttribute('stroke-dasharray', '1, ' + pathStart + ', ' + (pathEnd - pathStart) + ', ' + pathLength);
 				snakePath.setAttribute('opacity', 1);
@@ -134,5 +159,6 @@ window.addEventListener('DOMContentLoaded', function() {
 
         lastPathStart = pathStart;
 		lastPathEnd = pathEnd;
+		lastPathLength = pathLength;
     }
 });

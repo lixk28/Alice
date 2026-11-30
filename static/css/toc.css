@@ -193,12 +193,57 @@ nav#TableOfContents .toc-collapse-input:focus-visible ~ .toc-collapse-toggle {
     outline-offset: 1px;
 }
 
+/* Instant fallback for browsers that cannot select the parent li. */
 nav#TableOfContents .toc-collapse-input:not(:checked) ~ ul,
 nav#TableOfContents .toc-collapse-input:not(:checked) ~ ol {
     display: none;
 }
 
+/* Animate the second grid row (the child list) instead of its height. The
+   first row stays max-content so the parent title does not move during the
+   transition. */
+@supports selector(:has(*)) {
+    nav#TableOfContents .toc-collapse-input:not(:checked) ~ ul,
+    nav#TableOfContents .toc-collapse-input:not(:checked) ~ ol {
+        display: block;
+    }
+
+    nav#TableOfContents li.toc-parent {
+        grid-template-rows: max-content 1fr;
+        transition: grid-template-rows var(--transition-duration-normal) ease;
+    }
+
+    nav#TableOfContents li.toc-parent > ul,
+    nav#TableOfContents li.toc-parent > ol {
+        min-height: 0;
+        overflow: hidden;
+        visibility: visible;
+        transition: visibility 0s;
+    }
+
+    nav#TableOfContents li.toc-parent:has(> .toc-collapse-input:not(:checked)) {
+        grid-template-rows: max-content 0fr;
+    }
+
+    /* Keep the clipped links interactive while collapsing, then drop them
+       from the tab order and accessibility tree when the row reaches zero. */
+    nav#TableOfContents li.toc-parent:has(> .toc-collapse-input:not(:checked)) > ul,
+    nav#TableOfContents li.toc-parent:has(> .toc-collapse-input:not(:checked)) > ol {
+        visibility: hidden;
+        transition: visibility 0s linear var(--transition-duration-normal);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    nav#TableOfContents li.toc-parent {
+        transition: none;
+    }
+    nav#TableOfContents li.toc-parent > ul,
+    nav#TableOfContents li.toc-parent > ol,
+    nav#TableOfContents li.toc-parent:has(> .toc-collapse-input:not(:checked)) > ul,
+    nav#TableOfContents li.toc-parent:has(> .toc-collapse-input:not(:checked)) > ol {
+        transition: none;
+    }
     nav#TableOfContents .toc-collapse-toggle > svg {
         transition: none;
     }
