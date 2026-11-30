@@ -5,6 +5,10 @@
 {{ $srcfile := .Attributes.srcfile }}
 {{ $codeblock := site.Params.codeblock | default dict }}
 {{ $codeblockIcons := $codeblock.icons | default dict }}
+{{ $copyLabels := $codeblock.labels | default dict }}
+{{ $copyText := printf "%v" ($copyLabels.tooltip | default "Copy!") }}
+{{ $copySuccessText := printf "%v" ($copyLabels.success | default "Copied!") }}
+{{ $copyFailureText := printf "%v" ($copyLabels.failure | default "Failed...") }}
 
 {{ $codeWrapped := "" }}
 {{ if $srcfile }}
@@ -25,8 +29,7 @@
 
     {{ $noLineNumber := or (not (isset .Options "linenos")) (eq .Options.linenos false) }}
     {{ $chromaElement := cond $noLineNumber `<pre tabindex="0" class="chroma">` `<div class="chroma">` }}
-    {{/* FIXME: These tooltip texts should be configurable */}}
-    {{ $toolTipElement := `<span class="code-block-copy-tooltip" data-tip-text="Copy!" data-success-text="Copied!" data-failure-text="Failed...">Copy!</span>` }}
+    {{ $toolTipElement := printf `<span class="code-block-copy-tooltip" data-tip-text="%s" data-success-text="%s" data-failure-text="%s">%s</span>` (htmlEscape $copyText) (htmlEscape $copySuccessText) (htmlEscape $copyFailureText) (htmlEscape $copyText) }}
     {{ $chromaElementWithCopy := printf `%s<div class="code-block-copy-btn" onclick="copyCodeBlock(this)"><div class="code-block-copy-icon-wrapper">%s%s%s</div>%s</div>` $chromaElement $copySVG $checkSVG $closeSVG $toolTipElement }}
 
     {{ $codeWrapped = replace $codeWrapped $chromaElement $chromaElementWithCopy }}

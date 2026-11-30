@@ -179,6 +179,7 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
 - Fenced code blocks and the `highlight` shortcode:
   - Template: `layouts/_markup/render-codeblock.html`.
   - Layout styles: `static/css/code.css`.
+  - Copy-button labels come from the site-wide `params.codeblock.labels` (`tooltip`, `success`, `failure`); page front matter does not override them. The hook emits them as data attributes, and `static/js/copyCodeBlock.js` falls back to the built-in English defaults when an attribute is missing.
   - Chroma colors: `static/css/syntax.css`, linked from `baseof.html` only when the page sets `codeblock.highlight`. Regenerate with `static/css/gensyntax.sh`.
 - `prism`:
   - Partial: `layouts/_partials/highlight/prism.html`.
@@ -226,7 +227,7 @@ Scripts in `static/js/` are served as-is and linked with `relURL`. A template lo
   - Restores the page tree's expanded/collapsed branches from `sessionStorage` and records the effective state on each load, so a branch opened because it is on the current path also stays open after following a link elsewhere; the branch leading to the current page is always reopened. Expanding a category collapses its sibling categories (when `params.treenav.autoCollapse` is true; site-only). A section page that sets `treenav.collapse: true` is collapsed outside the active path, and one that sets `false` stays expanded; the current page's section and its ancestors always open. The site default is `params.treenav.collapse` (`true`), and page front matter overrides it (page params win); the active section and its ancestors always open. Category changes animate with a measured height using Docusaurus's dynamic duration and `ease-in-out` (`prefers-reduced-motion` applies the final state immediately). A sidebar link click leaves a transition marker: on the next page the tree starts from the previous page's saved state and animates every changed branch simultaneously (the old category collapsing while the new one expands); a direct load/refresh applies the settled state without animation. Clicking the current section page's own title toggles that branch in place without a reload. `html.tree-nav-restoring` suppresses the chevron rotation while the initial state is applied.
 - `static/js/copyCodeBlock.js`
   - Loaded by `baseof.html` when the page sets `codeblock.cursed`.
-  - Copies a Chroma code block. The copy button is styled in `static/css/code.css`.
+  - Copies a Chroma code block. The button labels come from `params.codeblock.labels` via data attributes; the script falls back to Copy!/Copied!/Failed... when they are absent. Styles: `static/css/code.css`.
 - `static/js/carousel.js`
   - Loaded by `baseof.html` when the page uses the `carousel` shortcode.
   - Drives `carousel`/`slide` slides, per-view layout, height, autoplay, indicators, touch swipes, mouse drags, and horizontal wheel/trackpad navigation. Styles: `static/css/carousel.css`.

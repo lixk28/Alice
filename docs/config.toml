@@ -523,8 +523,14 @@ themesDir = "../.."
         showDescription = true
 
     [params.codeblock]
+        # Intended line cap for long fences; not read by templates/JS yet.
         maxLinesOfCode = 64
-
+        # Copy-button labels (site-wide).
+        [params.codeblock.labels]
+            tooltip = "Copy!"
+            success = "Copied!"
+            failure = "Failed..."
+        # Copy-button icons (paths under assets/ or static/).
         [params.codeblock.icons]
             copy = "svg/lucide/copy.svg"
             check = "svg/lucide/check.svg"

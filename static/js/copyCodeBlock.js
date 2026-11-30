@@ -23,8 +23,13 @@ async function copyCodeBlock(copyBtn) {
     var tooltip = copyBtn.querySelector('span.code-block-copy-tooltip');
 
     function setCopyState(state) {
+        const labels = {
+            default: tooltip.dataset.tipText || "Copy!",
+            success: tooltip.dataset.successText || "Copied!",
+            failure: tooltip.dataset.failureText || "Failed..."
+        };
         if (state === "default") {
-            tooltip.innerText = tooltip.dataset.tipText;
+            tooltip.innerText = labels.default;
             copyIcon.style.visibility = "visible";
             checkIcon.style.visibility = "hidden";
             closeIcon.style.visibility = "hidden";
@@ -34,13 +39,13 @@ async function copyCodeBlock(copyBtn) {
             copyIcon.style.visibility = "hidden";
             checkIcon.style.visibility = "visible";
             closeIcon.style.visibility = "hidden";
-            tooltip.innerText = tooltip.dataset.successText;
+            tooltip.innerText = labels.success;
         } else if (state === "failure") {
             copyBtn.style.pointerEvents = "none";
             copyIcon.style.visibility = "hidden";
             checkIcon.style.visibility = "hidden";
             closeIcon.style.visibility = "visible";
-            tooltip.innerText = tooltip.dataset.failureText;
+            tooltip.innerText = labels.failure;
         }
     }
 
