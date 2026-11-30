@@ -1,0 +1,28 @@
+@import "viewerjs/dist/viewer.css";
+
+/* Viewer's "large" toolbar button is only 30px; make the controls easier to hit. */
+.alice-viewer .viewer-toolbar > ul > li,
+.alice-viewer .viewer-toolbar > ul > .viewer-large {
+	width: 38px;
+	height: 38px;
+	margin: 0;
+}
+
+.alice-viewer .viewer-toolbar > ul > li::before,
+.alice-viewer .viewer-toolbar > ul > .viewer-large::before {
+	margin: 9px;
+}
+
+/* Put the toolbar in the top-right, clear of Viewer's top-right close button. */
+.alice-viewer .viewer-toolbar.viewer-toolbar-top {
+	top: 12px;
+	right: 56px;
+	bottom: auto;
+	left: auto;
+	width: auto;
+	text-align: right;
+}
+
+.alice-viewer .viewer-toolbar.viewer-toolbar-top > ul {
+	margin: 0;
+}

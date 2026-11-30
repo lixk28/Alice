@@ -1,2 +1,4 @@
-{{- $lightboxVendor := lower .Params.lightbox.vendor | default "fancybox" -}}
-{{- partial (printf "lightbox/%s.html" $lightboxVendor) . -}}
+{{- $vendor := partial "lightbox-vendor.html" . -}}
+{{- with $vendor -}}
+	{{- partial (printf "lightbox/%s.html" .) $ -}}
+{{- end -}}

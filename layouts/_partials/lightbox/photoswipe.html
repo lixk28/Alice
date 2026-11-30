@@ -1,0 +1,19 @@
+{{- /* PhotoSwipe is bundled from the npm packages, not from a CDN. */ -}}
+{{- $cssEntry := resources.Get "css/lightbox/photoswipe.css" -}}
+{{- $jsEntry := resources.Get "js/lightbox/photoswipe.js" -}}
+
+{{- if and $cssEntry $jsEntry -}}
+	{{- $css := $cssEntry | css.Build (dict
+		"minify" true
+		"targetPath" "css/lightbox/photoswipe.css"
+	) | fingerprint -}}
+	{{- $js := $jsEntry | js.Build (dict
+		"targetPath" "js/lightbox/photoswipe.js"
+		"format" "esm"
+		"minify" true
+	) | fingerprint -}}
+	<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+	<script type="module" src="{{ $js.RelPermalink }}"></script>
+{{- else -}}
+	{{- errorf "PhotoSwipe entry files not found. Check `assets/css/lightbox/photoswipe.css` and `assets/js/lightbox/photoswipe.js`." -}}
+{{- end -}}

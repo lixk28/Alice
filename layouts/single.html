@@ -4,17 +4,20 @@
 	{{ partial "sidetoc.html" . }}
 	<article>
 		{{- if .Params.featuredimage -}}
+		{{- $lightboxVendor := partial "lightbox-vendor.html" . -}}
 		<figure class="featured-image">
 			{{- $link := "" -}}
+			{{- $resource := false -}}
 			{{- $src := .Params.featuredimage.src -}}
 			{{- if $src -}}
 				{{- if eq .Type "series" -}}
 					{{- $link = path.Join .Parent.RelPermalink $src -}}
 				{{- else -}}
-					{{- $link = (.Page.Resources.GetMatch $src).RelPermalink -}}
+					{{- $resource = .Page.Resources.GetMatch $src -}}
+					{{- $link = $resource.RelPermalink -}}
 				{{- end -}}
 			{{- end -}}
-			<a href="{{ $link }}" data-fancybox="featured-image">
+			<a href="{{ $link }}"{{ if eq $lightboxVendor "photoswipe" }} class="pswp-item" data-pswp-thumb="{{ $link | safeURL }}"{{ with $resource }}{{ if and .Width .Height }} data-pswp-width="{{ .Width }}" data-pswp-height="{{ .Height }}"{{ end }}{{ end }}{{ else if eq $lightboxVendor "glightbox" }} class="glightbox" data-gallery="gallery"{{ else if eq $lightboxVendor "viewerjs" }} class="viewerjs-item"{{ end }}>
 			<img class="featured-image" src="{{ $link }}" alt="{{ with .Params.featuredimage.title }}.{{ else }}featured-image{{ end }}"/>
 			</a>
 			{{- with .Params.featuredimage.title -}}

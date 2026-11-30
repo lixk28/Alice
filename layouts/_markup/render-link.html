@@ -4,11 +4,19 @@
 {{- $linkIcons := $link.icons | default dict -}}
 {{- $externalIcon := printf `<span class="icon-wrap external-anchor-icon">%s</span>` (partial "icon.html" (dict "path" ($linkIcons.external | default "svg/lucide/external-link.svg"))) -}}
 
+{{- /* A block image renders as <figure> with its own lightbox link. When the
+       image is wrapped in a Markdown link, drop that inner link so the outer
+       <a> stays valid (nested anchors are invalid HTML). */ -}}
+{{- $text := .Text -}}
+{{- if strings.Contains $text "<figure" -}}
+    {{- $text = replaceRE `(?s)(<figure[^>]*>\s*)<a\b[^>]*>(\s*<img\b[^>]*>)\s*</a>` "${1}${2}" $text -}}
+{{- end -}}
+
 <a href="{{ .Destination | safeURL }}"
     {{- with .Title }} title="{{ . }}"{{ end -}}
     {{- if $isExternal }} target="_blank"{{ end -}}
 >
-    {{- with .Text -}}{{ . | safeHTML }}{{- end -}}
+    {{- with $text -}}{{ . | safeHTML }}{{- end -}}
     {{- if $isExternal -}}
         {{- $externalIcon | safeHTML -}}
     {{- end -}}

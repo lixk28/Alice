@@ -1,0 +1,42 @@
+{{- /*
+  Resolve the lightbox vendor for the current page.
+
+  Page opt-in is required: a page without `lightbox` front matter stays off.
+  `lightbox: true`, `lightbox: {}`, or a map without `vendor` uses
+  `site.Params.lightbox.vendor` (default `viewerjs`). A string is treated as
+  the vendor name. `false`, `none`, `off`, and an empty string disable it.
+
+  Returns "" when the lightbox is off, otherwise "photoswipe", "glightbox", or "viewerjs".
+*/ -}}
+
+{{- $siteDefault := "viewerjs" -}}
+{{- with site.Params.lightbox -}}
+	{{- if reflect.IsMap . -}}
+		{{- with .vendor -}}
+			{{- $siteDefault = lower (printf "%v" .) -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $vendor := "" -}}
+{{- if isset .Params "lightbox" -}}
+	{{- $raw := .Params.lightbox -}}
+	{{- if reflect.IsMap $raw -}}
+		{{- $vendor = lower (printf "%v" ($raw.vendor | default $siteDefault)) -}}
+	{{- else if eq (printf "%T" $raw) "bool" -}}
+		{{- if $raw -}}{{- $vendor = $siteDefault -}}{{- end -}}
+	{{- else if eq (printf "%T" $raw) "string" -}}
+		{{- $vendor = lower $raw -}}
+	{{- else if $raw -}}
+		{{- errorf "lightbox: expected a boolean, string, or map on %s, got %T" .Path $raw -}}
+	{{- end -}}
+{{- end -}}
+
+{{- if in (slice "" "none" "off" "false") $vendor -}}
+	{{- $vendor = "" -}}
+{{- else if not (in (slice "photoswipe" "glightbox" "viewerjs") $vendor) -}}
+	{{- errorf "lightbox: unsupported vendor %q on %s (want photoswipe, glightbox, viewerjs, or none)" $vendor .Path -}}
+	{{- $vendor = "" -}}
+{{- end -}}
+
+{{- return $vendor -}}

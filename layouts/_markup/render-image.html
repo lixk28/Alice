@@ -1,28 +1,82 @@
-{{/* print .Attributes */}}
+{{- $lightboxVendor := partial "lightbox-vendor.html" .Page -}}
 
-{{/* FIXME: The default values should be configurable */}}
-{{- $width := .Attributes.width | default "100%" -}}
-{{- $height := .Attributes.height | default "auto" -}}
-{{- $classes := .Attributes.classes | default "center" }}
+{{- $isBlock := .IsBlock -}}
 
-{{- $sizeCSS := printf "width: %s; height: %s;" $width $height }}
-{{- $isFloat := strings.Contains $classes "float" -}}
+{{- $class := .Attributes.class | default "" -}}
+{{- $class = trim (replaceRE `\s+` " " $class) " " -}}
+{{- if and $isBlock (not $class) -}}{{- $class = "center" -}}{{- end -}}
+{{- $isFloat := in (split $class " ") "float" -}}
 
-{{- $lightboxVendor := .Page.Params.lightbox.vendor | default "none" }}
-{{- $src := partial "image-url.html" (dict "url" .Destination "page" .Page) }}
+{{- $width := trim (printf "%v" (.Attributes.width | default "")) " " -}}
+{{- $height := trim (printf "%v" (.Attributes.height | default "")) " " -}}
+{{- if findRE `^[0-9]+(\.[0-9]+)?$` $width -}}{{- $width = printf "%spx" $width -}}{{- end -}}
+{{- if findRE `^[0-9]+(\.[0-9]+)?$` $height -}}{{- $height = printf "%spx" $height -}}{{- end -}}
+{{- if and $height (not $width) -}}{{- $width = "auto" -}}{{- end -}}
+{{- $hasSize := or $width $height -}}
+{{- if or $isBlock $hasSize -}}
+	{{- if not $width -}}{{- $width = cond $isBlock "100%" "auto" -}}{{- end -}}
+	{{- if not $height -}}{{- $height = "auto" -}}{{- end -}}
+	{{- $hasSize = true -}}
+{{- end -}}
+{{- $sizeCSS := "" -}}
+{{- if $hasSize -}}{{- $sizeCSS = printf "width: %s; height: %s;" $width $height -}}{{- end -}}
 
-<figure {{ with $classes }}class="{{ . }}"{{ end }} {{ if $isFloat }}style="{{ $sizeCSS | safeCSS }}"{{ end }} >
-    <a href="{{ $src | safeURL }}"
-    {{- if eq $lightboxVendor "fancybox" -}}
-        data-fancybox="gallery"
-    {{- else if eq $lightboxVendor "glightbox" -}}
-        class="glightbox" data-gallery="gallery"
-    {{- end -}}
-    >
-    <img loading="lazy" src="{{ $src | safeURL }}" {{ if not $isFloat }}style="{{ $sizeCSS | safeCSS }}"{{ end }}
-        {{- with .PlainText }} alt="{{ . }}"{{ end -}}
-        {{- with .Title }} title="{{ . }}"{{ end -}}
-    >
-    </a>
-    {{- with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
+{{- $id := .Attributes.id | default "" -}}
+{{- $alt := .PlainText -}}
+{{- if isset .Attributes "alt" -}}{{- $alt = printf "%v" .Attributes.alt -}}{{- end -}}
+{{- $title := .Title | default (.Attributes.title | default "") -}}
+{{- $titlePlain := "" -}}
+{{- with $title -}}{{- $titlePlain = . | markdownify | plainify -}}{{- end -}}
+{{- $loading := .Attributes.loading | default "lazy" -}}
+{{- $fetchpriority := .Attributes.fetchpriority | default "" -}}
+{{- $srcset := .Attributes.srcset | default "" -}}
+{{- $sizes := .Attributes.sizes | default "" -}}
+{{- $gallery := trim (printf "%v" (.Attributes.gallery | default "")) " " -}}
+{{- $galleryKey := $gallery -}}
+{{- if not $galleryKey -}}{{- $galleryKey = printf "single-%d" .Ordinal -}}{{- end -}}
+{{- $src := partial "image-url.html" (dict "url" .Destination "page" .Page) -}}
+
+{{- $noLink := in (slice "true" "1" "yes" "on") (lower (printf "%v" (.Attributes.nolink | default ""))) -}}
+{{- $linkValue := trim (printf "%v" (.Attributes.link | default "")) " " -}}
+{{- $linkHref := "" -}}
+{{- if $linkValue -}}
+	{{- if in (slice "true" "1" "yes" "on") (lower $linkValue) -}}
+		{{- $linkHref = $src -}}
+	{{- else if not (in (slice "false" "0" "no" "off") (lower $linkValue)) -}}
+		{{- $linkHref = $linkValue -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $anchorHref := "" -}}
+{{- $anchorVendor := "" -}}
+{{- if and $isBlock (not $noLink) -}}
+	{{- if $linkHref -}}
+		{{- $anchorHref = $linkHref -}}
+	{{- else if $lightboxVendor -}}
+		{{- $anchorHref = $src -}}
+		{{- $anchorVendor = $lightboxVendor -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $anchorTarget := "" -}}
+{{- $anchorRel := "" -}}
+{{- if $linkHref -}}
+	{{- $anchorTarget = .Attributes.target | default "" -}}
+	{{- $anchorRel = .Attributes.rel | default "" -}}
+	{{- if and (eq (printf "%v" $anchorTarget) "_blank") (not $anchorRel) -}}
+		{{- $anchorRel = "noopener noreferrer" -}}
+	{{- end -}}
+{{- end -}}
+
+{{- if $isBlock -}}
+<figure{{ with $class }} class="{{ . }}"{{ end }}{{ with $id }} id="{{ . }}"{{ end }}{{ if and $isFloat $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }}>
+	{{- with $anchorHref }}
+	<a href="{{ . | safeURL }}"{{ if eq $anchorVendor "photoswipe" }} class="pswp-item"{{ with $gallery }} data-pswp-gallery="{{ . }}"{{ end }} data-pswp-thumb="{{ $src | safeURL }}"{{ with $srcset }} data-pswp-srcset="{{ . }}"{{ end }}{{ else if eq $anchorVendor "glightbox" }} class="glightbox" data-gallery="{{ $galleryKey }}"{{ else if eq $anchorVendor "viewerjs" }} class="viewerjs-item"{{ with $gallery }} data-viewer-gallery="{{ . }}"{{ end }}{{ end }}{{ with $anchorTarget }} target="{{ . }}"{{ end }}{{ with $anchorRel }} rel="{{ . }}"{{ end }}>
+	{{- end }}
+	<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ if and (not $isFloat) $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}"{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+	{{- with $anchorHref }}</a>{{ end }}
+	{{- with $title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>
+{{- else -}}
+<img loading="{{ $loading }}" src="{{ $src | safeURL }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $id }} id="{{ . }}"{{ end }}{{ if $sizeCSS }} style="{{ $sizeCSS | safeCSS }}"{{ end }} alt="{{ $alt }}"{{ with $titlePlain }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ . }}"{{ end }}{{ with $sizes }} sizes="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+{{- end -}}

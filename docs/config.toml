@@ -575,8 +575,10 @@ themesDir = "../.."
         quality = 75
 
     [params.lightbox]
-        # fancybox or glightbox
-        vendor = 'fancybox'
+        # Default vendor for pages that set `lightbox: true` (or a map without
+        # `vendor`). Pages without `lightbox` front matter stay off.
+        # photoswipe, glightbox, or viewerjs
+        vendor = 'viewerjs'
 
     # waline v3 comment system
     [params.waline]
@@ -813,3 +815,9 @@ themesDir = "../.."
     changefreq = 'weekly'
     filename = 'sitemap.xml'
     priority = 0.5
+
+# The example site lives in docs/, while its dependencies live in the theme
+# root. css.Build/js.Build may only read files below the working directory
+# unless they are listed here.
+[security.node.permissions]
+    allowRead = [".", "../node_modules"]

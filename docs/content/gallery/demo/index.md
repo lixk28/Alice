@@ -1,8 +1,7 @@
 ---
 title: "MistY's Life from 2024 to 2026"
 date: 2026-11-14T09:14:38+09:00
-lightbox:
-    vendor: fancybox
+lightbox: true
 toc:
     show: true
     snake: true

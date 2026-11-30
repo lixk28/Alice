@@ -44,7 +44,7 @@ TikZ is the exception within math: `node-tikzjax` is a Node + WebAssembly render
 
 The default math delimiters are `\(...\)` inline and `\[...\]` block, and they depend on the Goldmark passthrough extension: **Hugo does not merge `[markup]` from a theme**, so every site that renders math must enable the extension in its own config (see `docs/config.toml`). Without it Goldmark turns `\(` into `(` before any engine sees the formula, and `tex.html` warns once per build. The passthrough delimiters must stay in sync with `params.tex.*Delimiter`, because a page that did not opt into math gets its delimiters re-emitted from those params and the `hugo` engine reads the passthrough pairs directly. `$...$` / `$$...$$` remain available by setting those params; do not add `$` / `$` to the passthrough block casually (the extension runs on every page, so `$5 and $10` becomes a formula), and a literal dollar cannot be escaped for the client engines because Goldmark consumes `\$` first.
 
-In this repository, `npm ci` installs KaTeX/MathJax/pseudocode/Lucide plus the optional Tabler and Material icons; `docs/config.toml` mounts `../node_modules/...` so the example site sees them. Consumers of the theme run `hugo mod npm pack` followed by `npm install` so the consolidated dependencies (including `lucide-static`, declared by the theme) land in their project root, which is where the theme's `module.mounts` read them. The client `katex` package is 0.19.1. `katex-hugo` stays on 0.18.4 because Hugo 0.168+ renders with KaTeX 0.18.x, and that stylesheet has to match the markup `transform.ToMath` emits.
+In this repository, `npm ci` installs KaTeX/MathJax/pseudocode/PhotoSwipe/thumbs-plugin/Viewer.js/Lucide plus the optional Tabler and Material icons; `docs/config.toml` mounts `../node_modules/...` so the example site sees them. Consumers of the theme run `hugo mod npm pack` followed by `npm install` so the consolidated dependencies (including `lucide-static`, `photoswipe`, `photoswipe-thumbs-plugin`, and `viewerjs`, declared by the theme) land in their project root, which is where the theme's `module.mounts` read them. The client `katex` package is 0.19.1. `katex-hugo` stays on 0.18.4 because Hugo 0.168+ renders with KaTeX 0.18.x, and that stylesheet has to match the markup `transform.ToMath` emits.
 
 The build flow for a site in two steps:
 
@@ -185,8 +185,11 @@ Shortcodes in `layouts/_shortcodes/` are used inside post content, and on the fr
 - Markdown images and the `figure` shortcode: `layouts/_markup/render-image.html`, `layouts/_shortcodes/figure.html`, `static/css/img.css`.
 - Headings and links: `layouts/_markup/render-heading.html`, `layouts/_markup/render-link.html`. Heading anchors are in `style.css`.
 - Lightbox:
-  - `layouts/_partials/lightbox.html` picks `lightbox/fancybox.html` or `lightbox/glightbox.html`.
-  - Those partials load vendor CSS from a CDN. `static/css/lightbox.css` is not imported by `style.css`.
+  - `layouts/_partials/lightbox.html` picks `lightbox/photoswipe.html`, `lightbox/glightbox.html`, or `lightbox/viewerjs.html`.
+  - Vendor init scripts live in `assets/js/lightbox/` and are bundled with `js.Build`; their CSS entries live in `assets/css/lightbox/` and are bundled with `css.Build`. Both are fingerprinted at build time, with no lightbox JS/CSS inlined in the partials.
+  - PhotoSwipe and `photoswipe-thumbs-plugin` are imported directly from `node_modules` by `js.Build`/`css.Build`; they do not need `module.mounts`. Images with a `gallery` name share a hidden clone source (`data-pswp-gallery`); an image without one gets its own single-image source. The shared PhotoSwipe instance opens the clicked source, so the thumbnail strip follows that image or group. GLightbox still loads its CSS and JS from a CDN. `static/css/lightbox.css` is not imported by `style.css`.
+  - Viewer.js is the default vendor (`params.lightbox.vendor = 'viewerjs'`) and the third supported integration: `assets/js/lightbox/viewerjs.js` groups `a.viewerjs-item` links by `data-viewer-gallery`, builds a hidden image source, and opens it with a shared Viewer.js instance. Its CSS/JS are bundled with `css.Build`/`js.Build` from `node_modules` and need no `module.mounts`.
+  - The example site runs with `--source=docs`, so `docs/config.toml` adds `security.node.permissions.allowRead = [".", "../node_modules"]`; otherwise `js.Build`/`css.Build` cannot read the dependencies at the theme root.
 - Math, TikZ, algorithms, and Mermaid:
   - Partials: `layouts/_partials/tex.html` holds all of it — engine selection, npm asset resolution, the MathJax/KaTeX/hugo markup, pseudocode.js loading, and the TikZ fallback tags. `baseof.html` calls it when `.Params.tex` or `site.Params.tex` exists, and the partial then gates every output on `tex.math` / `tex.algorithm` / `tex.tikz`. Hooks: `layouts/_markup/render-passthrough.html` (build-time delimiters), `render-codeblock-math.html` (the one math fence). TikZ markup itself goes through `layouts/_partials/tikz.html`, called by `_shortcodes/tikz.html`; `.tikz-diagram` rules are in `static/css/tikz.css`. There is deliberately no `render-codeblock-tikz.html`: a fence tagged `tikz` falls through to the normal code block renderer, so only the shortcode renders a diagram.
   - `params.tex.hugo.output` must be exactly `mathml`, `html`, or `htmlAndMathml`; anything else fails the build. Hugo itself only treats `mathml` as MathML and silently renders every other string as HTML, which is why the theme checks before calling `transform.ToMath`.
@@ -232,7 +235,7 @@ Scripts in `static/js/` are served as-is and linked with `relURL`. A template lo
   - Renders pseudocode blocks after the CDN pseudocode script.
 - `static/js/lightbox.js`
   - Custom figure lightbox. No template loads it.
-  - The live lightboxes are Fancybox and GLightbox, loaded from a CDN by `layouts/_partials/lightbox/`.
+  - The live lightboxes are PhotoSwipe (served from npm assets) and GLightbox (CDN), loaded by `layouts/_partials/lightbox/`.
 - `assets/js/switchTab.js` is not under `static/js/`.
   - `baseof.html` loads it with `resources.Get` when the page sets `tab.cursed`. It remembers the selected tab.
 - `js/codemirror6.min.js` is linked from `baseof.html` when the code editor vendor is CodeMirror 6. That bundle is not in this repository.

@@ -1,0 +1,19 @@
+{{- /* Viewer.js is bundled from the npm package, not from a CDN. */ -}}
+{{- $cssEntry := resources.Get "css/lightbox/viewerjs.css" -}}
+{{- $jsEntry := resources.Get "js/lightbox/viewerjs.js" -}}
+
+{{- if and $cssEntry $jsEntry -}}
+	{{- $css := $cssEntry | css.Build (dict
+		"minify" true
+		"targetPath" "css/lightbox/viewerjs.css"
+	) | fingerprint -}}
+	{{- $js := $jsEntry | js.Build (dict
+		"targetPath" "js/lightbox/viewerjs.js"
+		"format" "esm"
+		"minify" true
+	) | fingerprint -}}
+	<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+	<script type="module" src="{{ $js.RelPermalink }}"></script>
+{{- else -}}
+	{{- errorf "Viewer.js entry files not found. Check `assets/css/lightbox/viewerjs.css` and `assets/js/lightbox/viewerjs.js`." -}}
+{{- end -}}

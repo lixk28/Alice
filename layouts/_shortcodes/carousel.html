@@ -395,12 +395,7 @@
 	{{- $overlayHTML = printf `%s<div class="carousel-overlay-group" data-position="%s">%s</div>` $overlayHTML $indicatorPosition $indicatorHTML -}}
 {{- end -}}
 
-{{- $lightboxVendor := "none" -}}
-{{- with .Page.Params.lightbox -}}
-	{{- if reflect.IsMap . -}}
-		{{- $lightboxVendor = lower (.vendor | default "none") -}}
-	{{- end -}}
-{{- end -}}
+{{- $lightboxVendor := partial "lightbox-vendor.html" .Page -}}
 
 {{- $rootStyle := printf "--carousel-per-view: %d; --carousel-gap: %s; --carousel-slide-basis: %s; --carousel-scroll-hint: %s" $perView $slideGap $slideBasis (cond $scrollHint "2.4em" "0px") -}}
 {{- with $aspectRatio }}{{ $rootStyle = printf "%s; --carousel-aspect-ratio: %s" $rootStyle . }}{{ end -}}
@@ -448,12 +443,15 @@
 			{{- $linkHref := $s.Link -}}
 			{{- $lightbox := "" -}}
 			{{- if and (not $linkHref) $useLightbox $s.Src -}}
-				{{- if eq $lightboxVendor "fancybox" -}}
+				{{- if eq $lightboxVendor "photoswipe" -}}
 					{{- $linkHref = $s.Src -}}
-					{{- $lightbox = "fancybox" -}}
+					{{- $lightbox = "photoswipe" -}}
 				{{- else if eq $lightboxVendor "glightbox" -}}
 					{{- $linkHref = $s.Src -}}
 					{{- $lightbox = "glightbox" -}}
+				{{- else if eq $lightboxVendor "viewerjs" -}}
+					{{- $linkHref = $s.Src -}}
+					{{- $lightbox = "viewerjs" -}}
 				{{- end -}}
 			{{- end -}}
 			<div class="carousel-item{{ if $isVisible }} is-active{{ end }}"
@@ -463,7 +461,7 @@
 				aria-label="{{ add $i 1 }} of {{ $n }}">
 				<div class="carousel-slide{{ with $s.Class }} {{ . }}{{ end }}">
 					{{- with $s.Src }}
-					{{- with $linkHref }}<a href="{{ . | safeURL }}" draggable="false"{{ if eq $lightbox "fancybox" }} data-fancybox="gallery"{{ else if eq $lightbox "glightbox" }} class="glightbox" data-gallery="gallery"{{ end }}{{ with $s.Target }} target="{{ . }}"{{ end }}{{ with $s.Rel }} rel="{{ . }}"{{ end }}>{{ end }}
+					{{- with $linkHref }}<a href="{{ . | safeURL }}" draggable="false"{{ if eq $lightbox "photoswipe" }} class="pswp-item" data-pswp-thumb="{{ $s.Src | safeURL }}"{{ else if eq $lightbox "glightbox" }} class="glightbox" data-gallery="gallery"{{ else if eq $lightbox "viewerjs" }} class="viewerjs-item" data-viewer-gallery="{{ $id }}"{{ end }}{{ with $s.Target }} target="{{ . }}"{{ end }}{{ with $s.Rel }} rel="{{ . }}"{{ end }}>{{ end }}
 					<img src="{{ $s.Src | safeURL }}" alt="{{ $s.Alt }}" draggable="false" loading="{{ $loading }}" decoding="async"{{ if ne $slideFit "fill" }} style="object-fit: {{ $slideFit }}"{{ end }}
 						{{- with $s.Width }} width="{{ . }}"{{ end }}
 						{{- with $s.Height }} height="{{ . }}"{{ end }}>

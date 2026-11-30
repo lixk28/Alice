@@ -32,8 +32,8 @@ codeblock:
     highlight: true
     cursed: true
 lightbox:
-    # fancybox or glightbox
-    vendor: fancybox
+    # photoswipe, glightbox, or viewerjs
+    vendor: viewerjs
 tex:
     # mathjax | katex | hugo (build time)
     engine: katex
