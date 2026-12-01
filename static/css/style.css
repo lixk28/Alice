@@ -335,13 +335,23 @@ p.post-info {
     line-height: 2rem;
 }
 
-/* heading pilcrow */
+/* heading sign + mark (pilcrow) */
+.heading-sign {
+    font-weight: inherit;
+}
+.heading-sign > svg,
+a.heading-pilcrow > svg {
+    width: 1em;
+    height: 1em;
+    position: relative;
+    top: .15em;
+}
 a.heading-pilcrow {
     padding-top: var(--header-height);
     color: var(--font-color);
     box-shadow: none;
 
-    /* pilcrow is initially opaque */
+    /* mark is initially opaque */
     opacity: 0;
     transition: 150ms;
 }
@@ -349,11 +359,13 @@ a.heading-pilcrow:hover {
     color: var(--link-color);
 }
 
-/* show pilcrow on hovering headings */
+/* show mark on hovering headings */
 main h1:hover a.heading-pilcrow,
 main h2:hover a.heading-pilcrow,
 main h3:hover a.heading-pilcrow,
-main h4:hover a.heading-pilcrow {
+main h4:hover a.heading-pilcrow,
+main h5:hover a.heading-pilcrow,
+main h6:hover a.heading-pilcrow {
     opacity: 1;
 }
 

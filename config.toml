@@ -275,6 +275,30 @@
             icon = "svg/lucide/message-square-text.svg"
             position = "leading"
 
+    # Heading render hook.
+    [params.heading]
+        # `sign` is the marker before the heading's title.
+        # `mark` is the trailing anchor-link content.
+        # Plain text, HTML entities, markup, or SVG is allowed.
+        [params.heading.h1]
+            sign = "&num;"
+            mark = "&para;"
+        [params.heading.h2]
+            sign = "&num;&num;"
+            mark = "&para;"
+        [params.heading.h3]
+            sign = "&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h4]
+            sign = "&num;&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h5]
+            sign = "&num;&num;&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h6]
+            sign = "&num;&num;&num;&num;&num;&num;"
+            mark = "&para;"
+
     # Admonition shortcode defaults ({admonition, note, tip, info, help, alert}).
     # All of these are fallbacks — any per-shortcode argument still wins.
     [params.admonition]

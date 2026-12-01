@@ -9,17 +9,32 @@
 		{{- $.Page.Store.Set "alice-heading-pos" $map -}}
 	{{- end -}}
 {{- end -}}
+
 {{- $level := .Level -}}
-<h{{ $level }} id="{{ .Anchor }}">
-    {{- if eq $level 1 -}}
-    #
-    {{- else if eq $level 2 -}}
-    ##
-    {{- else if eq $level 3 -}}
-    ###
-    {{- else if eq $level 4 -}}
-    ####
-    {{- end -}}
-    &ensp;{{- .Text | safeHTML -}}
-    &ensp;<a class="heading-pilcrow" href="#{{ .Anchor }}">¶</a>
+{{- $levelCfg := index (site.Params.heading | default dict) (printf "h%d" $level) | default dict -}}
+{{- $sign := trim (printf "%v" ($levelCfg.sign | default "")) " \t\r\n" -}}
+{{- $mark := trim (printf "%v" ($levelCfg.mark | default "")) " \t\r\n" -}}
+
+{{- /* sign / mark: SVG asset path → icon.html; otherwise HTML / entities. */ -}}
+{{- $signHTML := "" -}}
+{{- with $sign -}}
+	{{- if hasSuffix (lower .) ".svg" -}}
+		{{- $signHTML = partial "icon.html" (dict "path" .) -}}
+	{{- else -}}
+		{{- $signHTML = . | safeHTML -}}
+	{{- end -}}
+{{- end -}}
+{{- $markHTML := "" -}}
+{{- with $mark -}}
+	{{- if hasSuffix (lower .) ".svg" -}}
+		{{- $markHTML = partial "icon.html" (dict "path" .) -}}
+	{{- else -}}
+		{{- $markHTML = . | safeHTML -}}
+	{{- end -}}
+{{- end -}}
+
+<h{{ $level }} id="{{ .Anchor }}"{{- with .Attributes.class }} class="{{ . }}"{{ end }}>
+	{{- with $signHTML -}}<span class="heading-sign">{{ . }}</span>&ensp;{{- end -}}
+	{{- .Text | safeHTML -}}
+	{{- with $markHTML -}}&ensp;<a class="heading-pilcrow" href="#{{ $.Anchor }}">{{ . }}</a>{{- end -}}
 </h{{ $level }}>
