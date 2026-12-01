@@ -1,3 +1,14 @@
+{{- /* Record heading line numbers so the link render hook can tell whether a
+       same-page fragment target is above (already rendered) or below (not in
+       the map yet). Page.Store survives hugo server rebuilds — baseof clears
+       alice-heading-pos before the main block. */ -}}
+{{- with .Position -}}
+	{{- if .IsValid -}}
+		{{- $map := $.Page.Store.Get "alice-heading-pos" | default dict -}}
+		{{- $map = merge $map (dict $.Anchor .LineNumber) -}}
+		{{- $.Page.Store.Set "alice-heading-pos" $map -}}
+	{{- end -}}
+{{- end -}}
 {{- $level := .Level -}}
 <h{{ $level }} id="{{ .Anchor }}">
     {{- if eq $level 1 -}}

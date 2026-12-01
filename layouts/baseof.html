@@ -168,9 +168,11 @@
 <body class="{{ block "body-class" . }}{{ end }}">
 	{{- partial "header" . -}}
 	{{- partial "breadcrumb.html" . -}}
-	{{- /* Reset the button script registry before content renders. Page.Store
+	{{- /* Reset per-render Page.Store keys before content renders. Page.Store
 	       survives hugo server rebuilds, so without this a shortcode/template
-	       edit would skip scripts already registered by the previous render. */ -}}
+	       edit would skip scripts already registered by the previous render,
+	       and heading positions for fragment up/down would go stale. */ -}}
+	{{- .Store.Delete "alice-heading-pos" -}}
 	{{- if .HasShortcode "button" -}}
 		{{- .Store.Delete "alice-button-js" -}}
 	{{- end -}}

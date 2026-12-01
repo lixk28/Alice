@@ -1,24 +1,98 @@
 {{- $url := .Destination | urls.Parse -}}
-{{- $isExternal := $url.IsAbs -}}
+{{- $scheme := $url.Scheme -}}
+{{- $isMail := eq $scheme "mailto" -}}
+{{- $isTel := eq $scheme "tel" -}}
+{{- $isSms := eq $scheme "sms" -}}
+{{- $isFragment := strings.HasPrefix .Destination "#" -}}
+{{- $isExternal := and $url.IsAbs (not $isMail) (not $isTel) (not $isSms) -}}
+{{- $isInternal := and (not $isExternal) (not $isMail) (not $isTel) (not $isSms) (not $isFragment) -}}
+
 {{- $link := site.Params.link | default dict -}}
-{{- $linkIcons := $link.icons | default dict -}}
-{{- $externalIcon := printf `<span class="icon-wrap external-anchor-icon">%s</span>` (partial "icon.html" (dict "path" ($linkIcons.external | default "svg/lucide/external-link.svg"))) -}}
+{{- $placeholder := (site.Params.icon | default dict).placeholder | default "svg/placeholder.svg" -}}
+{{- $type := "" -}}
+{{- $fragmentDir := "" -}}
+{{- if $isMail -}}
+	{{- $type = "mail" -}}
+{{- else if $isTel -}}
+	{{- $type = "tel" -}}
+{{- else if $isSms -}}
+	{{- $type = "sms" -}}
+{{- else if $isFragment -}}
+	{{- $type = "fragment" -}}
+	{{- /* Direction: headings above this link are already in Page.Store;
+	       a missing target means it is further down (or absent). # and #top
+	       count as up. */ -}}
+	{{- $fragID := strings.TrimPrefix "#" .Destination -}}
+	{{- if or (eq $fragID "") (eq $fragID "top") -}}
+		{{- $fragmentDir = "up" -}}
+	{{- else -}}
+		{{- $headingPos := .Page.Store.Get "alice-heading-pos" | default dict -}}
+		{{- if isset $headingPos $fragID -}}
+			{{- $targetLine := index $headingPos $fragID -}}
+			{{- $linkLine := .Position.LineNumber -}}
+			{{- if le $targetLine $linkLine -}}
+				{{- $fragmentDir = "up" -}}
+			{{- else -}}
+				{{- $fragmentDir = "down" -}}
+			{{- end -}}
+		{{- else -}}
+			{{- $fragmentDir = "down" -}}
+		{{- end -}}
+	{{- end -}}
+{{- else if $isExternal -}}
+	{{- $type = "external" -}}
+{{- else if $isInternal -}}
+	{{- $type = "internal" -}}
+{{- end -}}
+
+{{- $typeCfg := dict -}}
+{{- $iconPath := "" -}}
+{{- $iconPos := "trailing" -}}
+{{- with $type -}}
+	{{- $typeCfg = index $link . | default dict -}}
+	{{- $iconPos = $typeCfg.position | default "trailing" | lower -}}
+	{{- if and (ne $iconPos "leading") (ne $iconPos "trailing") -}}
+		{{- $iconPos = "trailing" -}}
+	{{- end -}}
+	{{- if eq . "fragment" -}}
+		{{- $fragIcons := $typeCfg.icon | default dict -}}
+		{{- /* Allow a plain string icon as a shared fallback. */ -}}
+		{{- if not (reflect.IsMap $fragIcons) -}}
+			{{- $fragIcons = dict "up" $fragIcons "down" $fragIcons -}}
+		{{- end -}}
+		{{- if eq $fragmentDir "up" -}}
+			{{- $iconPath = index $fragIcons "up" | default $placeholder -}}
+		{{- else -}}
+			{{- $iconPath = index $fragIcons "down" | default $placeholder -}}
+		{{- end -}}
+	{{- else -}}
+		{{- $iconPath = $typeCfg.icon | default $placeholder -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $anchorIcon := "" -}}
+{{- with $iconPath -}}
+	{{- $iconClass := printf "%s-anchor-icon" $type -}}
+	{{- if $fragmentDir -}}
+		{{- $iconClass = printf "%s fragment-anchor-icon--%s" $iconClass $fragmentDir -}}
+	{{- end -}}
+	{{- $anchorIcon = printf `<span class="icon-wrap link-anchor-icon link-anchor-icon--%s %s">%s</span>` $iconPos $iconClass (partial "icon.html" (dict "path" .)) -}}
+{{- end -}}
 
 {{- /* A block image renders as <figure> with its own lightbox link. When the
        image is wrapped in a Markdown link, drop that inner link so the outer
        <a> stays valid (nested anchors are invalid HTML). */ -}}
 {{- $text := .Text -}}
 {{- if strings.Contains $text "<figure" -}}
-    {{- $text = replaceRE `(?s)(<figure[^>]*>\s*)<a\b[^>]*>(\s*<img\b[^>]*>)\s*</a>` "${1}${2}" $text -}}
+	{{- $text = replaceRE `(?s)(<figure[^>]*>\s*)<a\b[^>]*>(\s*<img\b[^>]*>)\s*</a>` "${1}${2}" $text -}}
 {{- end -}}
 
 <a href="{{ .Destination | safeURL }}"
-    {{- with .Title }} title="{{ . }}"{{ end -}}
-    {{- if $isExternal }} target="_blank"{{ end -}}
+	{{- with .Title }} title="{{ . }}"{{ end -}}
+	{{- if $isExternal }} target="_blank"{{ end -}}
 >
-    {{- with $text -}}{{ . | safeHTML }}{{- end -}}
-    {{- if $isExternal -}}
-        {{- $externalIcon | safeHTML -}}
-    {{- end -}}
+	{{- if and $anchorIcon (eq $iconPos "leading") -}}{{ $anchorIcon | safeHTML }}{{- end -}}
+	{{- with $text -}}{{ . | safeHTML }}{{- end -}}
+	{{- if and $anchorIcon (ne $iconPos "leading") -}}{{ $anchorIcon | safeHTML }}{{- end -}}
 </a>
 {{- /* This comment removes fucking trailing newlines when rendering html links. */ -}}
