@@ -545,9 +545,28 @@
 
         [params.home.sidebar]
             [[params.home.sidebar.items]]
+                id = "author"
+                title = "Author"
+                weight = 1
+                enable = true
+                [params.home.sidebar.items.args]
+                    name = "Your Name"
+                    avatar = "/images/avatar.jpg"
+                    bio = "Your short biography goes here. Tell visitors a bit about yourself."
+                    [[params.home.sidebar.items.args.social]]
+                        name = "GitHub"
+                        url = "https://github.com/yourusername"
+                    [[params.home.sidebar.items.args.social]]
+                        name = "Twitter"
+                        url = "https://twitter.com/yourusername"
+                    [[params.home.sidebar.items.args.social]]
+                        name = "Website"
+                        url = "https://yourwebsite.com"
+
+            [[params.home.sidebar.items]]
                 id = "news"
                 title = "News"
-                weight = 1
+                weight = 2
                 [params.home.sidebar.items.args]
                     size = 5
                     dateFmt = "2006-01-02"
@@ -558,7 +577,7 @@
                 # Will be your side item template name and html element id
                 id = "recent-updates"
                 title = "Recent Updates"
-                weight = 2
+                weight = 3
                 [params.home.sidebar.items.args]
                     size = 5
                     dateFmt = "2006-01-02"
