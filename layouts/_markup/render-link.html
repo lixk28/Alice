@@ -1,10 +1,77 @@
-{{- $url := .Destination | urls.Parse -}}
-{{- $scheme := $url.Scheme -}}
+{{- /* Destination resolution based on Hugo's embedded render-link.html:
+       https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/_markup/render-link.html
+       Plus: walk ./ and ../ against the content tree (permalink-safe for pretty/ugly URLs),
+       and treat same-site absolute / protocol-relative URLs as internal. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := $u.String -}}
+{{- if strings.HasPrefix $u.String "#" -}}
+	{{- $href = printf "%s#%s" .PageInner.RelPermalink $u.Fragment -}}
+{{- else if and $href (not $u.IsAbs) (not $u.Host) -}}
+	{{- /* path.Clean collapses mid-path "." / ".." (and duplicate slashes); leading "../" is kept.
+	       https://gohugo.io/functions/path/clean/ */ -}}
+	{{- $path := path.Clean $u.Path -}}
+	{{- $ups := 0 -}}
+	{{- if not (strings.HasPrefix $path "/") -}}
+		{{- range seq 32 -}}
+			{{- if strings.HasPrefix $path "../" -}}
+				{{- $ups = add $ups 1 -}}
+				{{- $path = strings.TrimPrefix "../" $path -}}
+			{{- else if eq $path ".." -}}
+				{{- $ups = add $ups 1 -}}
+				{{- $path = "" -}}
+			{{- end -}}
+		{{- end -}}
+		{{- if eq $path "." -}}
+			{{- $path = "" -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $ctx := .PageInner -}}
+	{{- range seq $ups -}}
+		{{- with $ctx.Parent -}}
+			{{- $ctx = . -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $resolved := false -}}
+	{{- if eq $path "" -}}
+		{{- /* ".", "./", "../", "../../", … → that page’s permalink (not GetPage(""), which is home). */ -}}
+		{{- $href = $ctx.RelPermalink -}}
+		{{- $resolved = true -}}
+	{{- else -}}
+		{{- with or
+			($ctx.GetPage $path)
+			($ctx.Resources.Get $path)
+			(resources.Get $path)
+		-}}
+			{{- $href = .RelPermalink -}}
+			{{- $resolved = true -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if $resolved -}}
+		{{- with $u.RawQuery -}}
+			{{- $href = printf "%s?%s" $href . -}}
+		{{- end -}}
+		{{- with $u.Fragment -}}
+			{{- $href = printf "%s#%s" $href . -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $scheme := $u.Scheme -}}
 {{- $isMail := eq $scheme "mailto" -}}
 {{- $isTel := eq $scheme "tel" -}}
 {{- $isSms := eq $scheme "sms" -}}
 {{- $isFragment := strings.HasPrefix .Destination "#" -}}
-{{- $isExternal := and $url.IsAbs (not $isMail) (not $isTel) (not $isSms) -}}
+{{- /* Absolute or protocol-relative ("//host/…"); same host + under baseURL path ⇒ not external. */ -}}
+{{- $base := urls.Parse site.BaseURL -}}
+{{- $sameSite := false -}}
+{{- if and $u.Host $base.Host (eq (lower $u.Host) (lower $base.Host)) -}}
+	{{- $basePath := strings.TrimSuffix "/" $base.Path -}}
+	{{- if or (eq $basePath "") (eq $u.Path $basePath) (strings.HasPrefix $u.Path (printf "%s/" $basePath)) -}}
+		{{- $sameSite = true -}}
+	{{- end -}}
+{{- end -}}
+{{- $isRemote := or $u.IsAbs (and $u.Host (not $scheme)) -}}
+{{- $isExternal := and $isRemote (not $sameSite) (not $isMail) (not $isTel) (not $isSms) -}}
 {{- $isInternal := and (not $isExternal) (not $isMail) (not $isTel) (not $isSms) (not $isFragment) -}}
 
 {{- $link := site.Params.link | default dict -}}
@@ -87,7 +154,7 @@
 	{{- $text = replaceRE `(?s)(<figure[^>]*>\s*)<a\b[^>]*>(\s*<img\b[^>]*>)\s*</a>` "${1}${2}" $text -}}
 {{- end -}}
 
-<a href="{{ .Destination | safeURL }}"
+<a href="{{ $href | safeURL }}"
 	{{- with .Title }} title="{{ . }}"{{ end -}}
 	{{- if $isExternal }} target="_blank"{{ end -}}
 >
