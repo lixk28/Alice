@@ -881,7 +881,7 @@
         url = "/categories/"
         weight = 3
         [menu.main.params.icon]
-            path = "svg/lucide/folder.svg"
+            path = "svg/lucide/folders.svg"
 
     [[menu.main]]
         identifier = "tags"
@@ -889,7 +889,7 @@
         url = "/tags/"
         weight = 4
         [menu.main.params.icon]
-            path = "svg/lucide/tag.svg"
+            path = "svg/lucide/tags.svg"
 
     # Optional More hub: content/more/_index.md + menu entry (section, not taxonomy).
     # Dropdown children use parent = "more" (section or taxonomy URLs both work).

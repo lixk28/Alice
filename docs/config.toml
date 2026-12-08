@@ -779,7 +779,7 @@ themesDir = "../.."
         url = "/categories/"
         weight = 3
         [menu.main.params.icon]
-            path = "svg/lucide/folder.svg"
+            path = "svg/lucide/folders.svg"
 
     [[menu.main]]
         identifier = "tags"
@@ -787,7 +787,7 @@ themesDir = "../.."
         url = "/tags/"
         weight = 4
         [menu.main.params.icon]
-            path = "svg/lucide/tag.svg"
+            path = "svg/lucide/tags.svg"
 
     # More is a section hub (/more/); dropdown children can be section or taxonomy.
     [[menu.main]]
