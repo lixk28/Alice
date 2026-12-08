@@ -43,39 +43,44 @@ codeblock:
         mark = "&para;"
 ```
 
-`sign` and `mark` accept plain text, HTML entities, markup, or an SVG path under `assets/` / `static/` (for example `svg/lucide/pilcrow.svg`). A value ending in `.svg` is rendered with `icon.html`; anything else goes through as HTML. Empty `sign` hides the leading marker; empty `mark` hides the trailing anchor link.
+- `sign` — the marker before the heading title (for example `#`, `##`, …). Empty hides it.
+- `mark` — the trailing anchor-link content that points at the heading’s `id` (for example `¶`). Empty hides the link.
 
-## Parameters
-
-- `{#custom-id}` — explicit ID. The hook uses it for the `id` and the mark link target.
-- `{.class}` / `{class="…"}` — emitted on the heading element (same as [Hugo’s heading render hook](https://gohugo.io/render-hooks/headings/)).
-- No ID — Hugo generates the anchor from the heading text.
-
-## Custom IDs and classes
-
-````markdown
-## A custom heading {#custom-id .example}
-
-Jump to [A custom heading](#custom-id).
-````
-
-## A custom heading {#custom-id .example}
-
-Jump to [A custom heading](#custom-id).
-
-The mark at the end of each heading links to the same anchor, and the table of contents uses those IDs. The visible sign is part of the rendered heading, not the Markdown source.
-
-## TOC depth
+Both accept plain text, HTML entities, markup, or an SVG path under `assets/` / `static/` (for example `svg/lucide/pilcrow.svg`). A value ending in `.svg` is rendered with `icon.html`; anything else goes through as HTML.
 
 The TOC is built from headings 2–4:
 
-```toml
+```toml {title="config.toml"}
 [markup.tableOfContents]
     startLevel = 2
     endLevel = 4
+    ordered = false
 ```
 
-`toc.show` and `toc.snake` decide whether the page shows the TOC and the snake
-progress path. Each TOC entry with subheadings can be folded with its chevron;
-groups start expanded. Set `toc.collapse: true` in a page's front matter (or
-`params.toc.collapse = true` site-wide) to start every group folded.
+## Attributes
+
+You could customize the heading HTML id and class attributes with:
+- `{#custom-id}` — explicit ID. The hook uses it for the `id` and the mark link target.
+- `{.class}` / `{class="…"}` — emitted on the heading element (same as [Hugo’s heading render hook](https://gohugo.io/render-hooks/headings/)).
+
+By default, Hugo will generate the anchor ID from the heading text, and the class will be empty.
+
+````markdown
+### A custom heading with id and class {#custom-id .custom-cls}
+````
+
+will be rendered as:
+
+### A custom heading with id and class {#custom-id .custom-cls}
+
+Its HTML output is:
+
+```html {hl_lines="1"}
+<h3 id="custom-id" class="custom-cls">
+    <span class="heading-sign">###</span> 
+    A custom heading with id and class 
+    <a class="heading-pilcrow" href="#custom-id">¶</a>
+</h3>
+```
+
+The mark at the end of each heading links to the same anchor, and the table of contents uses those IDs. The visible pilcrow mark is part of the rendered heading, not the Markdown source.
