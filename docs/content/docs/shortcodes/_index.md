@@ -1,6 +1,6 @@
 ---
 title: "Shortcodes"
-description: "Component, authoring, and utility shortcode references."
+description: "Embedded, component, authoring, and utility shortcode references."
 type: docs
 weight: 40
 toc:
@@ -12,7 +12,8 @@ treenav:
     collapse: false
 ---
 
-These pages document the theme's shortcodes. **Widgets & Components** covers the
-interactive and display components, **Authoring Shortcodes** covers the helpers
-used while writing content, and **Miscellaneous Shortcodes** collects the
-smaller utilities.
+These pages document the theme's shortcodes. **Builtin Shortcodes** covers Hugo's
+embedded shortcodes, including the ones Alice replaces. **Widgets & Components**
+covers the interactive and display components, **Authoring Shortcodes** covers
+the helpers used while writing content, and **Miscellaneous Shortcodes**
+collects the smaller utilities.
