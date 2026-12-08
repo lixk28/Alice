@@ -2,13 +2,13 @@
 
 <figure{{ with .Get "class" }} class="{{ . }}" {{ end }}>
     {{- if .Get "link" -}}
-    <a href="{{ .Get " link" }}"{{ with .Get "target" }} target="{{ . }}" {{ end }}{{ with .Get "rel" }} rel="{{ . }}"
+    <a href="{{ .Get "link" }}"{{ with .Get "target" }} target="{{ . }}" {{ end }}{{ with .Get "rel" }} rel="{{ . }}"
         {{ end }}>
         {{- end -}}
 
         {{- $src := partial "image-url.html" (dict "url" (.Get "src") "page" .Page) -}}
 
-        <img src="{{ $src }}" {{- if or (.Get "alt" ) (.Get "caption" ) }} alt="{{ with .Get " alt" }}{{ . }}{{ else
+        <img src="{{ $src }}" {{- if or (.Get "alt" ) (.Get "caption" ) }} alt="{{ with .Get "alt" }}{{ . }}{{ else
             }}{{ .Get "caption" | markdownify| plainify }}{{ end }}" {{- end -}} {{- with .Get "width" }}
             width="{{ . }}" {{ end -}} {{- with .Get "height" }} height="{{ . }}" {{ end -}} {{- with .Get "loading" }}
             loading="{{ . }}" {{ end -}}><!-- Closing img tag -->
