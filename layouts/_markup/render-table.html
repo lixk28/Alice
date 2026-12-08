@@ -12,7 +12,7 @@
 <div class="table-container{{ with $class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}{{ printf ` style="%s"` $styleRules | safeHTMLAttr }}>
 <table>
     {{ with .Attributes.caption }}
-        <caption class="table-caption{{ with $capclass }} {{ . }}{{ end }}">{{ if $.Attributes.capord }}Table {{ $.Ordinal }}. {{ end }}{{ . }}</caption>
+        <caption class="table-caption{{ with $capclass }} {{ . }}{{ end }}">{{ if $.Attributes.capord }}Table {{ $.Ordinal }}. {{ end }}{{ . | markdownify }}</caption>
     {{ end }}
     <thead>
         {{- range .THead }}

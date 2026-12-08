@@ -1,6 +1,6 @@
 div.table-container {
     overflow: auto;
-    margin: 1em 0;
+    margin: 1em auto;
 }
 
 table {
@@ -32,7 +32,7 @@ th, td:not(.lntd) {
     white-space: pre;
 }
 
-div.table-container.center { margin: 1em 0; }
+div.table-container.center { margin: 1em auto; }
 div.table-container.center table { margin: 0 auto; }
 
 div.table-container.left:not(.float) { margin: 1em auto 1em 0; }
