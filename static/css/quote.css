@@ -43,15 +43,15 @@ blockquote div.content {
     flex: 1;
 }
 
-blockquote div.citation {
-    display: flex;
+blockquote div.src {
     color: gray;
-    margin-bottom: .6em;
+    margin: .6em 0 0;
 }
 
-blockquote div.citation.left {
-    justify-self: start;
+blockquote div.src.left {
+    text-align: left;
 }
-blockquote div.citation.right {
-    justify-self: end;
+
+blockquote div.src.right {
+    text-align: right;
 }
