@@ -255,8 +255,52 @@ themesDir = "../.."
             pause = "svg/lucide/pause.svg"
 
     # Link render hook
-    [params.link.icons]
-        external = "svg/lucide/external-link.svg"
+    [params.link]
+        # See https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#examples for different url schemes.
+        [params.link.external]
+            icon = "svg/lucide/external-link.svg"
+            position = "trailing"
+        [params.link.internal]
+            icon = "svg/lucide/square-arrow-right-enter.svg"
+            position = "trailing"
+        [params.link.fragment]
+            position = "trailing"
+            [params.link.fragment.icon]
+                up = "svg/lucide/corner-right-up.svg"
+                down = "svg/lucide/corner-right-down.svg"
+        [params.link.mail]
+            icon = "svg/lucide/mail.svg"
+            position = "leading"
+        [params.link.tel]
+            icon = "svg/lucide/phone.svg"
+            position = "leading"
+        [params.link.sms]
+            icon = "svg/lucide/message-square-text.svg"
+            position = "leading"
+
+    # Heading render hook.
+    # `sign` is the marker before the heading's title.
+    # `mark` is the trailing anchor-link content.
+    # Plain text, HTML entities, markup, or an SVG path (e.g. svg/lucide/pilcrow.svg).
+    [params.heading]
+        [params.heading.h1]
+            sign = "&num;"
+            mark = "&para;"
+        [params.heading.h2]
+            sign = "&num;&num;"
+            mark = "&para;"
+        [params.heading.h3]
+            sign = "&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h4]
+            sign = "&num;&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h5]
+            sign = "&num;&num;&num;&num;&num;"
+            mark = "&para;"
+        [params.heading.h6]
+            sign = "&num;&num;&num;&num;&num;&num;"
+            mark = "&para;"
 
     # Admonition shortcode defaults ({admonition, note, tip, info, help, alert}).
     # All of these are fallbacks — any per-shortcode argument still wins.
