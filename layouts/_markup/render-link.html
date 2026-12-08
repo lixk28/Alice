@@ -1,52 +1,30 @@
 {{- /* Destination resolution based on Hugo's embedded render-link.html:
        https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/_markup/render-link.html
-       Plus: walk ./ and ../ against the content tree (permalink-safe for pretty/ugly URLs),
-       and treat same-site absolute / protocol-relative URLs as internal. */ -}}
+       Page lookup uses Page.GetPage (https://gohugo.io/methods/page/getpage/);
+       then page resources, then static/, then assets/. */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $href := $u.String -}}
 {{- if strings.HasPrefix $u.String "#" -}}
 	{{- $href = printf "%s#%s" .PageInner.RelPermalink $u.Fragment -}}
 {{- else if and $href (not $u.IsAbs) (not $u.Host) -}}
-	{{- /* path.Clean collapses mid-path "." / ".." (and duplicate slashes); leading "../" is kept.
-	       https://gohugo.io/functions/path/clean/ */ -}}
 	{{- $path := path.Clean $u.Path -}}
-	{{- $ups := 0 -}}
-	{{- if not (strings.HasPrefix $path "/") -}}
-		{{- range seq 32 -}}
-			{{- if strings.HasPrefix $path "../" -}}
-				{{- $ups = add $ups 1 -}}
-				{{- $path = strings.TrimPrefix "../" $path -}}
-			{{- else if eq $path ".." -}}
-				{{- $ups = add $ups 1 -}}
-				{{- $path = "" -}}
+	{{- /* Keep "." — GetPage("") is home; GetPage(".") is the section.
+	       Relative paths follow Page.GetPage rules (leaf → relative to parent). */ -}}
+	{{- $found := "" -}}
+	{{- with or ($.PageInner.GetPage $path) ($.PageInner.Resources.Get $path) -}}
+		{{- $found = .RelPermalink -}}
+	{{- else -}}
+		{{- $file := strings.TrimPrefix "/" $path -}}
+		{{- if and $file (ne $file ".") (ne $file "..") (not (strings.HasPrefix $file "../")) (os.FileExists (path.Join "static" $file)) -}}
+			{{- $found = $file | relURL -}}
+		{{- else -}}
+			{{- with resources.Get $file -}}
+				{{- $found = .RelPermalink -}}
 			{{- end -}}
 		{{- end -}}
-		{{- if eq $path "." -}}
-			{{- $path = "" -}}
-		{{- end -}}
 	{{- end -}}
-	{{- $ctx := .PageInner -}}
-	{{- range seq $ups -}}
-		{{- with $ctx.Parent -}}
-			{{- $ctx = . -}}
-		{{- end -}}
-	{{- end -}}
-	{{- $resolved := false -}}
-	{{- if eq $path "" -}}
-		{{- /* ".", "./", "../", "../../", … → that page’s permalink (not GetPage(""), which is home). */ -}}
-		{{- $href = $ctx.RelPermalink -}}
-		{{- $resolved = true -}}
-	{{- else -}}
-		{{- with or
-			($ctx.GetPage $path)
-			($ctx.Resources.Get $path)
-			(resources.Get $path)
-		-}}
-			{{- $href = .RelPermalink -}}
-			{{- $resolved = true -}}
-		{{- end -}}
-	{{- end -}}
-	{{- if $resolved -}}
+	{{- with $found -}}
+		{{- $href = . -}}
 		{{- with $u.RawQuery -}}
 			{{- $href = printf "%s?%s" $href . -}}
 		{{- end -}}
