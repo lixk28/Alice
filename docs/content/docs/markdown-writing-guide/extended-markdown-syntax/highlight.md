@@ -1,6 +1,8 @@
 ---
 title: "Highlight"
 description: "Mark text as highlighted with double equals signs or the mark tag."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

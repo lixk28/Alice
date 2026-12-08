@@ -1,6 +1,8 @@
 ---
 title: "Tables"
 description: "Responsive table wrappers, captions, sizing, alignment, and float/caption classes."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-12-08T15:36:11+09:00
 type: docs
 weight: 6
 categories: ["Documentation"]

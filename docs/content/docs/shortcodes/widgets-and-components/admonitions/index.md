@@ -1,6 +1,8 @@
 ---
 title: "Admonitions"
 description: "Note, tip, info, help, alert, and custom admonition boxes."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/shortcodes/ui-components/admonitions/", "/docs/shortcodes/widgets-components/admonitions/"]
 categories: ["Documentation"]

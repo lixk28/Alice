@@ -1,8 +1,8 @@
 ---
 title: "TextLine"
 description: "A themed single-line text input."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T02:00:49+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/textline/", "/docs/ui-components/textline/", "/docs/shortcodes/ui-components/textline/", "/docs/shortcodes/widgets-components/textline/"]
 categories: ["Documentation"]

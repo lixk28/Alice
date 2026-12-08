@@ -1,6 +1,8 @@
 ---
 title: "Figure"
 description: "A figure with an image, caption, and attribution. Alice replaces Hugo's embedded figure shortcode."
+date: 2026-12-08T19:58:11+09:00
+lastmod: 2026-12-08T19:58:11+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

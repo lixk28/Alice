@@ -1,6 +1,8 @@
 ---
 title: "Commands"
 description: "Terminal commands and command output blocks."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

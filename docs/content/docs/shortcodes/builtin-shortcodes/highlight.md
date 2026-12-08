@@ -1,6 +1,8 @@
 ---
 title: "Highlight"
 description: "Syntax-highlighted code. Alice replaces Hugo's embedded highlight shortcode and keeps its arguments."
+date: 2026-12-08T19:58:11+09:00
+lastmod: 2026-12-08T19:58:11+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

@@ -1,6 +1,8 @@
 ---
 title: "Attachment"
 description: "Link page, global, or remote resources with an icon and size."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-30T17:10:44+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

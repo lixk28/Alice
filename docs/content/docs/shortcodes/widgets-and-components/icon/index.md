@@ -1,8 +1,8 @@
 ---
 title: "Icon"
 description: "Render SVG icons from Lucide, Tabler, Google Material Icons, or a site-owned SVG."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T02:00:49+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/icon/", "/docs/ui-components/icon/", "/docs/shortcodes/ui-components/icon/", "/docs/shortcodes/widgets-components/icon/"]
 categories: ["Documentation"]

@@ -1,6 +1,8 @@
 ---
 title: "Extended Markdown Syntax"
 description: "Advanced features that build on the basic Markdown syntax."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 weight: 3
 categories: ["Documentation"]

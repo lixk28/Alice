@@ -1,6 +1,8 @@
 ---
 title: "Details"
 description: "A collapsible details block with an optional title, icon, and marker."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/shortcodes/ui-components/details/", "/docs/shortcodes/widgets-components/details/"]
 categories: ["Documentation"]

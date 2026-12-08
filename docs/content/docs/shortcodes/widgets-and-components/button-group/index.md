@@ -1,8 +1,8 @@
 ---
 title: "Button Group"
 description: "Group buttons, radios, or checkboxes under one legend."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/button-group/", "/docs/ui-components/button-group/", "/docs/shortcodes/ui-components/button-group/", "/docs/shortcodes/widgets-components/button-group/"]
 categories: ["Documentation"]

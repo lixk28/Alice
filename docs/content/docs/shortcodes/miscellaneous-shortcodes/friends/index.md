@@ -1,6 +1,8 @@
 ---
 title: "Friends"
 description: "Display one friend or the whole frienmily."
+date: 2026-11-26T19:31:28+09:00
+lastmod: 2026-11-27T14:56:00+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

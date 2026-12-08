@@ -1,6 +1,8 @@
 ---
 title: "Code"
 description: "Mark inline code, indent code blocks, and escape backticks inside code."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

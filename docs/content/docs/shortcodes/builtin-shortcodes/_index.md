@@ -1,6 +1,8 @@
 ---
 title: "Builtin Shortcodes"
 description: "Hugo's embedded shortcodes, and the three Alice replaces."
+date: 2026-12-08T19:58:11+09:00
+lastmod: 2026-12-08T19:58:11+09:00
 type: docs
 weight: 30
 toc:

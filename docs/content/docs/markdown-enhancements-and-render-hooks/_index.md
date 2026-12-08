@@ -1,8 +1,8 @@
 ---
 title: "Markdown Enhancements and Render Hooks"
 description: "The Goldmark settings and custom render hooks that extend Markdown."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-12-08T11:01:40+09:00
 type: docs
 weight: 30
 aliases: ["/posts/markdown-options-and-extensions/"]

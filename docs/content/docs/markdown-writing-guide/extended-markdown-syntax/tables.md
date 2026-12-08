@@ -1,6 +1,8 @@
 ---
 title: "Tables"
 description: "Build tables with pipes and hyphens, align columns, and format cell contents."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

@@ -1,6 +1,8 @@
 ---
 title: "Date"
 description: "Render a semantic inline date or date-time from a value, page front matter, or date parts."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-30T09:12:38+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

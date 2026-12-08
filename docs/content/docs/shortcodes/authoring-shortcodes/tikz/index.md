@@ -1,6 +1,8 @@
 ---
 title: "TikZ"
 description: "Render TikZ diagrams with the tikz shortcode, pre-rendered or via TikZJax."
+date: 2026-11-30T17:20:28+09:00
+lastmod: 2026-11-30T17:20:28+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

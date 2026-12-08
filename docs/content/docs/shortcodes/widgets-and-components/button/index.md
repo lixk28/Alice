@@ -1,8 +1,8 @@
 ---
 title: "Button"
 description: "Themed buttons with types, states, icons, and scripts."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T02:00:49+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/button/", "/docs/ui-components/button/", "/docs/shortcodes/ui-components/button/", "/docs/shortcodes/widgets-components/button/"]
 categories: ["Documentation"]

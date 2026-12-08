@@ -1,6 +1,8 @@
 ---
 title: "Links"
 description: "Link icons by destination type, fragment up/down, icon position, and new-tab behavior."
+date: 2026-12-08T11:01:40+09:00
+lastmod: 2026-12-08T11:01:40+09:00
 type: docs
 weight: 4
 categories: ["Documentation"]

@@ -1,8 +1,8 @@
 ---
 title: "Overview"
 description: "An introduction to the Alice theme and how its documentation is organized."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T17:20:28+09:00
 pinned: true
 type: docs
 weight: 10

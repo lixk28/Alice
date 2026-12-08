@@ -1,8 +1,8 @@
 ---
 title: "Basic Markdown Syntax"
 description: "The Markdown elements outlined in the original design document."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 weight: 2
 categories: ["Documentation"]

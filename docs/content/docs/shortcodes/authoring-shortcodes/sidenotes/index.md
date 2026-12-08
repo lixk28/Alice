@@ -1,6 +1,8 @@
 ---
 title: "Sidenotes"
 description: "Inline notes that sit beside the article text."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

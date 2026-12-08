@@ -1,8 +1,8 @@
 ---
 title: "Switch"
 description: "An iOS-style on/off switch backed by a native checkbox."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/switch/", "/docs/ui-components/switch/", "/docs/shortcodes/ui-components/switch/", "/docs/shortcodes/widgets-components/switch/"]
 categories: ["Documentation"]

@@ -1,6 +1,8 @@
 ---
 title: "Markdown Writing Guide"
 description: "A writing guide to basic and extended Markdown syntax."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 weight: 15
 categories: ["Documentation"]

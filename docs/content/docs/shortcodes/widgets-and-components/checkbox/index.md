@@ -1,8 +1,8 @@
 ---
 title: "Checkbox"
 description: "Themed checkboxes backed by native inputs."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T02:00:49+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/checkbox/", "/docs/ui-components/checkbox/", "/docs/shortcodes/ui-components/checkbox/", "/docs/shortcodes/widgets-components/checkbox/"]
 categories: ["Documentation"]

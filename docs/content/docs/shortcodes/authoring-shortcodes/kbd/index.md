@@ -1,6 +1,8 @@
 ---
 title: "Keyboard"
 description: "Inline keyboard keys and shortcuts."
+date: 2026-11-26T19:25:45+09:00
+lastmod: 2026-11-30T17:20:28+09:00
 type: docs
 aliases: ["/docs/shortcodes/widgets-and-components/kbd/"]
 categories: ["Documentation"]

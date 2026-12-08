@@ -1,8 +1,8 @@
 ---
 title: "Card"
 description: "Cover, title, description, link, and tags for books, films, repositories, and friend links."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-27T14:56:00+09:00
+lastmod: 2026-11-27T14:56:00+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

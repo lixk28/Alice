@@ -1,6 +1,7 @@
 ---
 title: "MistY's Life from 2024 to 2026"
 date: 2026-11-14T09:14:38+09:00
+lastmod: 2026-11-30T17:10:44+09:00
 lightbox:
     enable: true
     vendor: viewerjs

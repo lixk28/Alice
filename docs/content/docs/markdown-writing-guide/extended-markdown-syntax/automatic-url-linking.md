@@ -1,6 +1,8 @@
 ---
 title: "Automatic URL Linking"
 description: "Let processors turn bare URLs into links, and disable it with code spans."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

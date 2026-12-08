@@ -1,6 +1,8 @@
 ---
 title: "Headings"
 description: "Heading anchors, level signs, pilcrow marks, and custom IDs."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-12-08T11:18:49+09:00
 type: docs
 weight: 5
 categories: ["Documentation"]

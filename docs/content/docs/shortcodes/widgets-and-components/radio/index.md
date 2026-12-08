@@ -1,8 +1,8 @@
 ---
 title: "Radio"
 description: "AppKit-style radio buttons backed by native inputs."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/radio/", "/docs/ui-components/radio/", "/docs/shortcodes/ui-components/radio/", "/docs/shortcodes/widgets-components/radio/"]
 categories: ["Documentation"]

@@ -1,8 +1,8 @@
 ---
 title: "Carousel"
 description: "An image carousel with navigation, indicators, autoplay, and captions."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-30T17:10:44+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/carousel/", "/docs/ui-components/carousel/", "/docs/shortcodes/ui-components/carousel/", "/docs/shortcodes/widgets-components/carousel/"]
 categories: ["Documentation"]

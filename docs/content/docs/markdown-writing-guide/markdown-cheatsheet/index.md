@@ -1,6 +1,8 @@
 ---
 title: "Markdown Cheat Sheet"
 description: "A quick reference to the Markdown syntax."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 weight: 1
 categories: ["Documentation"]

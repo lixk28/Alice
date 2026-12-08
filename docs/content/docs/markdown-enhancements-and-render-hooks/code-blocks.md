@@ -1,6 +1,8 @@
 ---
 title: "Code Blocks"
 description: "Titles, copy buttons, source files, line numbers, and syntax highlighting for fenced code."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-12-08T18:35:52+09:00
 type: docs
 weight: 3
 categories: ["Documentation"]

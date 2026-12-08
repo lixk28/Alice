@@ -1,6 +1,8 @@
 ---
 title: "Code Editor"
 description: "Turn a block of code into an interactive CodeMirror editor."
+date: 2026-11-26T19:19:07+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/shortcodes/authoring-shortcodes/codeeditor/", "/docs/shortcodes/ui-components/codeeditor/", "/docs/shortcodes/widgets-components/codeeditor/"]
 categories: ["Documentation"]

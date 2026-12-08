@@ -1,5 +1,7 @@
 ---
 title: "Friends"
+date: 2025-05-13T02:08:15+09:00
+lastmod: 2026-11-26T19:31:31+09:00
 layout: friends
 ---
 

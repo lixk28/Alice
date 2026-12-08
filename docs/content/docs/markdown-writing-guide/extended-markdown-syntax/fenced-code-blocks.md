@@ -1,6 +1,8 @@
 ---
 title: "Fenced Code Blocks"
 description: "Use backtick or tilde fences, with optional language-based syntax highlighting."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

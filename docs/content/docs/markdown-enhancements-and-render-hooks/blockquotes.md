@@ -1,6 +1,8 @@
 ---
 title: "Blockquotes"
 description: "Decorative quotation marks, source lines, and citation metadata."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-12-08T15:44:41+09:00
 type: docs
 weight: 7
 categories: ["Documentation"]

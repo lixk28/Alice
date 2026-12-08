@@ -1,6 +1,8 @@
 ---
 title: "Emphasis"
 description: "Bold and italicize text with asterisks and underscores, including the recommended forms."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

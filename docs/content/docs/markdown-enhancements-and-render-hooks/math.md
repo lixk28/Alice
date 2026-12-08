@@ -1,6 +1,8 @@
 ---
 title: "Math"
 description: "Inline and block formulas, delimiters, the math fence, and engine selection."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-11-30T20:54:17+09:00
 type: docs
 weight: 2
 categories: ["Documentation"]

@@ -1,8 +1,8 @@
 ---
 title: "Tabs"
 description: "Group related content into switchable tab panels."
-date: 2024-10-04T00:09:24+08:00
-lastmod: 2024-10-04T00:09:24+08:00
+date: 2026-11-26T18:55:06+09:00
+lastmod: 2026-11-26T19:19:07+09:00
 type: docs
 aliases: ["/docs/interactive-shortcodes/tabs/", "/docs/ui-components/tabs/", "/docs/shortcodes/ui-components/tabs/", "/docs/shortcodes/widgets-components/tabs/"]
 categories: ["Documentation"]

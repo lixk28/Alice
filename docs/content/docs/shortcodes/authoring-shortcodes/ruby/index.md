@@ -1,6 +1,8 @@
 ---
 title: "Ruby"
 description: "Phonetic annotations with HTML ruby."
+date: 2026-11-26T19:25:51+09:00
+lastmod: 2026-11-30T17:20:28+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

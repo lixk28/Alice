@@ -1,6 +1,8 @@
 ---
 title: "Images"
 description: "Figure markup, captions, width and float classes, image resolution, and lightbox links."
+date: 2026-11-30T03:31:34+09:00
+lastmod: 2026-11-30T17:20:28+09:00
 type: docs
 weight: 1
 categories: ["Documentation"]

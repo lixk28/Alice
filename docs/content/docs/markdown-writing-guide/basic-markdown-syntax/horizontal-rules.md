@@ -1,6 +1,8 @@
 ---
 title: "Horizontal Rules"
 description: "Draw horizontal rules with asterisks, dashes, or underscores."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]

@@ -1,6 +1,8 @@
 ---
 title: "Algorithm"
 description: "Render pseudocode with the algorithm shortcode and pseudocode.js."
+date: 2026-11-30T17:20:28+09:00
+lastmod: 2026-11-30T20:54:17+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

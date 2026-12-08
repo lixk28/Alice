@@ -1,6 +1,8 @@
 ---
 title: "Instagram"
 description: "Embed an Instagram post by its ID. Hugo's embedded shortcode."
+date: 2026-12-08T19:58:11+09:00
+lastmod: 2026-12-08T19:58:11+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Shortcode"]

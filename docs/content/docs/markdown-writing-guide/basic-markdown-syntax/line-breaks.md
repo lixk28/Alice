@@ -1,6 +1,8 @@
 ---
 title: "Line Breaks"
 description: "Insert hard line breaks with trailing spaces or the HTML br tag."
+date: 2026-11-30T03:06:29+09:00
+lastmod: 2026-11-30T03:06:29+09:00
 type: docs
 categories: ["Documentation"]
 tags: ["Alice", "Markdown"]
