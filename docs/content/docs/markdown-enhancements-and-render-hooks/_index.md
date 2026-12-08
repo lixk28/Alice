@@ -28,7 +28,7 @@ The hooks covered here are:
 - [Code Blocks](code-blocks/) — titles, copy buttons, source files, line numbers, Chroma options.
 - [Math](math/) — delimited formulas, the `math` fence, and engine selection.
 - [Images](images/) — figures, captions, width and float classes, lightbox.
-- [Links](links/) — external-link icons and new-tab behavior.
+- [Links](links/) — icons by destination type (`external`, `internal`, `fragment` up/down, `mail`, `tel`, `sms`), icon position, and new-tab behavior.
 - [Headings](headings/) — anchors, visible hashes, and custom IDs.
 - [Tables](tables/) — the responsive wrapper, captions, numbering, sizing, alignment, and float/caption classes.
 - [Blockquotes](blockquotes/) — quotation marks, source lines, and citation metadata.

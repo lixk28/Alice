@@ -1,0 +1,1 @@
+Example file in assets/, resolved by Hugo as a global resource.

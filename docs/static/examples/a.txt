@@ -1,0 +1,1 @@
+Example file in static/, copied as-is and never resolved by Hugo.
