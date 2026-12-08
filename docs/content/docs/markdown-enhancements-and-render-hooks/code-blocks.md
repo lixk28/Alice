@@ -104,7 +104,7 @@ The fence language and options still control highlighting; the fence body is ign
 ```c {srcfile="examples/hello.c", title="hello.c", copyable=true}
 ```
 
-That sample resolves to `static/examples/hello.c` in this theme (no matching page resource). A same-named file in the page bundle would win over `static/` or `assets/`.
+That sample resolves to `static/examples/hello.c` on this example site (no matching page resource). A same-named file in the page bundle would win over `static/` or `assets/`.
 
 ### Setting code block title
 
