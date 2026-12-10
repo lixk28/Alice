@@ -3,7 +3,7 @@
         <title>{{- .Site.Title -}}</title>
         <link>{{- .Permalink -}}</link>
         <description>{{- .Site.Params.description | default .Site.Title | html -}}</description>
-        <language>{{- .Site.LanguageCode | default "en-us" -}}</language>
+        <language>{{- .Site.Language.Locale | default "en-us" -}}</language>
         <managingEditor>{{- .Site.Params.author -}}</managingEditor>
         <webMaster>{{- .Site.Params.author -}}</webMaster>
         {{- with .Site.Copyright -}}<copyright>{{- . -}}</copyright>{{- end -}}
